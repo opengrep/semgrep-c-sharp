@@ -38,62 +38,60 @@ let parse_source_file src_file =
 
 let extras = [
   "comment";
+  "documentation_comment";
   "pp_directive";
 ]
 
 let children_regexps : (string * Run.exp option) list = [
-  "interpolation_close_brace", None;
-  "semgrep_metavariable", None;
-  "ellipsis", None;
-  "constructor_constraint",
-  Some (
-    Seq [
-      Token (Literal "new");
-      Token (Literal "(");
-      Token (Literal ")");
-    ];
-  );
+  "interpolation_format_text", None;
   "predefined_type", None;
-  "interpolation_start_quote", None;
-  "escape_sequence", None;
-  "raw_string_end", None;
+  "destructor_if", None;
+  "imm_tok_dquotdquot", None;
   "optional_semi", None;
-  "interpolation_raw_start", None;
-  "real_literal", None;
   "pat_c1fe926", None;
-  "reserved_identifier",
+  "raw_string_start", None;
+  "interpolation_raw_start", None;
+  "keyword_argument_name",
   Some (
     Alt [|
-      Token (Literal "alias");
-      Token (Literal "ascending");
-      Token (Literal "by");
-      Token (Literal "descending");
-      Token (Literal "equals");
-      Token (Literal "field");
-      Token (Literal "file");
-      Token (Literal "from");
-      Token (Literal "global");
-      Token (Literal "group");
-      Token (Literal "into");
-      Token (Literal "join");
-      Token (Literal "let");
-      Token (Literal "method");
-      Token (Literal "notnull");
-      Token (Literal "on");
-      Token (Literal "orderby");
-      Token (Literal "param");
-      Token (Literal "property");
-      Token (Literal "scoped");
-      Token (Literal "select");
-      Token (Literal "type");
-      Token (Literal "typevar");
-      Token (Literal "unmanaged");
-      Token (Literal "var");
-      Token (Literal "when");
-      Token (Literal "where");
-      Token (Literal "yield");
+      Token (Literal "async");
+      Token (Literal "await");
     |];
   );
+  "skipped_text_never", None;
+  "modifier",
+  Some (
+    Alt [|
+      Token (Literal "extern");
+      Token (Literal "unsafe");
+      Alt [|
+        Token (Literal "abstract");
+        Token (Literal "async");
+        Token (Literal "closed");
+        Token (Literal "const");
+        Token (Literal "file");
+        Token (Literal "fixed");
+        Token (Literal "internal");
+        Token (Literal "new");
+        Token (Literal "override");
+        Token (Literal "partial");
+        Token (Literal "private");
+        Token (Literal "protected");
+        Token (Literal "public");
+        Token (Literal "readonly");
+        Token (Literal "required");
+        Token (Literal "safe");
+        Token (Literal "sealed");
+        Token (Literal "static");
+        Token (Literal "virtual");
+        Token (Literal "volatile");
+      |];
+    |];
+  );
+  "escape_sequence", None;
+  "interpolation_end_quote", None;
+  "interpolation_open_brace", None;
+  "interpolation_close_brace", None;
   "attribute_target_specifier",
   Some (
     Seq [
@@ -110,57 +108,79 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal ":");
     ];
   );
-  "string_literal_content", None;
-  "discard", None;
+  "documentation_comment_continue", None;
   "semgrep_variadic_metavariable", None;
   "interpolation_string_content", None;
-  "empty_statement", None;
-  "string_literal_encoding", None;
+  "null_literal", None;
+  "pat_52ffbd7", None;
   "comment", None;
-  "modifier",
-  Some (
-    Alt [|
-      Token (Literal "abstract");
-      Token (Literal "async");
-      Token (Literal "const");
-      Token (Literal "extern");
-      Token (Literal "file");
-      Token (Literal "fixed");
-      Token (Literal "internal");
-      Token (Literal "new");
-      Token (Literal "override");
-      Token (Literal "partial");
-      Token (Literal "private");
-      Token (Literal "protected");
-      Token (Literal "public");
-      Token (Literal "readonly");
-      Token (Literal "required");
-      Token (Literal "sealed");
-      Token (Literal "static");
-      Token (Literal "unsafe");
-      Token (Literal "virtual");
-      Token (Literal "volatile");
-    |];
-  );
-  "interpolation_end_quote", None;
-  "verbatim_string_literal", None;
-  "continue_statement",
+  "pp_directive", None;
+  "real_literal", None;
+  "raw_string_end", None;
+  "constructor_constraint",
   Some (
     Seq [
-      Token (Literal "continue");
-      Token (Literal ";");
+      Token (Literal "new");
+      Token (Literal "(");
+      Token (Literal ")");
     ];
   );
-  "interpolation_regular_start", None;
-  "shebang_directive", None;
-  "lambda_paren_open", None;
-  "interpolation_verbatim_start", None;
-  "pat_52ffbd7", None;
-  "raw_string_start", None;
-  "integer_literal", None;
-  "interpolation_open_brace", None;
-  "null_literal", None;
+  "conditional_member_question", None;
+  "empty_statement", None;
+  "imm_tok_prec_p1_pat_98d585a", None;
   "identifier_token", None;
+  "semgrep_metavariable", None;
+  "raw_string_content", None;
+  "reserved_identifier",
+  Some (
+    Alt [|
+      Token (Literal "alias");
+      Token (Literal "allows");
+      Token (Literal "ascending");
+      Token (Literal "by");
+      Token (Literal "closed");
+      Token (Literal "descending");
+      Token (Literal "equals");
+      Token (Literal "field");
+      Token (Literal "file");
+      Token (Literal "from");
+      Token (Literal "global");
+      Token (Literal "group");
+      Token (Literal "into");
+      Token (Literal "join");
+      Token (Literal "let");
+      Token (Literal "method");
+      Token (Literal "notnull");
+      Token (Literal "on");
+      Token (Literal "orderby");
+      Token (Literal "param");
+      Token (Literal "partial");
+      Token (Literal "property");
+      Token (Literal "record");
+      Token (Literal "required");
+      Token (Literal "safe");
+      Token (Literal "scoped");
+      Token (Literal "select");
+      Token (Literal "type");
+      Token (Literal "typevar");
+      Token (Literal "union");
+      Token (Literal "unmanaged");
+      Token (Literal "var");
+      Token (Literal "when");
+      Token (Literal "where");
+      Token (Literal "with");
+      Token (Literal "yield");
+    |];
+  );
+  "semi_after_extras", None;
+  "documentation_comment_text", None;
+  "imm_tok_dquot", None;
+  "shebang_directive", None;
+  "interpolation_start_quote", None;
+  "type_operand_end", None;
+  "discard", None;
+  "implicit_type", None;
+  "integer_literal", None;
   "boolean_literal",
   Some (
     Alt [|
@@ -168,49 +188,27 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal "false");
     |];
   );
-  "raw_string_content", None;
+  "lambda_paren_open", None;
+  "string_literal_content", None;
+  "string_literal_encoding", None;
+  "documentation_comment_end", None;
+  "less_than", None;
   "character_literal_content", None;
-  "implicit_type", None;
-  "break_statement",
-  Some (
-    Seq [
-      Token (Literal "break");
-      Token (Literal ";");
-    ];
-  );
-  "pp_directive", None;
-  "string_literal",
-  Some (
-    Seq [
-      Token (Literal "\"");
-      Repeat (
-        Alt [|
-          Token (Name "string_literal_content");
-          Token (Name "escape_sequence");
-        |];
-      );
-      Token (Literal "\"");
-      Opt (
-        Token (Name "string_literal_encoding");
-      );
-    ];
-  );
+  "ellipsis", None;
+  "interpolation_regular_start", None;
+  "destructor_endif", None;
+  "interpolation_verbatim_start", None;
   "interpolation_format_clause",
   Some (
     Seq [
       Token (Literal ":");
-      Token (Name "pat_52ffbd7");
+      Opt (
+        Alt [|
+          Token (Name "interpolation_format_text");
+          Token (Name "pat_52ffbd7");
+        |];
+      );
     ];
-  );
-  "identifier",
-  Some (
-    Alt [|
-      Alt [|
-        Token (Name "identifier_token");
-        Token (Name "reserved_identifier");
-      |];
-      Token (Name "semgrep_metavariable");
-    |];
   );
   "raw_string_literal",
   Some (
@@ -223,6 +221,79 @@ let children_regexps : (string * Run.exp option) list = [
       );
     ];
   );
+  "identifier",
+  Some (
+    Alt [|
+      Alt [|
+        Token (Name "identifier_token");
+        Token (Name "reserved_identifier");
+      |];
+      Token (Name "semgrep_metavariable");
+    |];
+  );
+  "declaration_end",
+  Some (
+    Alt [|
+      Token (Name "optional_semi");
+      Seq [
+        Token (Name "semi_after_extras");
+        Token (Name "optional_semi");
+      ];
+    |];
+  );
+  "string_literal",
+  Some (
+    Seq [
+      Token (Literal "\"");
+      Repeat (
+        Alt [|
+          Token (Name "string_literal_content");
+          Token (Name "escape_sequence");
+          Token (Name "skipped_text_never");
+        |];
+      );
+      Token (Literal "\"");
+      Opt (
+        Token (Name "string_literal_encoding");
+      );
+    ];
+  );
+  "verbatim_string_literal",
+  Some (
+    Seq [
+      Token (Literal "@\"");
+      Repeat (
+        Alt [|
+          Token (Name "imm_tok_prec_p1_pat_98d585a");
+          Token (Name "imm_tok_dquotdquot");
+          Token (Name "skipped_text_never");
+        |];
+      );
+      Token (Name "imm_tok_dquot");
+      Opt (
+        Token (Name "string_literal_encoding");
+      );
+    ];
+  );
+  "documentation_comment",
+  Some (
+    Seq [
+      Token (Literal "///");
+      Opt (
+        Token (Name "documentation_comment_text");
+      );
+      Repeat (
+        Seq [
+          Token (Name "documentation_comment_continue");
+          Token (Literal "///");
+          Opt (
+            Token (Name "documentation_comment_text");
+          );
+        ];
+      );
+      Token (Name "documentation_comment_end");
+    ];
+  );
   "character_literal",
   Some (
     Seq [
@@ -233,6 +304,32 @@ let children_regexps : (string * Run.exp option) list = [
       |];
       Token (Literal "'");
     ];
+  );
+  "parenthesized_variable_designation",
+  Some (
+    Seq [
+      Token (Literal "(");
+      Opt (
+        Seq [
+          Token (Name "variable_designation");
+          Repeat (
+            Seq [
+              Token (Literal ",");
+              Token (Name "variable_designation");
+            ];
+          );
+        ];
+      );
+      Token (Literal ")");
+    ];
+  );
+  "variable_designation",
+  Some (
+    Alt [|
+      Token (Name "discard");
+      Token (Name "parenthesized_variable_designation");
+      Token (Name "identifier");
+    |];
   );
   "calling_convention",
   Some (
@@ -268,53 +365,14 @@ let children_regexps : (string * Run.exp option) list = [
       ];
     |];
   );
-  "implicit_parameter_list_with_modifiers",
+  "continue_statement",
   Some (
     Seq [
-      Token (Name "lambda_paren_open");
-      Alt [|
-        Seq [
-          Repeat1 (
-            Alt [|
-              Token (Literal "scoped");
-              Token (Literal "ref");
-              Token (Literal "out");
-              Token (Literal "in");
-              Token (Literal "readonly");
-            |];
-          );
-          Token (Name "identifier");
-        ];
+      Token (Literal "continue");
+      Opt (
         Token (Name "identifier");
-      |];
-      Repeat (
-        Seq [
-          Token (Literal ",");
-          Alt [|
-            Seq [
-              Repeat1 (
-                Alt [|
-                  Token (Literal "scoped");
-                  Token (Literal "ref");
-                  Token (Literal "out");
-                  Token (Literal "in");
-                  Token (Literal "readonly");
-                |];
-              );
-              Token (Name "identifier");
-            ];
-            Token (Name "identifier");
-          |];
-        ];
       );
-      Token (Literal ")");
-    ];
-  );
-  "join_into_clause",
-  Some (
-    Seq [
-      Token (Literal "into");
-      Token (Name "identifier");
+      Token (Literal ";");
     ];
   );
   "extern_alias_directive",
@@ -326,53 +384,22 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal ";");
     ];
   );
-  "tuple_pattern",
+  "break_statement",
   Some (
     Seq [
-      Token (Literal "(");
-      Alt [|
-        Token (Name "identifier");
-        Token (Name "discard");
-        Token (Name "tuple_pattern");
-      |];
-      Repeat (
-        Seq [
-          Token (Literal ",");
-          Alt [|
-            Token (Name "identifier");
-            Token (Name "discard");
-            Token (Name "tuple_pattern");
-          |];
-        ];
-      );
-      Token (Literal ")");
-    ];
-  );
-  "parenthesized_variable_designation",
-  Some (
-    Seq [
-      Token (Literal "(");
+      Token (Literal "break");
       Opt (
-        Seq [
-          Token (Name "variable_designation");
-          Repeat (
-            Seq [
-              Token (Literal ",");
-              Token (Name "variable_designation");
-            ];
-          );
-        ];
+        Token (Name "identifier");
       );
-      Token (Literal ")");
+      Token (Literal ";");
     ];
   );
-  "variable_designation",
+  "join_into_clause",
   Some (
-    Alt [|
-      Token (Name "discard");
-      Token (Name "parenthesized_variable_designation");
+    Seq [
+      Token (Literal "into");
       Token (Name "identifier");
-    |];
+    ];
   );
   "literal",
   Some (
@@ -394,11 +421,21 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "variable_designation");
     ];
   );
+  "var_deconstruction",
+  Some (
+    Seq [
+      Token (Name "implicit_type");
+      Token (Name "parenthesized_variable_designation");
+    ];
+  );
   "address_of_expression",
   Some (
     Seq [
       Token (Literal "&");
-      Token (Name "lvalue_expression");
+      Alt [|
+        Token (Name "lvalue_expression");
+        Token (Name "postfix_unary_expression");
+      |];
     ];
   );
   "alias_qualified_name",
@@ -472,20 +509,27 @@ let children_regexps : (string * Run.exp option) list = [
       Seq [
         Opt (
           Seq [
-            Token (Name "identifier");
+            Alt [|
+              Token (Name "identifier");
+              Token (Name "keyword_argument_name");
+            |];
             Token (Literal ":");
           ];
         );
-        Opt (
-          Alt [|
-            Token (Literal "ref");
-            Token (Literal "out");
-            Token (Literal "in");
-          |];
-        );
         Alt [|
-          Token (Name "expression");
-          Token (Name "declaration_expression");
+          Token (Name "out_argument");
+          Seq [
+            Opt (
+              Alt [|
+                Token (Literal "ref");
+                Token (Literal "in");
+              |];
+            );
+            Alt [|
+              Token (Name "expression");
+              Token (Name "declaration_expression");
+            |];
+          ];
         |];
       ];
       Token (Name "semgrep_variadic_metavariable");
@@ -572,7 +616,13 @@ let children_regexps : (string * Run.exp option) list = [
     Seq [
       Token (Name "expression");
       Token (Literal "as");
-      Token (Name "type");
+      Alt [|
+        Token (Name "type");
+        Seq [
+          Token (Name "name");
+          Token (Name "type_operand_end");
+        ];
+      |];
     ];
   );
   "assignment_expression",
@@ -659,12 +709,6 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal "]");
     ];
   );
-  "attribute_list_",
-  Some (
-    Alt [|
-      Token (Name "attribute_list");
-    |];
-  );
   "await_expression",
   Some (
     Seq [
@@ -675,106 +719,8 @@ let children_regexps : (string * Run.exp option) list = [
   "binary_expression",
   Some (
     Alt [|
-      Seq [
-        Token (Name "expression");
-        Token (Literal "&&");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "||");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal ">>");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal ">>>");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "<<");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "&");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "^");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "|");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "+");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "-");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "*");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "/");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "%");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "<");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "<=");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "==");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "!=");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal ">=");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal ">");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "??");
-        Token (Name "expression");
-      ];
+      Token (Name "tight_binary_expression");
+      Token (Name "loose_binary_expression");
     |];
   );
   "block",
@@ -804,11 +750,15 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal "]");
     ];
   );
+  "case_expression", Some (Token (Name "expression"););
   "cast_expression",
   Some (
     Seq [
       Token (Literal "(");
-      Token (Name "type");
+      Alt [|
+        Token (Name "type");
+        Token (Name "generic_cast_type");
+      |];
       Token (Literal ")");
       Token (Name "expression");
     ];
@@ -841,9 +791,7 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Token (Literal "when");
-      Token (Literal "(");
-      Token (Name "expression");
-      Token (Literal ")");
+      Token (Name "parenthesized_operand");
     ];
   );
   "checked_expression",
@@ -880,21 +828,40 @@ let children_regexps : (string * Run.exp option) list = [
     Seq [
       Token (Literal "[");
       Opt (
-        Seq [
-          Token (Name "collection_element");
-          Repeat (
-            Seq [
-              Token (Literal ",");
-              Token (Name "collection_element");
-            ];
-          );
-          Opt (
-            Token (Literal ",");
-          );
-        ];
+        Alt [|
+          Seq [
+            Token (Name "with_element");
+            Opt (
+              Seq [
+                Token (Literal ",");
+                Opt (
+                  Token (Name "collection_items");
+                );
+              ];
+            );
+          ];
+          Token (Name "collection_items");
+        |];
       );
       Token (Literal "]");
     ];
+  );
+  "collection_items",
+  Some (
+    Alt [|
+      Seq [
+        Repeat1 (
+          Seq [
+            Token (Name "collection_element");
+            Token (Literal ",");
+          ];
+        );
+        Opt (
+          Token (Name "collection_element");
+        );
+      ];
+      Token (Name "collection_element");
+    |];
   );
   "complex_invocation_expression",
   Some (
@@ -904,7 +871,6 @@ let children_regexps : (string * Run.exp option) list = [
         Token (Name "element_access_expression");
         Token (Name "invocation_expression");
         Token (Name "parenthesized_expression");
-        Token (Name "conditional_access_expression");
         Token (Name "cast_expression");
       |];
       Token (Name "argument_list");
@@ -912,44 +878,145 @@ let children_regexps : (string * Run.exp option) list = [
   );
   "conditional_access_expression",
   Some (
+    Alt [|
+      Seq [
+        Token (Name "expression");
+        Token (Name "conditional_member_question");
+        Alt [|
+          Token (Name "conditional_binding_chain");
+          Token (Name "conditional_binding_conditional_access");
+        |];
+      ];
+      Seq [
+        Token (Name "conditional_access_receiver");
+        Token (Literal "?");
+        Alt [|
+          Token (Name "conditional_binding_chain");
+          Token (Name "conditional_binding_conditional_access");
+        |];
+      ];
+    |];
+  );
+  "conditional_access_receiver",
+  Some (
+    Alt [|
+      Token (Literal "this");
+      Token (Literal "base");
+      Token (Name "literal");
+      Token (Name "interpolated_string_expression");
+      Token (Name "simple_name");
+      Token (Name "member_access_expression");
+      Token (Name "conditional_access_expression");
+      Token (Name "invocation_expression");
+      Token (Name "element_access_expression");
+      Token (Name "tuple_expression");
+      Token (Name "parenthesized_expression");
+      Token (Name "parenthesized_lvalue_expression");
+      Token (Name "postfix_unary_expression");
+      Token (Name "object_creation_expression");
+      Token (Name "implicit_object_creation_expression");
+      Token (Name "anonymous_object_creation_expression");
+      Token (Name "array_creation_expression");
+      Token (Name "implicit_array_creation_expression");
+      Token (Name "typeof_expression");
+      Token (Name "sizeof_expression");
+      Token (Name "checked_expression");
+      Token (Name "unsafe_expression");
+      Token (Name "default_expression");
+    |];
+  );
+  "conditional_binding_chain",
+  Some (
+    Alt [|
+      Token (Name "member_binding_expression");
+      Token (Name "bracketed_argument_list");
+      Token (Name "conditional_binding_member_access");
+      Token (Name "conditional_binding_invocation");
+      Token (Name "conditional_binding_element_access");
+    |];
+  );
+  "conditional_binding_conditional_access",
+  Some (
+    Alt [|
+      Seq [
+        Alt [|
+          Token (Name "conditional_binding_chain");
+          Token (Name "conditional_binding_null_forgiving");
+        |];
+        Token (Name "conditional_member_question");
+        Alt [|
+          Token (Name "conditional_binding_chain");
+          Token (Name "conditional_binding_conditional_access");
+        |];
+      ];
+      Seq [
+        Alt [|
+          Token (Name "conditional_binding_chain");
+          Token (Name "conditional_binding_null_forgiving");
+        |];
+        Token (Literal "?");
+        Alt [|
+          Token (Name "conditional_binding_chain");
+          Token (Name "conditional_binding_conditional_access");
+        |];
+      ];
+    |];
+  );
+  "conditional_binding_element_access",
+  Some (
     Seq [
       Alt [|
-        Token (Literal "this");
-        Token (Literal "base");
-        Token (Name "literal");
-        Token (Name "interpolated_string_expression");
-        Token (Name "simple_name");
-        Token (Name "member_access_expression");
-        Token (Name "conditional_access_expression");
-        Token (Name "invocation_expression");
-        Token (Name "element_access_expression");
-        Token (Name "tuple_expression");
-        Token (Name "parenthesized_expression");
-        Token (Name "parenthesized_lvalue_expression");
-        Token (Name "postfix_unary_expression");
-        Token (Name "object_creation_expression");
-        Token (Name "implicit_object_creation_expression");
-        Token (Name "anonymous_object_creation_expression");
-        Token (Name "array_creation_expression");
-        Token (Name "implicit_array_creation_expression");
-        Token (Name "typeof_expression");
-        Token (Name "sizeof_expression");
-        Token (Name "checked_expression");
-        Token (Name "default_expression");
+        Token (Name "conditional_binding_chain");
+        Token (Name "conditional_binding_null_forgiving");
       |];
-      Token (Literal "?");
-      Alt [|
-        Token (Name "member_binding_expression");
-        Token (Name "bracketed_argument_list");
-      |];
+      Token (Name "bracketed_argument_list");
     ];
+  );
+  "conditional_binding_invocation",
+  Some (
+    Seq [
+      Alt [|
+        Token (Name "conditional_binding_chain");
+        Token (Name "conditional_binding_null_forgiving");
+      |];
+      Token (Name "argument_list");
+    ];
+  );
+  "conditional_binding_member_access",
+  Some (
+    Seq [
+      Alt [|
+        Token (Name "conditional_binding_chain");
+        Token (Name "conditional_binding_null_forgiving");
+      |];
+      Token (Literal ".");
+      Token (Name "simple_name");
+    ];
+  );
+  "conditional_binding_null_forgiving",
+  Some (
+    Seq [
+      Alt [|
+        Token (Name "conditional_binding_chain");
+        Token (Name "conditional_binding_null_forgiving");
+      |];
+      Token (Literal "!");
+    ];
+  );
+  "conditional_consequence",
+  Some (
+    Token (Name "expression");
+  );
+  "conditional_constant_pattern",
+  Some (
+    Token (Name "conditional_expression");
   );
   "conditional_expression",
   Some (
     Seq [
       Token (Name "expression");
       Token (Literal "?");
-      Token (Name "expression");
+      Token (Name "conditional_consequence");
       Token (Literal ":");
       Token (Name "expression");
     ];
@@ -957,66 +1024,25 @@ let children_regexps : (string * Run.exp option) list = [
   "constant_pattern",
   Some (
     Alt [|
-      Token (Name "default_expression");
-      Token (Name "interpolated_string_expression");
-      Token (Name "parenthesized_expression");
+      Token (Name "loose_binary_expression");
+      Token (Name "tight_binary_expression");
       Token (Name "postfix_unary_expression");
-      Token (Name "prefix_unary_expression");
-      Token (Name "sizeof_expression");
-      Token (Name "tuple_expression");
-      Token (Name "typeof_expression");
-      Token (Name "member_access_expression");
+      Token (Name "conditional_access_expression");
       Token (Name "name_invocation_pattern");
       Token (Name "complex_invocation_expression");
-      Token (Name "cast_expression");
-      Token (Name "simple_name");
-      Token (Name "literal");
-      Token (Name "constant_pattern_binary_expression");
-    |];
-  );
-  "constant_pattern_binary_expression",
-  Some (
-    Alt [|
-      Seq [
-        Token (Name "expression");
-        Token (Literal ">>");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal ">>>");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "<<");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "+");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "-");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "*");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "/");
-        Token (Name "expression");
-      ];
-      Seq [
-        Token (Name "expression");
-        Token (Literal "%");
-        Token (Name "expression");
-      ];
+      Alt [|
+        Token (Name "checked_expression");
+        Token (Name "default_expression");
+        Token (Name "interpolated_string_expression");
+        Token (Name "parenthesized_expression");
+        Token (Name "prefix_unary_expression");
+        Token (Name "sizeof_expression");
+        Token (Name "typeof_expression");
+        Token (Name "member_access_expression");
+        Token (Name "cast_expression");
+        Token (Name "simple_name");
+        Token (Name "literal");
+      |];
     |];
   );
   "declaration_expression",
@@ -1060,16 +1086,17 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal "do");
       Token (Name "statement");
       Token (Literal "while");
-      Token (Literal "(");
-      Token (Name "expression");
-      Token (Literal ")");
+      Token (Name "parenthesized_condition");
       Token (Literal ";");
     ];
   );
   "element_access_expression",
   Some (
     Seq [
-      Token (Name "expression");
+      Alt [|
+        Token (Name "expression");
+        Token (Name "lvalue_expression");
+      |];
       Token (Name "bracketed_argument_list");
     ];
   );
@@ -1089,7 +1116,19 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Alt [|
       Seq [
-        Token (Name "expression_statement_expression");
+        Alt [|
+          Alt [|
+            Token (Name "assignment_expression");
+            Token (Name "postfix_unary_expression");
+            Token (Name "prefix_unary_expression");
+            Token (Name "await_expression");
+            Token (Name "object_creation_expression");
+            Token (Name "parenthesized_expression");
+          |];
+          Token (Name "invocation_expression");
+          Token (Name "var_deconstruction_assignment");
+          Token (Name "conditional_access_expression");
+        |];
         Token (Literal ";");
       ];
       Seq [
@@ -1113,18 +1152,6 @@ let children_regexps : (string * Run.exp option) list = [
         Token (Name "typed_metavariable");
         Token (Literal ";");
       ];
-    |];
-  );
-  "expression_statement_expression",
-  Some (
-    Alt [|
-      Token (Name "assignment_expression");
-      Token (Name "invocation_expression");
-      Token (Name "postfix_unary_expression");
-      Token (Name "prefix_unary_expression");
-      Token (Name "await_expression");
-      Token (Name "object_creation_expression");
-      Token (Name "parenthesized_expression");
     |];
   );
   "finally_clause",
@@ -1157,24 +1184,41 @@ let children_regexps : (string * Run.exp option) list = [
     Seq [
       Token (Literal "(");
       Opt (
-        Alt [|
-          Token (Name "variable_declaration");
-          Seq [
-            Token (Name "expression");
-            Repeat (
-              Seq [
-                Token (Literal ",");
-                Token (Name "expression");
-              ];
-            );
-          ];
-        |];
+        Token (Name "for_statement_initializer");
       );
+      Token (Name "for_statement_tail");
+    ];
+  );
+  "for_statement_initializer",
+  Some (
+    Alt [|
+      Token (Name "variable_declaration");
+      Token (Name "var_deconstruction_assignment");
+      Seq [
+        Token (Name "expression");
+        Repeat (
+          Seq [
+            Token (Literal ",");
+            Token (Name "expression");
+          ];
+        );
+      ];
+    |];
+  );
+  "for_statement_tail",
+  Some (
+    Seq [
       Token (Literal ";");
       Opt (
         Token (Name "expression");
       );
       Token (Literal ";");
+      Token (Name "for_update");
+    ];
+  );
+  "for_update",
+  Some (
+    Seq [
       Opt (
         Seq [
           Token (Name "expression");
@@ -1204,20 +1248,22 @@ let children_regexps : (string * Run.exp option) list = [
       );
       Token (Literal "foreach");
       Token (Literal "(");
-      Alt [|
-        Seq [
-          Token (Name "type");
-          Alt [|
-            Token (Name "identifier");
-            Token (Name "tuple_pattern");
-          |];
-        ];
-        Token (Name "expression");
-      |];
+      Token (Name "foreach_target");
       Token (Literal "in");
       Token (Name "expression");
       Token (Literal ")");
     ];
+  );
+  "foreach_target",
+  Some (
+    Alt [|
+      Seq [
+        Token (Name "type");
+        Token (Name "identifier");
+      ];
+      Token (Name "var_deconstruction");
+      Token (Name "expression");
+    |];
   );
   "from_clause",
   Some (
@@ -1226,7 +1272,10 @@ let children_regexps : (string * Run.exp option) list = [
       Opt (
         Token (Name "type");
       );
-      Token (Name "identifier");
+      Alt [|
+        Token (Name "identifier");
+        Token (Name "discard");
+      |];
       Token (Literal "in");
       Token (Name "expression");
     ];
@@ -1250,9 +1299,22 @@ let children_regexps : (string * Run.exp option) list = [
           Token (Literal "ref");
           Token (Literal "out");
           Token (Literal "in");
+          Seq [
+            Token (Literal "ref");
+            Token (Literal "readonly");
+          ];
         |];
       );
-      Token (Name "ref_base_type");
+      Alt [|
+        Token (Name "implicit_type");
+        Token (Name "name");
+        Token (Name "nullable_type");
+        Token (Name "array_type");
+        Token (Name "pointer_type");
+        Token (Name "function_pointer_type");
+        Token (Name "predefined_type");
+        Token (Name "tuple_type");
+      |];
     ];
   );
   "function_pointer_type",
@@ -1274,6 +1336,13 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal ">");
     ];
   );
+  "generic_cast_type",
+  Some (
+    Alt [|
+      Token (Name "generic_name");
+      Token (Name "qualified_generic_name");
+    |];
+  );
   "generic_name",
   Some (
     Seq [
@@ -1291,10 +1360,7 @@ let children_regexps : (string * Run.exp option) list = [
           Token (Literal "default");
         |];
       );
-      Opt (
-        Token (Name "expression");
-      );
-      Token (Literal ";");
+      Token (Name "jump_statement_tail");
     ];
   );
   "group_clause",
@@ -1310,15 +1376,15 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Token (Literal "if");
-      Token (Literal "(");
-      Token (Name "expression");
-      Token (Literal ")");
+      Token (Name "parenthesized_condition");
       Token (Name "statement");
       Opt (
-        Seq [
-          Token (Literal "else");
-          Token (Name "statement");
-        ];
+        Alt [|
+          Seq [
+            Token (Literal "else");
+            Token (Name "statement");
+          ];
+        |];
       );
     ];
   );
@@ -1358,35 +1424,26 @@ let children_regexps : (string * Run.exp option) list = [
     Seq [
       Token (Literal "{");
       Opt (
-        Seq [
-          Token (Name "expression");
-          Repeat (
-            Seq [
-              Token (Literal ",");
-              Token (Name "expression");
-            ];
-          );
-        ];
-      );
-      Opt (
-        Token (Literal ",");
+        Token (Name "initializer_items");
       );
       Token (Literal "}");
     ];
   );
-  "interpolated_raw_string_content",
+  "initializer_items",
   Some (
     Alt [|
-      Token (Name "interpolation_string_content");
-      Token (Name "interpolation");
-    |];
-  );
-  "interpolated_string_content",
-  Some (
-    Alt [|
-      Token (Name "interpolation_string_content");
-      Token (Name "escape_sequence");
-      Token (Name "interpolation");
+      Seq [
+        Repeat1 (
+          Seq [
+            Token (Name "expression");
+            Token (Literal ",");
+          ];
+        );
+        Opt (
+          Token (Name "expression");
+        );
+      ];
+      Token (Name "expression");
     |];
   );
   "interpolated_string_expression",
@@ -1396,7 +1453,11 @@ let children_regexps : (string * Run.exp option) list = [
         Token (Name "interpolation_regular_start");
         Token (Name "interpolation_start_quote");
         Repeat (
-          Token (Name "interpolated_string_content");
+          Alt [|
+            Token (Name "interpolation_string_content");
+            Token (Name "escape_sequence");
+            Token (Name "interpolation");
+          |];
         );
         Token (Name "interpolation_end_quote");
       ];
@@ -1404,7 +1465,10 @@ let children_regexps : (string * Run.exp option) list = [
         Token (Name "interpolation_verbatim_start");
         Token (Name "interpolation_start_quote");
         Repeat (
-          Token (Name "interpolated_verbatim_string_content");
+          Alt [|
+            Token (Name "interpolation_string_content");
+            Token (Name "interpolation");
+          |];
         );
         Token (Name "interpolation_end_quote");
       ];
@@ -1412,17 +1476,13 @@ let children_regexps : (string * Run.exp option) list = [
         Token (Name "interpolation_raw_start");
         Token (Name "interpolation_start_quote");
         Repeat (
-          Token (Name "interpolated_raw_string_content");
+          Alt [|
+            Token (Name "interpolation_string_content");
+            Token (Name "interpolation");
+          |];
         );
         Token (Name "interpolation_end_quote");
       ];
-    |];
-  );
-  "interpolated_verbatim_string_content",
-  Some (
-    Alt [|
-      Token (Name "interpolation_string_content");
-      Token (Name "interpolation");
     |];
   );
   "interpolation",
@@ -1449,7 +1509,10 @@ let children_regexps : (string * Run.exp option) list = [
   "invocation_expression",
   Some (
     Seq [
-      Token (Name "expression");
+      Alt [|
+        Token (Name "expression");
+        Token (Name "lvalue_expression");
+      |];
       Token (Name "argument_list");
     ];
   );
@@ -1458,32 +1521,41 @@ let children_regexps : (string * Run.exp option) list = [
     Seq [
       Token (Name "expression");
       Token (Literal "is");
-      Token (Name "type");
+      Alt [|
+        Token (Name "type");
+        Seq [
+          Token (Name "name");
+          Token (Name "type_operand_end");
+        ];
+      |];
     ];
   );
   "is_pattern_expression",
   Some (
-    Seq [
-      Token (Name "expression");
-      Token (Literal "is");
-      Token (Name "pattern");
-    ];
-  );
-  "join_body",
-  Some (
-    Seq [
-      Token (Literal "on");
-      Token (Name "expression");
-      Token (Literal "equals");
-      Token (Name "expression");
-    ];
+    Alt [|
+      Seq [
+        Token (Name "expression");
+        Token (Literal "is");
+        Token (Name "pattern");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal "is");
+        Token (Name "pattern");
+        Token (Literal ".");
+        Token (Name "skipped_text_never");
+      ];
+    |];
   );
   "join_clause",
   Some (
     Seq [
       Token (Literal "join");
       Token (Name "join_header");
-      Token (Name "join_body");
+      Token (Literal "on");
+      Token (Name "expression");
+      Token (Literal "equals");
+      Token (Name "expression");
       Opt (
         Token (Name "join_into_clause");
       );
@@ -1498,6 +1570,15 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "identifier");
       Token (Literal "in");
       Token (Name "expression");
+    ];
+  );
+  "jump_statement_tail",
+  Some (
+    Seq [
+      Opt (
+        Token (Name "expression");
+      );
+      Token (Literal ";");
     ];
   );
   "labeled_statement",
@@ -1523,7 +1604,7 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Repeat (
-        Token (Name "attribute_list_");
+        Token (Name "attribute_list");
       );
       Repeat (
         Alt [|
@@ -1534,16 +1615,46 @@ let children_regexps : (string * Run.exp option) list = [
       Opt (
         Token (Name "type");
       );
-      Token (Name "lambda_parameters");
+      Alt [|
+        Token (Name "parameter_list");
+        Token (Name "identifier");
+        Seq [
+          Token (Name "lambda_paren_open");
+          Repeat (
+            Token (Name "attribute_list");
+          );
+          Repeat (
+            Alt [|
+              Token (Literal "scoped");
+              Token (Literal "ref");
+              Token (Literal "out");
+              Token (Literal "in");
+              Token (Literal "readonly");
+            |];
+          );
+          Token (Name "identifier");
+          Repeat (
+            Seq [
+              Token (Literal ",");
+              Repeat (
+                Token (Name "attribute_list");
+              );
+              Repeat (
+                Alt [|
+                  Token (Literal "scoped");
+                  Token (Literal "ref");
+                  Token (Literal "out");
+                  Token (Literal "in");
+                  Token (Literal "readonly");
+                |];
+              );
+              Token (Name "identifier");
+            ];
+          );
+          Token (Literal ")");
+        ];
+      |];
     ];
-  );
-  "lambda_parameters",
-  Some (
-    Alt [|
-      Token (Name "parameter_list");
-      Token (Name "identifier");
-      Token (Name "implicit_parameter_list_with_modifiers");
-    |];
   );
   "let_clause",
   Some (
@@ -1555,6 +1666,16 @@ let children_regexps : (string * Run.exp option) list = [
     ];
   );
   "list_pattern",
+  Some (
+    Alt [|
+      Token (Name "list_pattern_body");
+      Seq [
+        Token (Name "list_pattern_body");
+        Token (Name "variable_designation");
+      ];
+    |];
+  );
+  "list_pattern_body",
   Some (
     Seq [
       Token (Literal "[");
@@ -1579,9 +1700,6 @@ let children_regexps : (string * Run.exp option) list = [
         ];
       );
       Token (Literal "]");
-      Opt (
-        Token (Name "variable_designation");
-      );
     ];
   );
   "local_declaration_statement",
@@ -1604,17 +1722,13 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Repeat (
-        Token (Name "attribute_list_");
+        Token (Name "attribute_list");
       );
       Repeat (
         Token (Name "modifier");
       );
       Token (Name "type");
-      Token (Name "identifier");
-      Opt (
-        Token (Name "type_parameter_list");
-      );
-      Token (Name "parameter_list");
+      Token (Name "method_signature");
     ];
   );
   "local_function_statement",
@@ -1631,23 +1745,93 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Token (Literal "lock");
-      Token (Literal "(");
-      Token (Name "expression");
-      Token (Literal ")");
+      Token (Name "parenthesized_operand");
       Token (Name "statement");
     ];
+  );
+  "loose_binary_expression",
+  Some (
+    Alt [|
+      Seq [
+        Token (Name "expression");
+        Token (Literal "&&");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal "||");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal "&");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal "^");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal "|");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Alt [|
+          Token (Literal "<");
+          Token (Name "less_than");
+        |];
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal "<=");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal "==");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal "!=");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal ">=");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal ">");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal "??");
+        Token (Name "expression");
+      ];
+    |];
   );
   "lvalue_expression",
   Some (
     Alt [|
+      Token (Literal "async");
       Token (Literal "this");
       Token (Name "member_access_expression");
       Token (Name "tuple_expression");
       Token (Name "simple_name");
       Token (Name "element_access_expression");
+      Token (Name "checked_expression");
+      Token (Name "refvalue_expression");
       Token (Name "bracketed_argument_list");
       Token (Name "pointer_indirection_expression");
       Token (Name "parenthesized_lvalue_expression");
+      Token (Name "invocation_expression");
       Token (Name "conditional_access_expression");
     |];
   );
@@ -1655,9 +1839,7 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Token (Literal "__makeref");
-      Token (Literal "(");
-      Token (Name "expression");
-      Token (Literal ")");
+      Token (Name "parenthesized_operand");
     ];
   );
   "member_access_ellipsis_expression",
@@ -1665,6 +1847,7 @@ let children_regexps : (string * Run.exp option) list = [
     Seq [
       Alt [|
         Token (Name "expression");
+        Token (Name "lvalue_expression");
         Token (Name "predefined_type");
         Token (Name "name");
       |];
@@ -1680,6 +1863,7 @@ let children_regexps : (string * Run.exp option) list = [
     Seq [
       Alt [|
         Token (Name "expression");
+        Token (Name "lvalue_expression");
         Token (Name "predefined_type");
         Token (Name "name");
       |];
@@ -1695,6 +1879,16 @@ let children_regexps : (string * Run.exp option) list = [
     Seq [
       Token (Literal ".");
       Token (Name "simple_name");
+    ];
+  );
+  "method_signature",
+  Some (
+    Seq [
+      Token (Name "identifier");
+      Opt (
+        Token (Name "type_parameter_list");
+      );
+      Token (Name "parameter_list");
     ];
   );
   "name",
@@ -1726,14 +1920,20 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "binary_expression");
       Token (Name "interpolated_string_expression");
       Token (Name "conditional_expression");
-      Token (Name "conditional_access_expression");
       Token (Name "literal");
-      Token (Name "expression_statement_expression");
+      Alt [|
+        Token (Name "assignment_expression");
+        Token (Name "postfix_unary_expression");
+        Token (Name "prefix_unary_expression");
+        Token (Name "await_expression");
+        Token (Name "object_creation_expression");
+        Token (Name "parenthesized_expression");
+      |];
       Token (Name "is_expression");
       Token (Name "is_pattern_expression");
       Token (Name "as_expression");
       Token (Name "cast_expression");
-      Token (Name "checked_expression");
+      Token (Name "unsafe_expression");
       Token (Name "collection_expression");
       Token (Name "switch_expression");
       Token (Name "throw_expression");
@@ -1746,7 +1946,6 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "ref_expression");
       Token (Name "address_of_expression");
       Token (Name "reftype_expression");
-      Token (Name "refvalue_expression");
       Token (Name "stackalloc_expression");
       Token (Name "range_expression");
       Token (Name "array_creation_expression");
@@ -1817,23 +2016,37 @@ let children_regexps : (string * Run.exp option) list = [
       );
     ];
   );
+  "out_argument",
+  Some (
+    Seq [
+      Token (Literal "out");
+      Alt [|
+        Token (Name "expression");
+        Token (Name "declaration_expression");
+      |];
+    ];
+  );
   "parameter",
   Some (
     Alt [|
       Seq [
         Repeat (
-          Token (Name "attribute_list_");
+          Token (Name "attribute_list");
         );
         Opt (
           Seq [
             Repeat (
               Alt [|
-                Token (Literal "this");
-                Token (Literal "scoped");
-                Token (Literal "ref");
-                Token (Literal "out");
-                Token (Literal "in");
-                Token (Literal "readonly");
+                Alt [|
+                  Token (Literal "this");
+                  Token (Literal "scoped");
+                  Token (Literal "ref");
+                  Token (Literal "readonly");
+                |];
+                Alt [|
+                  Token (Literal "out");
+                  Token (Literal "in");
+                |];
               |];
             );
             Token (Name "type");
@@ -1841,10 +2054,7 @@ let children_regexps : (string * Run.exp option) list = [
         );
         Token (Name "identifier");
         Opt (
-          Seq [
-            Token (Literal "=");
-            Token (Name "expression");
-          ];
+          Token (Name "variable_initializer");
         );
       ];
       Token (Name "ellipsis");
@@ -1854,7 +2064,7 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Repeat (
-        Token (Name "attribute_list_");
+        Token (Name "attribute_list");
       );
       Token (Literal "params");
       Token (Name "type");
@@ -1885,6 +2095,14 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal ")");
     ];
   );
+  "parenthesized_condition",
+  Some (
+    Seq [
+      Token (Literal "(");
+      Token (Name "expression");
+      Token (Literal ")");
+    ];
+  );
   "parenthesized_expression",
   Some (
     Seq [
@@ -1897,7 +2115,18 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Token (Literal "(");
-      Token (Name "lvalue_expression");
+      Alt [|
+        Token (Name "lvalue_expression");
+        Token (Name "ref_conditional_expression");
+      |];
+      Token (Literal ")");
+    ];
+  );
+  "parenthesized_operand",
+  Some (
+    Seq [
+      Token (Literal "(");
+      Token (Name "expression");
       Token (Literal ")");
     ];
   );
@@ -1923,6 +2152,7 @@ let children_regexps : (string * Run.exp option) list = [
     Alt [|
       Token (Name "constant_pattern");
       Token (Name "declaration_pattern");
+      Token (Name "var_deconstruction");
       Token (Name "discard");
       Token (Name "recursive_pattern");
       Token (Name "var_pattern");
@@ -1934,11 +2164,13 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "and_pattern");
       Token (Name "list_pattern");
       Token (Name "type_pattern");
+      Token (Name "ellipsis");
     |];
   );
   "pointer_base_type",
   Some (
     Alt [|
+      Token (Name "array_type");
       Token (Name "name");
       Token (Name "nullable_type");
       Token (Name "pointer_type");
@@ -1947,11 +2179,48 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "tuple_type");
     |];
   );
+  "pointer_cast_expression",
+  Some (
+    Seq [
+      Token (Literal "(");
+      Token (Name "pointer_type");
+      Token (Literal ")");
+      Alt [|
+        Token (Name "lvalue_expression");
+        Token (Name "parenthesized_expression");
+        Token (Name "pointer_cast_postfix_operand");
+        Token (Name "pointer_cast_expression");
+        Token (Name "pointer_step_expression");
+        Token (Name "address_of_expression");
+      |];
+    ];
+  );
+  "pointer_cast_postfix_operand",
+  Some (
+    Token (Name "postfix_unary_expression");
+  );
   "pointer_indirection_expression",
   Some (
     Seq [
       Token (Literal "*");
-      Token (Name "expression");
+      Alt [|
+        Token (Name "lvalue_expression");
+        Token (Name "parenthesized_expression");
+        Token (Name "postfix_unary_expression");
+        Token (Name "pointer_step_expression");
+        Token (Name "pointer_cast_expression");
+        Token (Name "address_of_expression");
+      |];
+    ];
+  );
+  "pointer_step_expression",
+  Some (
+    Seq [
+      Alt [|
+        Token (Literal "++");
+        Token (Literal "--");
+      |];
+      Token (Name "lvalue_expression");
     ];
   );
   "pointer_type",
@@ -1984,7 +2253,10 @@ let children_regexps : (string * Run.exp option) list = [
   "postfix_unary_expression",
   Some (
     Seq [
-      Token (Name "expression");
+      Alt [|
+        Token (Name "expression");
+        Token (Name "lvalue_expression");
+      |];
       Alt [|
         Token (Literal "++");
         Token (Literal "--");
@@ -1998,11 +2270,13 @@ let children_regexps : (string * Run.exp option) list = [
       Alt [|
         Token (Literal "++");
         Token (Literal "--");
-        Token (Literal "+");
-        Token (Literal "-");
+        Alt [|
+          Token (Literal "+");
+          Token (Literal "-");
+          Token (Literal "^");
+        |];
         Token (Literal "!");
         Token (Literal "~");
-        Token (Literal "^");
       |];
       Token (Name "expression");
     ];
@@ -2028,6 +2302,14 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal "}");
     ];
   );
+  "qualified_generic_name",
+  Some (
+    Seq [
+      Token (Name "name");
+      Token (Literal ".");
+      Token (Name "generic_name");
+    ];
+  );
   "qualified_name",
   Some (
     Seq [
@@ -2036,48 +2318,57 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "simple_name");
     ];
   );
-  "query_body",
+  "query_expression",
   Some (
     Seq [
+      Token (Name "from_clause");
       Repeat (
-        Token (Name "query_clause");
+        Alt [|
+          Token (Name "from_clause");
+          Token (Name "join_clause");
+          Token (Name "let_clause");
+          Token (Name "order_by_clause");
+          Token (Name "where_clause");
+        |];
       );
-      Token (Name "select_or_group_clause");
+      Alt [|
+        Token (Name "group_clause");
+        Token (Name "select_clause");
+      |];
       Repeat (
         Seq [
           Token (Literal "into");
           Token (Name "identifier");
           Repeat (
-            Token (Name "query_clause");
+            Alt [|
+              Token (Name "from_clause");
+              Token (Name "join_clause");
+              Token (Name "let_clause");
+              Token (Name "order_by_clause");
+              Token (Name "where_clause");
+            |];
           );
-          Token (Name "select_or_group_clause");
+          Alt [|
+            Token (Name "group_clause");
+            Token (Name "select_clause");
+          |];
         ];
       );
     ];
   );
-  "query_clause",
-  Some (
-    Alt [|
-      Token (Name "from_clause");
-      Token (Name "join_clause");
-      Token (Name "let_clause");
-      Token (Name "order_by_clause");
-      Token (Name "where_clause");
-    |];
-  );
-  "query_expression",
-  Some (
-    Seq [
-      Token (Name "from_clause");
-      Token (Name "query_body");
-    ];
-  );
   "range_expression",
   Some (
-    Seq [
-      Opt (
+    Alt [|
+      Seq [
         Token (Name "expression");
-      );
+        Token (Name "range_tail");
+      ];
+      Token (Name "range_tail");
+    |];
+  );
+  "range_tail",
+  Some (
+    Seq [
       Token (Literal "..");
       Opt (
         Token (Name "expression");
@@ -2103,51 +2394,44 @@ let children_regexps : (string * Run.exp option) list = [
         );
       ];
       Seq [
+        Opt (
+          Token (Name "type");
+        );
+        Token (Name "recursive_pattern_clauses");
+      ];
+    |];
+  );
+  "recursive_pattern_clauses",
+  Some (
+    Alt [|
+      Seq [
         Token (Name "positional_pattern_clause");
         Token (Name "variable_designation");
       ];
       Token (Name "positional_pattern_clause");
       Seq [
-        Token (Name "type");
-        Alt [|
-          Seq [
-            Token (Name "positional_pattern_clause");
-            Opt (
-              Token (Name "property_pattern_clause");
-            );
-          ];
-          Token (Name "property_pattern_clause");
-        |];
         Opt (
-          Token (Name "variable_designation");
-        );
-      ];
-      Seq [
-        Alt [|
-          Seq [
+          Alt [|
             Token (Name "positional_pattern_clause");
-            Token (Name "property_pattern_clause");
-          ];
-          Token (Name "property_pattern_clause");
-        |];
+            Token (Name "single_positional_pattern_clause");
+          |];
+        );
+        Token (Name "property_pattern_clause");
         Opt (
           Token (Name "variable_designation");
         );
       ];
     |];
   );
-  "ref_base_type",
+  "ref_conditional_expression",
   Some (
-    Alt [|
-      Token (Name "implicit_type");
-      Token (Name "name");
-      Token (Name "nullable_type");
-      Token (Name "array_type");
-      Token (Name "pointer_type");
-      Token (Name "function_pointer_type");
-      Token (Name "predefined_type");
-      Token (Name "tuple_type");
-    |];
+    Seq [
+      Token (Name "expression");
+      Token (Literal "?");
+      Token (Name "ref_expression");
+      Token (Literal ":");
+      Token (Name "ref_expression");
+    ];
   );
   "ref_expression",
   Some (
@@ -2170,9 +2454,7 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Token (Literal "__reftype");
-      Token (Literal "(");
-      Token (Name "expression");
-      Token (Literal ")");
+      Token (Name "parenthesized_operand");
     ];
   );
   "refvalue_expression",
@@ -2211,24 +2493,17 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Token (Literal "return");
-      Opt (
-        Token (Name "expression");
-      );
-      Token (Literal ";");
+      Token (Name "jump_statement_tail");
     ];
-  );
-  "scoped_base_type",
-  Some (
-    Alt [|
-      Token (Name "name");
-      Token (Name "ref_type");
-    |];
   );
   "scoped_type",
   Some (
     Seq [
       Token (Literal "scoped");
-      Token (Name "scoped_base_type");
+      Alt [|
+        Token (Name "name");
+        Token (Name "ref_type");
+      |];
     ];
   );
   "select_clause",
@@ -2238,19 +2513,20 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "expression");
     ];
   );
-  "select_or_group_clause",
-  Some (
-    Alt [|
-      Token (Name "group_clause");
-      Token (Name "select_clause");
-    |];
-  );
   "simple_name",
   Some (
     Alt [|
       Token (Name "identifier");
       Token (Name "generic_name");
     |];
+  );
+  "single_positional_pattern_clause",
+  Some (
+    Seq [
+      Token (Literal "(");
+      Token (Name "pattern");
+      Token (Literal ")");
+    ];
   );
   "sizeof_expression",
   Some (
@@ -2263,12 +2539,13 @@ let children_regexps : (string * Run.exp option) list = [
   );
   "slice_pattern",
   Some (
-    Seq [
+    Alt [|
       Token (Literal "..");
-      Opt (
+      Seq [
+        Token (Literal "..");
         Token (Name "pattern");
-      );
-    ];
+      ];
+    |];
   );
   "spread_element",
   Some (
@@ -2320,18 +2597,19 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Opt (
-        Alt [|
-          Seq [
+        Seq [
+          Alt [|
             Token (Name "expression");
-            Token (Literal ":");
-          ];
-          Seq [
             Token (Name "identifier");
-            Token (Literal ":");
-          ];
-        |];
+            Token (Name "keyword_argument_name");
+          |];
+          Token (Literal ":");
+        ];
       );
-      Token (Name "pattern");
+      Alt [|
+        Token (Name "pattern");
+        Token (Name "conditional_constant_pattern");
+      |];
     ];
   );
   "switch_body",
@@ -2349,23 +2627,6 @@ let children_regexps : (string * Run.exp option) list = [
     Seq [
       Token (Name "expression");
       Token (Literal "switch");
-      Token (Name "switch_expression_body");
-    ];
-  );
-  "switch_expression_arm",
-  Some (
-    Seq [
-      Token (Name "pattern");
-      Opt (
-        Token (Name "when_clause");
-      );
-      Token (Literal "=>");
-      Token (Name "expression");
-    ];
-  );
-  "switch_expression_body",
-  Some (
-    Seq [
       Token (Literal "{");
       Opt (
         Seq [
@@ -2384,6 +2645,23 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal "}");
     ];
   );
+  "switch_expression_arm",
+  Some (
+    Seq [
+      Token (Name "pattern");
+      Opt (
+        Token (Name "when_clause");
+      );
+      Token (Name "switch_expression_arm_tail");
+    ];
+  );
+  "switch_expression_arm_tail",
+  Some (
+    Seq [
+      Token (Literal "=>");
+      Token (Name "expression");
+    ];
+  );
   "switch_section",
   Some (
     Seq [
@@ -2391,7 +2669,7 @@ let children_regexps : (string * Run.exp option) list = [
         Seq [
           Token (Literal "case");
           Alt [|
-            Token (Name "expression");
+            Token (Name "case_expression");
             Seq [
               Token (Name "pattern");
               Opt (
@@ -2434,11 +2712,53 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Token (Literal "throw");
-      Opt (
-        Token (Name "expression");
-      );
-      Token (Literal ";");
+      Token (Name "jump_statement_tail");
     ];
+  );
+  "tight_binary_expression",
+  Some (
+    Alt [|
+      Seq [
+        Token (Name "expression");
+        Token (Literal ">>");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal ">>>");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal "<<");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal "+");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal "-");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal "*");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal "/");
+        Token (Name "expression");
+      ];
+      Seq [
+        Token (Name "expression");
+        Token (Literal "%");
+        Token (Name "expression");
+      ];
+    |];
   );
   "try_statement",
   Some (
@@ -2453,24 +2773,54 @@ let children_regexps : (string * Run.exp option) list = [
       );
     ];
   );
-  "tuple_element",
+  "tuple_argument",
   Some (
     Seq [
-      Token (Name "type");
       Opt (
-        Token (Name "identifier");
+        Seq [
+          Alt [|
+            Token (Name "identifier");
+            Token (Name "keyword_argument_name");
+          |];
+          Token (Literal ":");
+        ];
       );
+      Alt [|
+        Token (Name "out_argument");
+        Seq [
+          Opt (
+            Alt [|
+              Token (Literal "ref");
+              Token (Literal "in");
+            |];
+          );
+          Alt [|
+            Token (Name "expression");
+            Token (Name "declaration_expression");
+          |];
+        ];
+      |];
     ];
+  );
+  "tuple_element",
+  Some (
+    Alt [|
+      Token (Name "type");
+      Seq [
+        Token (Name "type");
+        Token (Name "identifier");
+      ];
+    |];
   );
   "tuple_expression",
   Some (
     Seq [
       Token (Literal "(");
-      Token (Name "argument");
+      Token (Name "tuple_argument");
       Repeat1 (
         Seq [
           Token (Literal ",");
-          Token (Name "argument");
+          Token (Name "tuple_argument");
         ];
       );
       Token (Literal ")");
@@ -2530,7 +2880,7 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Repeat (
-        Token (Name "attribute_list_");
+        Token (Name "attribute_list");
       );
       Opt (
         Alt [|
@@ -2544,24 +2894,23 @@ let children_regexps : (string * Run.exp option) list = [
   "type_parameter_constraint",
   Some (
     Alt [|
-      Alt [|
-        Seq [
-          Token (Literal "class");
-          Opt (
-            Token (Literal "?");
-          );
-        ];
-        Token (Literal "struct");
-        Token (Literal "notnull");
-        Token (Literal "unmanaged");
-        Token (Name "constructor_constraint");
-        Token (Name "type");
-      |];
+      Seq [
+        Token (Literal "class");
+        Opt (
+          Token (Literal "?");
+        );
+      ];
+      Token (Literal "struct");
+      Token (Literal "notnull");
+      Token (Literal "unmanaged");
+      Token (Literal "default");
+      Token (Name "constructor_constraint");
       Seq [
         Token (Literal "allows");
         Token (Literal "ref");
         Token (Literal "struct");
       ];
+      Token (Name "type");
     |];
   );
   "type_parameter_constraints_clause",
@@ -2612,6 +2961,13 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal ")");
     ];
   );
+  "unsafe_expression",
+  Some (
+    Seq [
+      Token (Literal "unsafe");
+      Token (Name "parenthesized_operand");
+    ];
+  );
   "unsafe_statement",
   Some (
     Seq [
@@ -2653,11 +3009,16 @@ let children_regexps : (string * Run.exp option) list = [
     Seq [
       Token (Name "identifier");
       Opt (
-        Seq [
-          Token (Literal "=");
-          Token (Name "expression");
-        ];
+        Token (Name "variable_initializer");
       );
+    ];
+  );
+  "var_deconstruction_assignment",
+  Some (
+    Seq [
+      Token (Name "var_deconstruction");
+      Token (Literal "=");
+      Token (Name "expression");
     ];
   );
   "variable_declaration",
@@ -2676,19 +3037,20 @@ let children_regexps : (string * Run.exp option) list = [
   "variable_declarator",
   Some (
     Seq [
-      Alt [|
-        Token (Name "identifier");
-        Token (Name "tuple_pattern");
-      |];
+      Token (Name "identifier");
       Opt (
         Token (Name "bracketed_argument_list");
       );
       Opt (
-        Seq [
-          Token (Literal "=");
-          Token (Name "expression");
-        ];
+        Token (Name "variable_initializer");
       );
+    ];
+  );
+  "variable_initializer",
+  Some (
+    Seq [
+      Token (Literal "=");
+      Token (Name "expression");
     ];
   );
   "when_clause",
@@ -2709,15 +3071,22 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Token (Literal "while");
-      Token (Literal "(");
-      Token (Name "expression");
-      Token (Literal ")");
+      Token (Name "parenthesized_condition");
       Token (Name "statement");
     ];
   );
-  "with_body",
+  "with_element",
   Some (
     Seq [
+      Token (Literal "with");
+      Token (Name "argument_list");
+    ];
+  );
+  "with_expression",
+  Some (
+    Seq [
+      Token (Name "expression");
+      Token (Literal "with");
       Token (Literal "{");
       Opt (
         Seq [
@@ -2736,20 +3105,11 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal "}");
     ];
   );
-  "with_expression",
-  Some (
-    Seq [
-      Token (Name "expression");
-      Token (Literal "with");
-      Token (Name "with_body");
-    ];
-  );
   "with_initializer",
   Some (
     Seq [
       Token (Name "identifier");
-      Token (Literal "=");
-      Token (Name "expression");
+      Token (Name "variable_initializer");
     ];
   );
   "yield_statement",
@@ -2766,22 +3126,45 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal ";");
     ];
   );
-  "constructor_initializer",
+  "conditional_parameter",
   Some (
     Seq [
-      Token (Literal ":");
-      Alt [|
-        Token (Literal "base");
-        Token (Literal "this");
-      |];
-      Token (Name "argument_list");
-    ];
-  );
-  "semgrep_expression",
-  Some (
-    Seq [
-      Token (Literal "__SEMGREP_EXPRESSION");
-      Token (Name "expression");
+      Repeat (
+        Token (Name "attribute_list");
+      );
+      Opt (
+        Seq [
+          Repeat (
+            Alt [|
+              Alt [|
+                Token (Literal "this");
+                Token (Literal "scoped");
+                Token (Literal "ref");
+                Token (Literal "readonly");
+              |];
+              Alt [|
+                Token (Literal "out");
+                Token (Literal "in");
+              |];
+            |];
+          );
+          Token (Name "type");
+        ];
+      );
+      Token (Name "identifier");
+      Opt (
+        Seq [
+          Token (Literal "=");
+          Alt [|
+            Token (Name "literal");
+            Token (Name "identifier");
+            Token (Name "default_expression");
+            Token (Name "member_access_expression");
+            Token (Name "invocation_expression");
+            Token (Name "parenthesized_expression");
+          |];
+        ];
+      );
     ];
   );
   "base_list",
@@ -2801,6 +3184,203 @@ let children_regexps : (string * Run.exp option) list = [
           );
         ];
       );
+    ];
+  );
+  "global_attribute",
+  Some (
+    Seq [
+      Token (Literal "[");
+      Alt [|
+        Token (Literal "assembly");
+        Token (Literal "module");
+      |];
+      Token (Literal ":");
+      Token (Name "attribute");
+      Repeat (
+        Seq [
+          Token (Literal ",");
+          Token (Name "attribute");
+        ];
+      );
+      Opt (
+        Token (Literal ",");
+      );
+      Token (Literal "]");
+    ];
+  );
+  "field_declaration",
+  Some (
+    Seq [
+      Repeat (
+        Token (Name "attribute_list");
+      );
+      Repeat (
+        Token (Name "modifier");
+      );
+      Token (Name "variable_declaration");
+      Token (Literal ";");
+    ];
+  );
+  "method_body",
+  Some (
+    Seq [
+      Repeat (
+        Token (Name "type_parameter_constraints_clause");
+      );
+      Token (Name "function_body");
+    ];
+  );
+  "global_statement", Some (Token (Name "statement"););
+  "bracketed_parameter_list",
+  Some (
+    Seq [
+      Token (Literal "[");
+      Opt (
+        Seq [
+          Alt [|
+            Token (Name "parameter");
+            Token (Name "parameter_array");
+          |];
+          Repeat (
+            Seq [
+              Token (Literal ",");
+              Alt [|
+                Token (Name "parameter");
+                Token (Name "parameter_array");
+              |];
+            ];
+          );
+        ];
+      );
+      Token (Literal "]");
+    ];
+  );
+  "delegate_declaration_initializer",
+  Some (
+    Seq [
+      Repeat (
+        Token (Name "attribute_list");
+      );
+      Repeat (
+        Token (Name "modifier");
+      );
+      Token (Literal "delegate");
+      Token (Name "type");
+      Token (Name "method_signature");
+    ];
+  );
+  "semgrep_expression",
+  Some (
+    Seq [
+      Token (Literal "__SEMGREP_EXPRESSION");
+      Token (Name "expression");
+    ];
+  );
+  "property_default",
+  Some (
+    Seq [
+      Token (Literal "=");
+      Token (Name "expression");
+      Token (Literal ";");
+    ];
+  );
+  "union_case_list",
+  Some (
+    Seq [
+      Token (Literal "(");
+      Token (Name "type");
+      Repeat (
+        Seq [
+          Token (Literal ",");
+          Token (Name "type");
+        ];
+      );
+      Token (Literal ")");
+    ];
+  );
+  "explicit_interface_specifier",
+  Some (
+    Seq [
+      Token (Name "name");
+      Token (Literal ".");
+    ];
+  );
+  "receiver_parameter",
+  Some (
+    Seq [
+      Repeat (
+        Token (Name "attribute_list");
+      );
+      Repeat (
+        Alt [|
+          Alt [|
+            Token (Literal "this");
+            Token (Literal "scoped");
+            Token (Literal "ref");
+            Token (Literal "readonly");
+          |];
+          Alt [|
+            Token (Literal "out");
+            Token (Literal "in");
+          |];
+        |];
+      );
+      Token (Name "type");
+      Opt (
+        Token (Name "identifier");
+      );
+    ];
+  );
+  "constructor_initializer",
+  Some (
+    Seq [
+      Token (Literal ":");
+      Alt [|
+        Token (Literal "base");
+        Token (Literal "this");
+      |];
+      Token (Name "argument_list");
+    ];
+  );
+  "event_field_declaration",
+  Some (
+    Seq [
+      Repeat (
+        Token (Name "attribute_list");
+      );
+      Repeat (
+        Token (Name "modifier");
+      );
+      Token (Literal "event");
+      Token (Name "variable_declaration");
+      Token (Literal ";");
+    ];
+  );
+  "accessor_declaration",
+  Some (
+    Seq [
+      Repeat (
+        Token (Name "attribute_list");
+      );
+      Repeat (
+        Token (Name "modifier");
+      );
+      Alt [|
+        Token (Literal "get");
+        Token (Literal "set");
+        Token (Literal "add");
+        Token (Literal "remove");
+        Token (Literal "init");
+        Token (Name "identifier");
+      |];
+      Token (Name "function_body");
+    ];
+  );
+  "primary_constructor_base_type",
+  Some (
+    Seq [
+      Token (Name "name");
+      Token (Name "argument_list");
     ];
   );
   "using_directive",
@@ -2832,183 +3412,12 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal ";");
     ];
   );
-  "destructor_declaration",
-  Some (
-    Seq [
-      Repeat (
-        Token (Name "attribute_list_");
-      );
-      Opt (
-        Token (Literal "extern");
-      );
-      Token (Literal "~");
-      Token (Name "identifier");
-      Token (Name "parameter_list");
-      Token (Name "function_body");
-    ];
-  );
-  "receiver_parameter",
-  Some (
-    Seq [
-      Repeat (
-        Token (Name "attribute_list_");
-      );
-      Repeat (
-        Alt [|
-          Token (Literal "this");
-          Token (Literal "scoped");
-          Token (Literal "ref");
-          Token (Literal "out");
-          Token (Literal "in");
-          Token (Literal "readonly");
-        |];
-      );
-      Token (Name "type");
-      Opt (
-        Token (Name "identifier");
-      );
-    ];
-  );
-  "file_scoped_namespace_declaration",
-  Some (
-    Seq [
-      Token (Literal "namespace");
-      Token (Name "name");
-      Token (Literal ";");
-    ];
-  );
-  "primary_constructor_base_type",
-  Some (
-    Seq [
-      Token (Name "name");
-      Token (Name "argument_list");
-    ];
-  );
-  "bracketed_parameter_list",
-  Some (
-    Seq [
-      Token (Literal "[");
-      Opt (
-        Seq [
-          Alt [|
-            Token (Name "parameter");
-            Token (Name "parameter_array");
-          |];
-          Repeat (
-            Seq [
-              Token (Literal ",");
-              Alt [|
-                Token (Name "parameter");
-                Token (Name "parameter_array");
-              |];
-            ];
-          );
-        ];
-      );
-      Token (Literal "]");
-    ];
-  );
-  "explicit_interface_specifier",
-  Some (
-    Seq [
-      Token (Name "name");
-      Token (Literal ".");
-    ];
-  );
-  "delegate_declaration_initializer",
-  Some (
-    Seq [
-      Repeat (
-        Token (Name "attribute_list_");
-      );
-      Repeat (
-        Token (Name "modifier");
-      );
-      Token (Literal "delegate");
-      Token (Name "type");
-      Token (Name "identifier");
-      Opt (
-        Token (Name "type_parameter_list");
-      );
-      Token (Name "parameter_list");
-    ];
-  );
-  "event_field_declaration",
-  Some (
-    Seq [
-      Repeat (
-        Token (Name "attribute_list_");
-      );
-      Repeat (
-        Token (Name "modifier");
-      );
-      Token (Literal "event");
-      Token (Name "variable_declaration");
-      Token (Literal ";");
-    ];
-  );
-  "global_attribute",
-  Some (
-    Seq [
-      Token (Literal "[");
-      Alt [|
-        Token (Literal "assembly");
-        Token (Literal "module");
-      |];
-      Token (Literal ":");
-      Token (Name "attribute");
-      Repeat (
-        Seq [
-          Token (Literal ",");
-          Token (Name "attribute");
-        ];
-      );
-      Opt (
-        Token (Literal ",");
-      );
-      Token (Literal "]");
-    ];
-  );
-  "global_statement", Some (Token (Name "statement"););
-  "accessor_declaration",
-  Some (
-    Seq [
-      Repeat (
-        Token (Name "attribute_list_");
-      );
-      Repeat (
-        Token (Name "modifier");
-      );
-      Alt [|
-        Token (Literal "get");
-        Token (Literal "set");
-        Token (Literal "add");
-        Token (Literal "remove");
-        Token (Literal "init");
-        Token (Name "identifier");
-      |];
-      Token (Name "function_body");
-    ];
-  );
-  "field_declaration",
-  Some (
-    Seq [
-      Repeat (
-        Token (Name "attribute_list_");
-      );
-      Repeat (
-        Token (Name "modifier");
-      );
-      Token (Name "variable_declaration");
-      Token (Literal ";");
-    ];
-  );
   "enum_member_declaration",
   Some (
     Alt [|
       Seq [
         Repeat (
-          Token (Name "attribute_list_");
+          Token (Name "attribute_list");
         );
         Token (Name "identifier");
         Opt (
@@ -3021,38 +3430,61 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "ellipsis");
     |];
   );
-  "constructor_declaration_initializer",
+  "unsafe_destructor_parameters",
   Some (
     Seq [
+      Token (Literal "(");
       Repeat (
-        Token (Name "attribute_list_");
+        Seq [
+          Token (Name "destructor_if");
+          Opt (
+            Seq [
+              Alt [|
+                Token (Name "conditional_parameter");
+                Token (Name "parameter_array");
+              |];
+              Repeat (
+                Seq [
+                  Token (Literal ",");
+                  Alt [|
+                    Token (Name "conditional_parameter");
+                    Token (Name "parameter_array");
+                  |];
+                ];
+              );
+            ];
+          );
+          Token (Name "destructor_endif");
+        ];
       );
-      Repeat (
-        Token (Name "modifier");
-      );
-      Token (Name "identifier");
-      Token (Name "parameter_list");
-      Opt (
-        Token (Name "constructor_initializer");
-      );
+      Token (Literal ")");
     ];
   );
-  "interface_declaration_initializer",
+  "struct_declaration_initializer",
   Some (
     Seq [
       Repeat (
-        Token (Name "attribute_list_");
+        Token (Name "attribute_list");
       );
       Repeat (
         Token (Name "modifier");
       );
-      Token (Literal "interface");
-      Token (Name "identifier");
       Opt (
-        Token (Name "type_parameter_list");
+        Seq [
+          Token (Literal "ref");
+          Repeat (
+            Token (Name "modifier");
+          );
+        ];
       );
-      Opt (
-        Token (Name "base_list");
+      Token (Literal "struct");
+      Token (Name "identifier");
+      Repeat (
+        Alt [|
+          Token (Name "type_parameter_list");
+          Token (Name "parameter_list");
+          Token (Name "base_list");
+        |];
       );
       Repeat (
         Token (Name "type_parameter_constraints_clause");
@@ -3063,7 +3495,7 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Repeat (
-        Token (Name "attribute_list_");
+        Token (Name "attribute_list");
       );
       Repeat (
         Token (Name "modifier");
@@ -3082,11 +3514,33 @@ let children_regexps : (string * Run.exp option) list = [
       );
     ];
   );
+  "interface_declaration_initializer",
+  Some (
+    Seq [
+      Repeat (
+        Token (Name "attribute_list");
+      );
+      Repeat (
+        Token (Name "modifier");
+      );
+      Token (Literal "interface");
+      Token (Name "identifier");
+      Opt (
+        Token (Name "type_parameter_list");
+      );
+      Opt (
+        Token (Name "base_list");
+      );
+      Repeat (
+        Token (Name "type_parameter_constraints_clause");
+      );
+    ];
+  );
   "enum_declaration_initializer",
   Some (
     Seq [
       Repeat (
-        Token (Name "attribute_list_");
+        Token (Name "attribute_list");
       );
       Repeat (
         Token (Name "modifier");
@@ -3098,92 +3552,34 @@ let children_regexps : (string * Run.exp option) list = [
       );
     ];
   );
-  "struct_declaration_initializer",
+  "delegate_declaration",
   Some (
     Seq [
-      Repeat (
-        Token (Name "attribute_list_");
-      );
-      Repeat (
-        Token (Name "modifier");
-      );
-      Opt (
-        Token (Literal "ref");
-      );
-      Token (Literal "struct");
-      Token (Name "identifier");
-      Repeat (
-        Alt [|
-          Token (Name "type_parameter_list");
-          Token (Name "parameter_list");
-          Token (Name "base_list");
-        |];
-      );
+      Token (Name "delegate_declaration_initializer");
       Repeat (
         Token (Name "type_parameter_constraints_clause");
       );
+      Token (Literal ";");
     ];
   );
-  "record_base",
-  Some (
-    Alt [|
-      Seq [
-        Token (Literal ":");
-        Token (Name "name");
-        Repeat (
-          Seq [
-            Token (Literal ",");
-            Token (Name "name");
-          ];
-        );
-      ];
-      Seq [
-        Token (Literal ":");
-        Token (Name "primary_constructor_base_type");
-        Opt (
-          Seq [
-            Token (Literal ",");
-            Token (Name "name");
-            Repeat (
-              Seq [
-                Token (Literal ",");
-                Token (Name "name");
-              ];
-            );
-          ];
-        );
-      ];
-    |];
-  );
-  "method_declaration",
+  "union_head",
   Some (
     Seq [
-      Repeat (
-        Token (Name "attribute_list_");
-      );
-      Repeat (
-        Token (Name "modifier");
-      );
-      Token (Name "type");
-      Opt (
-        Token (Name "explicit_interface_specifier");
-      );
+      Token (Literal "union");
       Token (Name "identifier");
       Opt (
         Token (Name "type_parameter_list");
       );
-      Token (Name "parameter_list");
-      Repeat (
-        Token (Name "type_parameter_constraints_clause");
+      Opt (
+        Token (Name "union_case_list");
       );
-      Token (Name "function_body");
     ];
   );
   "operator_declaration",
   Some (
     Seq [
       Repeat (
-        Token (Name "attribute_list_");
+        Token (Name "attribute_list");
       );
       Repeat (
         Token (Name "modifier");
@@ -3240,7 +3636,7 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Repeat (
-        Token (Name "attribute_list_");
+        Token (Name "attribute_list");
       );
       Repeat (
         Token (Name "modifier");
@@ -3261,14 +3657,37 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "function_body");
     ];
   );
-  "delegate_declaration",
+  "method_declaration",
   Some (
     Seq [
-      Token (Name "delegate_declaration_initializer");
       Repeat (
-        Token (Name "type_parameter_constraints_clause");
+        Token (Name "attribute_list");
       );
-      Token (Literal ";");
+      Repeat (
+        Token (Name "modifier");
+      );
+      Token (Name "type");
+      Opt (
+        Token (Name "explicit_interface_specifier");
+      );
+      Token (Name "method_signature");
+      Token (Name "method_body");
+    ];
+  );
+  "constructor_declaration_initializer",
+  Some (
+    Seq [
+      Repeat (
+        Token (Name "attribute_list");
+      );
+      Repeat (
+        Token (Name "modifier");
+      );
+      Token (Name "identifier");
+      Token (Name "parameter_list");
+      Opt (
+        Token (Name "constructor_initializer");
+      );
     ];
   );
   "accessor_list",
@@ -3281,21 +3700,48 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal "}");
     ];
   );
+  "record_base",
+  Some (
+    Alt [|
+      Seq [
+        Token (Literal ":");
+        Token (Name "name");
+        Repeat (
+          Seq [
+            Token (Literal ",");
+            Token (Name "name");
+          ];
+        );
+      ];
+      Seq [
+        Token (Literal ":");
+        Token (Name "primary_constructor_base_type");
+        Opt (
+          Seq [
+            Token (Literal ",");
+            Token (Name "name");
+            Repeat (
+              Seq [
+                Token (Literal ",");
+                Token (Name "name");
+              ];
+            );
+          ];
+        );
+      ];
+    |];
+  );
   "enum_member_declaration_list",
   Some (
     Seq [
       Token (Literal "{");
       Opt (
         Seq [
-          Alt [|
-            Token (Name "enum_member_declaration");
-          |];
+          Token (Name "enum_member_declaration");
           Repeat (
             Seq [
               Token (Literal ",");
-              Alt [|
-                Token (Name "enum_member_declaration");
-              |];
+              Token (Name "enum_member_declaration");
             ];
           );
         ];
@@ -3306,6 +3752,42 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal "}");
     ];
   );
+  "destructor_declaration",
+  Some (
+    Seq [
+      Repeat (
+        Token (Name "attribute_list");
+      );
+      Alt [|
+        Seq [
+          Opt (
+            Token (Literal "extern");
+          );
+          Token (Literal "~");
+          Token (Name "identifier");
+          Token (Name "parameter_list");
+        ];
+        Seq [
+          Alt [|
+            Seq [
+              Token (Literal "extern");
+              Token (Literal "unsafe");
+            ];
+            Seq [
+              Token (Literal "unsafe");
+              Opt (
+                Token (Literal "extern");
+              );
+            ];
+          |];
+          Token (Literal "~");
+          Token (Name "identifier");
+          Token (Name "unsafe_destructor_parameters");
+        ];
+      |];
+      Token (Name "function_body");
+    ];
+  );
   "constructor_declaration",
   Some (
     Seq [
@@ -3313,11 +3795,84 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "function_body");
     ];
   );
+  "property_declaration",
+  Some (
+    Seq [
+      Repeat (
+        Token (Name "attribute_list");
+      );
+      Repeat (
+        Token (Name "modifier");
+      );
+      Token (Name "type");
+      Opt (
+        Token (Name "explicit_interface_specifier");
+      );
+      Token (Name "identifier");
+      Alt [|
+        Seq [
+          Token (Name "accessor_list");
+          Opt (
+            Token (Name "property_default");
+          );
+        ];
+        Seq [
+          Token (Name "arrow_expression_clause");
+          Token (Literal ";");
+        ];
+      |];
+    ];
+  );
+  "indexer_declaration",
+  Some (
+    Seq [
+      Repeat (
+        Token (Name "attribute_list");
+      );
+      Repeat (
+        Token (Name "modifier");
+      );
+      Token (Name "type");
+      Opt (
+        Token (Name "explicit_interface_specifier");
+      );
+      Token (Literal "this");
+      Token (Name "bracketed_parameter_list");
+      Alt [|
+        Token (Name "accessor_list");
+        Seq [
+          Token (Name "arrow_expression_clause");
+          Token (Literal ";");
+        ];
+      |];
+    ];
+  );
+  "event_declaration",
+  Some (
+    Seq [
+      Repeat (
+        Token (Name "attribute_list");
+      );
+      Repeat (
+        Token (Name "modifier");
+      );
+      Token (Literal "event");
+      Token (Name "type");
+      Opt (
+        Token (Name "explicit_interface_specifier");
+      );
+      Token (Name "identifier");
+      Alt [|
+        Token (Name "accessor_list");
+        Token (Literal ";");
+      |];
+    ];
+  );
   "record_declaration_initializer",
   Some (
     Seq [
       Repeat (
-        Token (Name "attribute_list_");
+        Token (Name "attribute_list");
       );
       Repeat (
         Token (Name "modifier");
@@ -3344,83 +3899,6 @@ let children_regexps : (string * Run.exp option) list = [
       );
     ];
   );
-  "property_declaration",
-  Some (
-    Seq [
-      Repeat (
-        Token (Name "attribute_list_");
-      );
-      Repeat (
-        Token (Name "modifier");
-      );
-      Token (Name "type");
-      Opt (
-        Token (Name "explicit_interface_specifier");
-      );
-      Token (Name "identifier");
-      Alt [|
-        Seq [
-          Token (Name "accessor_list");
-          Opt (
-            Seq [
-              Token (Literal "=");
-              Token (Name "expression");
-              Token (Literal ";");
-            ];
-          );
-        ];
-        Seq [
-          Token (Name "arrow_expression_clause");
-          Token (Literal ";");
-        ];
-      |];
-    ];
-  );
-  "event_declaration",
-  Some (
-    Seq [
-      Repeat (
-        Token (Name "attribute_list_");
-      );
-      Repeat (
-        Token (Name "modifier");
-      );
-      Token (Literal "event");
-      Token (Name "type");
-      Opt (
-        Token (Name "explicit_interface_specifier");
-      );
-      Token (Name "identifier");
-      Alt [|
-        Token (Name "accessor_list");
-        Token (Literal ";");
-      |];
-    ];
-  );
-  "indexer_declaration",
-  Some (
-    Seq [
-      Repeat (
-        Token (Name "attribute_list_");
-      );
-      Repeat (
-        Token (Name "modifier");
-      );
-      Token (Name "type");
-      Opt (
-        Token (Name "explicit_interface_specifier");
-      );
-      Token (Literal "this");
-      Token (Name "bracketed_parameter_list");
-      Alt [|
-        Token (Name "accessor_list");
-        Seq [
-          Token (Name "arrow_expression_clause");
-          Token (Literal ";");
-        ];
-      |];
-    ];
-  );
   "enum_declaration",
   Some (
     Seq [
@@ -3428,27 +3906,24 @@ let children_regexps : (string * Run.exp option) list = [
       Alt [|
         Seq [
           Token (Name "enum_member_declaration_list");
-          Token (Name "optional_semi");
+          Token (Name "declaration_end");
         ];
         Token (Literal ";");
       |];
     ];
-  );
-  "extension_member_declaration",
-  Some (
-    Alt [|
-      Token (Name "method_declaration");
-      Token (Name "property_declaration");
-      Token (Name "operator_declaration");
-      Token (Name "ellipsis");
-    |];
   );
   "extension_body",
   Some (
     Seq [
       Token (Literal "{");
       Repeat (
-        Token (Name "extension_member_declaration");
+        Alt [|
+          Token (Name "method_declaration");
+          Token (Name "property_declaration");
+          Token (Name "operator_declaration");
+          Token (Name "indexer_declaration");
+          Token (Name "ellipsis");
+        |];
       );
       Token (Literal "}");
       Opt (
@@ -3460,7 +3935,7 @@ let children_regexps : (string * Run.exp option) list = [
   Some (
     Seq [
       Repeat (
-        Token (Name "attribute_list_");
+        Token (Name "attribute_list");
       );
       Token (Literal "extension");
       Opt (
@@ -3494,6 +3969,7 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "event_declaration");
       Token (Name "event_field_declaration");
       Token (Name "record_declaration");
+      Token (Name "union_declaration");
       Token (Name "constructor_declaration");
       Token (Name "destructor_declaration");
       Token (Name "indexer_declaration");
@@ -3522,7 +3998,7 @@ let children_regexps : (string * Run.exp option) list = [
     Alt [|
       Seq [
         Token (Name "declaration_list");
-        Token (Name "optional_semi");
+        Token (Name "declaration_end");
       ];
       Token (Literal ";");
     |];
@@ -3534,13 +4010,26 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "declaration_list_body");
     ];
   );
+  "namespace_body",
+  Some (
+    Seq [
+      Token (Literal "{");
+      Repeat (
+        Token (Name "extern_alias_directive");
+      );
+      Repeat (
+        Token (Name "declaration");
+      );
+      Token (Literal "}");
+    ];
+  );
   "namespace_declaration",
   Some (
     Seq [
       Token (Literal "namespace");
       Token (Name "name");
-      Token (Name "declaration_list");
-      Token (Name "optional_semi");
+      Token (Name "namespace_body");
+      Token (Name "declaration_end");
     ];
   );
   "record_declaration",
@@ -3557,6 +4046,31 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "declaration_list_body");
     ];
   );
+  "union_body",
+  Some (
+    Seq [
+      Opt (
+        Token (Name "base_list");
+      );
+      Repeat (
+        Token (Name "type_parameter_constraints_clause");
+      );
+      Token (Name "declaration_list_body");
+    ];
+  );
+  "union_declaration",
+  Some (
+    Seq [
+      Repeat (
+        Token (Name "attribute_list");
+      );
+      Repeat (
+        Token (Name "modifier");
+      );
+      Token (Name "union_head");
+      Token (Name "union_body");
+    ];
+  );
   "type_declaration",
   Some (
     Alt [|
@@ -3566,24 +4080,28 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "interface_declaration");
       Token (Name "delegate_declaration");
       Token (Name "record_declaration");
+      Token (Name "union_declaration");
       Token (Name "ellipsis");
     |];
   );
-  "top_level_item",
+  "file_scoped_namespace_declaration",
   Some (
-    Alt [|
-      Alt [|
-        Token (Name "extern_alias_directive");
-        Token (Name "using_directive");
-        Token (Name "global_attribute");
+    Seq [
+      Token (Literal "namespace");
+      Token (Name "name");
+      Token (Literal ";");
+      Repeat (
         Alt [|
-          Token (Name "namespace_declaration");
-          Token (Name "type_declaration");
+          Token (Name "extern_alias_directive");
+          Token (Name "using_directive");
+          Token (Name "global_attribute");
+          Alt [|
+            Token (Name "namespace_declaration");
+            Token (Name "type_declaration");
+          |];
         |];
-        Token (Name "file_scoped_namespace_declaration");
-      |];
-      Token (Name "global_statement");
-    |];
+      );
+    ];
   );
   "compilation_unit",
   Some (
@@ -3593,7 +4111,21 @@ let children_regexps : (string * Run.exp option) list = [
           Token (Name "shebang_directive");
         );
         Repeat (
-          Token (Name "top_level_item");
+          Alt [|
+            Alt [|
+              Token (Name "extern_alias_directive");
+              Token (Name "using_directive");
+              Token (Name "global_attribute");
+              Alt [|
+                Token (Name "namespace_declaration");
+                Token (Name "type_declaration");
+              |];
+            |];
+            Token (Name "global_statement");
+          |];
+        );
+        Opt (
+          Token (Name "file_scoped_namespace_declaration");
         );
       ];
       Token (Name "semgrep_expression");
@@ -3601,54 +4133,25 @@ let children_regexps : (string * Run.exp option) list = [
   );
 ]
 
-let trans_interpolation_close_brace ((kind, body) : mt) : CST.interpolation_close_brace =
+
+let trans_interpolation_format_text ((kind, body) : mt) : CST.interpolation_format_text =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
-
-
-let trans_semgrep_metavariable ((kind, body) : mt) : CST.semgrep_metavariable =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_ellipsis ((kind, body) : mt) : CST.ellipsis =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_constructor_constraint ((kind, body) : mt) : CST.constructor_constraint =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2] ->
-          (
-            Run.trans_token (Run.matcher_token v0),
-            Run.trans_token (Run.matcher_token v1),
-            Run.trans_token (Run.matcher_token v2)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
 
 let trans_predefined_type ((kind, body) : mt) : CST.predefined_type =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_interpolation_start_quote ((kind, body) : mt) : CST.interpolation_start_quote =
+
+
+let trans_destructor_if ((kind, body) : mt) : CST.destructor_if =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
-
-let trans_escape_sequence ((kind, body) : mt) : CST.escape_sequence =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_raw_string_end ((kind, body) : mt) : CST.raw_string_end =
+let trans_imm_tok_dquotdquot ((kind, body) : mt) : CST.imm_tok_dquotdquot =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -3658,141 +4161,166 @@ let trans_optional_semi ((kind, body) : mt) : CST.optional_semi =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_interpolation_raw_start ((kind, body) : mt) : CST.interpolation_raw_start =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-
-let trans_real_literal ((kind, body) : mt) : CST.real_literal =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
 let trans_pat_c1fe926 ((kind, body) : mt) : CST.pat_c1fe926 =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_reserved_identifier ((kind, body) : mt) : CST.reserved_identifier =
+let trans_raw_string_start ((kind, body) : mt) : CST.raw_string_start =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_interpolation_raw_start ((kind, body) : mt) : CST.interpolation_raw_start =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_keyword_argument_name ((kind, body) : mt) : CST.keyword_argument_name =
   match body with
   | Children v ->
       (match v with
       | Alt (0, v) ->
-          `Alias (
+          `Async (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (1, v) ->
-          `Asce (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (2, v) ->
-          `By (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (3, v) ->
-          `Desc (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (4, v) ->
-          `Equals (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (5, v) ->
-          `Field (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (6, v) ->
-          `File (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (7, v) ->
-          `From (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (8, v) ->
-          `Global (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (9, v) ->
-          `Group (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (10, v) ->
-          `Into (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (11, v) ->
-          `Join (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (12, v) ->
-          `Let (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (13, v) ->
-          `Meth (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (14, v) ->
-          `Notn (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (15, v) ->
-          `On (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (16, v) ->
-          `Orde (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (17, v) ->
-          `Param (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (18, v) ->
-          `Prop (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (19, v) ->
-          `Scoped (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (20, v) ->
-          `Select (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (21, v) ->
-          `Type_599dcce (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (22, v) ->
-          `Type_2a87ba5 (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (23, v) ->
-          `Unma (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (24, v) ->
-          `Var (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (25, v) ->
-          `When (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (26, v) ->
-          `Where (
-            Run.trans_token (Run.matcher_token v)
-          )
-      | Alt (27, v) ->
-          `Yield (
+          `Await (
             Run.trans_token (Run.matcher_token v)
           )
       | _ -> assert false
       )
   | Leaf _ -> assert false
+
+
+
+
+let trans_skipped_text_never ((kind, body) : mt) : CST.skipped_text_never =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_modifier ((kind, body) : mt) : CST.modifier =
+  match body with
+  | Children v ->
+      (match v with
+      | Alt (0, v) ->
+          `Extern (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (1, v) ->
+          `Unsafe (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (2, v) ->
+          `Choice_abst (
+            (match v with
+            | Alt (0, v) ->
+                `Abst (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Async (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (2, v) ->
+                `Closed (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (3, v) ->
+                `Const (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (4, v) ->
+                `File (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (5, v) ->
+                `Fixed (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (6, v) ->
+                `Inte (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (7, v) ->
+                `New (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (8, v) ->
+                `Over (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (9, v) ->
+                `Part (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (10, v) ->
+                `Priv (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (11, v) ->
+                `Prot (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (12, v) ->
+                `Public (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (13, v) ->
+                `Read (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (14, v) ->
+                `Requ (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (15, v) ->
+                `Safe (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (16, v) ->
+                `Sealed (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (17, v) ->
+                `Static (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (18, v) ->
+                `Virt (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (19, v) ->
+                `Vola (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_escape_sequence ((kind, body) : mt) : CST.escape_sequence =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_interpolation_end_quote ((kind, body) : mt) : CST.interpolation_end_quote =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_interpolation_open_brace ((kind, body) : mt) : CST.interpolation_open_brace =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_interpolation_close_brace ((kind, body) : mt) : CST.interpolation_close_brace =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
 
 
 let trans_attribute_target_specifier ((kind, body) : mt) : CST.attribute_target_specifier =
@@ -3843,12 +4371,9 @@ let trans_attribute_target_specifier ((kind, body) : mt) : CST.attribute_target_
       )
   | Leaf _ -> assert false
 
-let trans_string_literal_content ((kind, body) : mt) : CST.string_literal_content =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
 
-let trans_discard ((kind, body) : mt) : CST.discard =
+
+let trans_documentation_comment_continue ((kind, body) : mt) : CST.documentation_comment_continue =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -3864,13 +4389,12 @@ let trans_interpolation_string_content ((kind, body) : mt) : CST.interpolation_s
   | Leaf v -> v
   | Children _ -> assert false
 
-
-let trans_empty_statement ((kind, body) : mt) : CST.empty_statement =
+let trans_null_literal ((kind, body) : mt) : CST.null_literal =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_string_literal_encoding ((kind, body) : mt) : CST.string_literal_encoding =
+let trans_pat_52ffbd7 ((kind, body) : mt) : CST.pat_52ffbd7 =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -3880,119 +4404,232 @@ let trans_comment ((kind, body) : mt) : CST.comment =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_modifier ((kind, body) : mt) : CST.modifier =
+
+let trans_pp_directive ((kind, body) : mt) : CST.pp_directive =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_real_literal ((kind, body) : mt) : CST.real_literal =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+
+let trans_raw_string_end ((kind, body) : mt) : CST.raw_string_end =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_constructor_constraint ((kind, body) : mt) : CST.constructor_constraint =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            Run.trans_token (Run.matcher_token v1),
+            Run.trans_token (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+
+let trans_conditional_member_question ((kind, body) : mt) : CST.conditional_member_question =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_empty_statement ((kind, body) : mt) : CST.empty_statement =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_imm_tok_prec_p1_pat_98d585a ((kind, body) : mt) : CST.imm_tok_prec_p1_pat_98d585a =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+
+let trans_identifier_token ((kind, body) : mt) : CST.identifier_token =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_semgrep_metavariable ((kind, body) : mt) : CST.semgrep_metavariable =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_raw_string_content ((kind, body) : mt) : CST.raw_string_content =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_reserved_identifier ((kind, body) : mt) : CST.reserved_identifier =
   match body with
   | Children v ->
       (match v with
       | Alt (0, v) ->
-          `Abst (
+          `Alias (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (1, v) ->
-          `Async (
+          `Allows (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (2, v) ->
-          `Const (
+          `Asce (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (3, v) ->
-          `Extern (
+          `By (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (4, v) ->
-          `File (
+          `Closed (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (5, v) ->
-          `Fixed (
+          `Desc (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (6, v) ->
-          `Inte (
+          `Equals (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (7, v) ->
-          `New (
+          `Field (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (8, v) ->
-          `Over (
+          `File (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (9, v) ->
-          `Part (
+          `From (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (10, v) ->
-          `Priv (
+          `Global (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (11, v) ->
-          `Prot (
+          `Group (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (12, v) ->
-          `Public (
+          `Into (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (13, v) ->
-          `Read (
+          `Join (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (14, v) ->
-          `Requ (
+          `Let (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (15, v) ->
-          `Sealed (
+          `Meth (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (16, v) ->
-          `Static (
+          `Notn (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (17, v) ->
-          `Unsafe (
+          `On (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (18, v) ->
-          `Virt (
+          `Orde (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (19, v) ->
-          `Vola (
+          `Param (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (20, v) ->
+          `Part (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (21, v) ->
+          `Prop (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (22, v) ->
+          `Record (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (23, v) ->
+          `Requ (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (24, v) ->
+          `Safe (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (25, v) ->
+          `Scoped (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (26, v) ->
+          `Select (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (27, v) ->
+          `Type_599dcce (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (28, v) ->
+          `Type_2a87ba5 (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (29, v) ->
+          `Union (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (30, v) ->
+          `Unma (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (31, v) ->
+          `Var (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (32, v) ->
+          `When (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (33, v) ->
+          `Where (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (34, v) ->
+          `With (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (35, v) ->
+          `Yield (
             Run.trans_token (Run.matcher_token v)
           )
       | _ -> assert false
       )
   | Leaf _ -> assert false
 
-let trans_interpolation_end_quote ((kind, body) : mt) : CST.interpolation_end_quote =
+let trans_semi_after_extras ((kind, body) : mt) : CST.semi_after_extras =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_verbatim_string_literal ((kind, body) : mt) : CST.verbatim_string_literal =
+let trans_documentation_comment_text ((kind, body) : mt) : CST.documentation_comment_text =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_continue_statement ((kind, body) : mt) : CST.continue_statement =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1] ->
-          (
-            Run.trans_token (Run.matcher_token v0),
-            Run.trans_token (Run.matcher_token v1)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-
-let trans_interpolation_regular_start ((kind, body) : mt) : CST.interpolation_regular_start =
+let trans_imm_tok_dquot ((kind, body) : mt) : CST.imm_tok_dquot =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -4002,46 +4639,30 @@ let trans_shebang_directive ((kind, body) : mt) : CST.shebang_directive =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_lambda_paren_open ((kind, body) : mt) : CST.lambda_paren_open =
+
+let trans_interpolation_start_quote ((kind, body) : mt) : CST.interpolation_start_quote =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_type_operand_end ((kind, body) : mt) : CST.type_operand_end =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_discard ((kind, body) : mt) : CST.discard =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
 
-let trans_interpolation_verbatim_start ((kind, body) : mt) : CST.interpolation_verbatim_start =
+let trans_implicit_type ((kind, body) : mt) : CST.implicit_type =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
-
-
-let trans_pat_52ffbd7 ((kind, body) : mt) : CST.pat_52ffbd7 =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_raw_string_start ((kind, body) : mt) : CST.raw_string_start =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
 
 let trans_integer_literal ((kind, body) : mt) : CST.integer_literal =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_interpolation_open_brace ((kind, body) : mt) : CST.interpolation_open_brace =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_null_literal ((kind, body) : mt) : CST.null_literal =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-
-let trans_identifier_token ((kind, body) : mt) : CST.identifier_token =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -4062,11 +4683,32 @@ let trans_boolean_literal ((kind, body) : mt) : CST.boolean_literal =
       )
   | Leaf _ -> assert false
 
-let trans_raw_string_content ((kind, body) : mt) : CST.raw_string_content =
+let trans_lambda_paren_open ((kind, body) : mt) : CST.lambda_paren_open =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
+let trans_string_literal_content ((kind, body) : mt) : CST.string_literal_content =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_string_literal_encoding ((kind, body) : mt) : CST.string_literal_encoding =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+
+let trans_documentation_comment_end ((kind, body) : mt) : CST.documentation_comment_end =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+
+let trans_less_than ((kind, body) : mt) : CST.less_than =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
 
 
 let trans_character_literal_content ((kind, body) : mt) : CST.character_literal_content =
@@ -4074,64 +4716,27 @@ let trans_character_literal_content ((kind, body) : mt) : CST.character_literal_
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_implicit_type ((kind, body) : mt) : CST.implicit_type =
+let trans_ellipsis ((kind, body) : mt) : CST.ellipsis =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
 
-let trans_break_statement ((kind, body) : mt) : CST.break_statement =
+let trans_interpolation_regular_start ((kind, body) : mt) : CST.interpolation_regular_start =
   match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1] ->
-          (
-            Run.trans_token (Run.matcher_token v0),
-            Run.trans_token (Run.matcher_token v1)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
+  | Leaf v -> v
+  | Children _ -> assert false
 
-let trans_pp_directive ((kind, body) : mt) : CST.pp_directive =
+let trans_destructor_endif ((kind, body) : mt) : CST.destructor_endif =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
 
-let trans_string_literal ((kind, body) : mt) : CST.string_literal =
+let trans_interpolation_verbatim_start ((kind, body) : mt) : CST.interpolation_verbatim_start =
   match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3] ->
-          (
-            Run.trans_token (Run.matcher_token v0),
-            Run.repeat
-              (fun v ->
-                (match v with
-                | Alt (0, v) ->
-                    `Str_lit_content (
-                      trans_string_literal_content (Run.matcher_token v)
-                    )
-                | Alt (1, v) ->
-                    `Esc_seq (
-                      trans_escape_sequence (Run.matcher_token v)
-                    )
-                | _ -> assert false
-                )
-              )
-              v1
-            ,
-            Run.trans_token (Run.matcher_token v2),
-            Run.opt
-              (fun v ->
-                trans_string_literal_encoding (Run.matcher_token v)
-              )
-              v3
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
+  | Leaf v -> v
+  | Children _ -> assert false
 
 let trans_interpolation_format_clause ((kind, body) : mt) : CST.interpolation_format_clause =
   match body with
@@ -4140,7 +4745,38 @@ let trans_interpolation_format_clause ((kind, body) : mt) : CST.interpolation_fo
       | Seq [v0; v1] ->
           (
             Run.trans_token (Run.matcher_token v0),
-            trans_pat_52ffbd7 (Run.matcher_token v1)
+            Run.opt
+              (fun v ->
+                (match v with
+                | Alt (0, v) ->
+                    `Interp_format_text (
+                      trans_interpolation_format_text (Run.matcher_token v)
+                    )
+                | Alt (1, v) ->
+                    `Pat_52ffbd7 (
+                      trans_pat_52ffbd7 (Run.matcher_token v)
+                    )
+                | _ -> assert false
+                )
+              )
+              v1
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_raw_string_literal ((kind, body) : mt) : CST.raw_string_literal =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3] ->
+          (
+            trans_raw_string_start (Run.matcher_token v0),
+            trans_raw_string_content (Run.matcher_token v1),
+            trans_raw_string_end (Run.matcher_token v2),
+            Run.opt
+              (fun v -> trans_pat_c1fe926 (Run.matcher_token v))
+              v3
           )
       | _ -> assert false
       )
@@ -4172,28 +4808,141 @@ let trans_identifier ((kind, body) : mt) : CST.identifier =
       )
   | Leaf _ -> assert false
 
-let trans_raw_string_literal ((kind, body) : mt) : CST.raw_string_literal =
+let trans_declaration_end ((kind, body) : mt) : CST.declaration_end =
+  match body with
+  | Children v ->
+      (match v with
+      | Alt (0, v) ->
+          `Opt_semi (
+            trans_optional_semi (Run.matcher_token v)
+          )
+      | Alt (1, v) ->
+          `Semi_after_extras_opt_semi (
+            (match v with
+            | Seq [v0; v1] ->
+                (
+                  trans_semi_after_extras (Run.matcher_token v0),
+                  trans_optional_semi (Run.matcher_token v1)
+                )
+            | _ -> assert false
+            )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_string_literal ((kind, body) : mt) : CST.string_literal =
   match body with
   | Children v ->
       (match v with
       | Seq [v0; v1; v2; v3] ->
           (
-            trans_raw_string_start (Run.matcher_token v0),
-            trans_raw_string_content (Run.matcher_token v1),
-            trans_raw_string_end (Run.matcher_token v2),
+            Run.trans_token (Run.matcher_token v0),
+            Run.repeat
+              (fun v ->
+                (match v with
+                | Alt (0, v) ->
+                    `Str_lit_content (
+                      trans_string_literal_content (Run.matcher_token v)
+                    )
+                | Alt (1, v) ->
+                    `Esc_seq (
+                      trans_escape_sequence (Run.matcher_token v)
+                    )
+                | Alt (2, v) ->
+                    `Skip_text_never (
+                      trans_skipped_text_never (Run.matcher_token v)
+                    )
+                | _ -> assert false
+                )
+              )
+              v1
+            ,
+            Run.trans_token (Run.matcher_token v2),
             Run.opt
-              (fun v -> trans_pat_c1fe926 (Run.matcher_token v))
+              (fun v ->
+                trans_string_literal_encoding (Run.matcher_token v)
+              )
               v3
           )
       | _ -> assert false
       )
   | Leaf _ -> assert false
 
+let trans_verbatim_string_literal ((kind, body) : mt) : CST.verbatim_string_literal =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            Run.repeat
+              (fun v ->
+                (match v with
+                | Alt (0, v) ->
+                    `Imm_tok_prec_p1_pat_98d585a (
+                      trans_imm_tok_prec_p1_pat_98d585a (Run.matcher_token v)
+                    )
+                | Alt (1, v) ->
+                    `Imm_tok_dquo (
+                      trans_imm_tok_dquotdquot (Run.matcher_token v)
+                    )
+                | Alt (2, v) ->
+                    `Skip_text_never (
+                      trans_skipped_text_never (Run.matcher_token v)
+                    )
+                | _ -> assert false
+                )
+              )
+              v1
+            ,
+            trans_imm_tok_dquot (Run.matcher_token v2),
+            Run.opt
+              (fun v ->
+                trans_string_literal_encoding (Run.matcher_token v)
+              )
+              v3
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
 
-
-
-
-
+let trans_documentation_comment ((kind, body) : mt) : CST.documentation_comment =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            Run.opt
+              (fun v ->
+                trans_documentation_comment_text (Run.matcher_token v)
+              )
+              v1
+            ,
+            Run.repeat
+              (fun v ->
+                (match v with
+                | Seq [v0; v1; v2] ->
+                    (
+                      trans_documentation_comment_continue (Run.matcher_token v0),
+                      Run.trans_token (Run.matcher_token v1),
+                      Run.opt
+                        (fun v ->
+                          trans_documentation_comment_text (Run.matcher_token v)
+                        )
+                        v2
+                    )
+                | _ -> assert false
+                )
+              )
+              v2
+            ,
+            trans_documentation_comment_end (Run.matcher_token v3)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
 
 
 let trans_character_literal ((kind, body) : mt) : CST.character_literal =
@@ -4221,6 +4970,72 @@ let trans_character_literal ((kind, body) : mt) : CST.character_literal =
       )
   | Leaf _ -> assert false
 
+
+
+
+
+
+
+
+
+
+
+let rec trans_parenthesized_variable_designation ((kind, body) : mt) : CST.parenthesized_variable_designation =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            Run.opt
+              (fun v ->
+                (match v with
+                | Seq [v0; v1] ->
+                    (
+                      trans_variable_designation (Run.matcher_token v0),
+                      Run.repeat
+                        (fun v ->
+                          (match v with
+                          | Seq [v0; v1] ->
+                              (
+                                Run.trans_token (Run.matcher_token v0),
+                                trans_variable_designation (Run.matcher_token v1)
+                              )
+                          | _ -> assert false
+                          )
+                        )
+                        v1
+                    )
+                | _ -> assert false
+                )
+              )
+              v1
+            ,
+            Run.trans_token (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_variable_designation ((kind, body) : mt) : CST.variable_designation =
+  match body with
+  | Children v ->
+      (match v with
+      | Alt (0, v) ->
+          `Disc (
+            trans_discard (Run.matcher_token v)
+          )
+      | Alt (1, v) ->
+          `Paren_var_desi (
+            trans_parenthesized_variable_designation (Run.matcher_token v)
+          )
+      | Alt (2, v) ->
+          `Id (
+            trans_identifier (Run.matcher_token v)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
 
 let trans_calling_convention ((kind, body) : mt) : CST.calling_convention =
   match body with
@@ -4315,134 +5130,23 @@ let trans_calling_convention ((kind, body) : mt) : CST.calling_convention =
       )
   | Leaf _ -> assert false
 
-let trans_implicit_parameter_list_with_modifiers ((kind, body) : mt) : CST.implicit_parameter_list_with_modifiers =
+let trans_continue_statement ((kind, body) : mt) : CST.continue_statement =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2; v3] ->
+      | Seq [v0; v1; v2] ->
           (
-            trans_lambda_paren_open (Run.matcher_token v0),
-            (match v1 with
-            | Alt (0, v) ->
-                `Rep1_choice_scoped_id (
-                  (match v with
-                  | Seq [v0; v1] ->
-                      (
-                        Run.repeat1
-                          (fun v ->
-                            (match v with
-                            | Alt (0, v) ->
-                                `Scoped (
-                                  Run.trans_token (Run.matcher_token v)
-                                )
-                            | Alt (1, v) ->
-                                `Ref (
-                                  Run.trans_token (Run.matcher_token v)
-                                )
-                            | Alt (2, v) ->
-                                `Out (
-                                  Run.trans_token (Run.matcher_token v)
-                                )
-                            | Alt (3, v) ->
-                                `In (
-                                  Run.trans_token (Run.matcher_token v)
-                                )
-                            | Alt (4, v) ->
-                                `Read (
-                                  Run.trans_token (Run.matcher_token v)
-                                )
-                            | _ -> assert false
-                            )
-                          )
-                          v0
-                        ,
-                        trans_identifier (Run.matcher_token v1)
-                      )
-                  | _ -> assert false
-                  )
-                )
-            | Alt (1, v) ->
-                `Id (
-                  trans_identifier (Run.matcher_token v)
-                )
-            | _ -> assert false
-            )
+            Run.trans_token (Run.matcher_token v0),
+            Run.opt
+              (fun v -> trans_identifier (Run.matcher_token v))
+              v1
             ,
-            Run.repeat
-              (fun v ->
-                (match v with
-                | Seq [v0; v1] ->
-                    (
-                      Run.trans_token (Run.matcher_token v0),
-                      (match v1 with
-                      | Alt (0, v) ->
-                          `Rep1_choice_scoped_id (
-                            (match v with
-                            | Seq [v0; v1] ->
-                                (
-                                  Run.repeat1
-                                    (fun v ->
-                                      (match v with
-                                      | Alt (0, v) ->
-                                          `Scoped (
-                                            Run.trans_token (Run.matcher_token v)
-                                          )
-                                      | Alt (1, v) ->
-                                          `Ref (
-                                            Run.trans_token (Run.matcher_token v)
-                                          )
-                                      | Alt (2, v) ->
-                                          `Out (
-                                            Run.trans_token (Run.matcher_token v)
-                                          )
-                                      | Alt (3, v) ->
-                                          `In (
-                                            Run.trans_token (Run.matcher_token v)
-                                          )
-                                      | Alt (4, v) ->
-                                          `Read (
-                                            Run.trans_token (Run.matcher_token v)
-                                          )
-                                      | _ -> assert false
-                                      )
-                                    )
-                                    v0
-                                  ,
-                                  trans_identifier (Run.matcher_token v1)
-                                )
-                            | _ -> assert false
-                            )
-                          )
-                      | Alt (1, v) ->
-                          `Id (
-                            trans_identifier (Run.matcher_token v)
-                          )
-                      | _ -> assert false
-                      )
-                    )
-                | _ -> assert false
-                )
-              )
-              v2
-            ,
-            Run.trans_token (Run.matcher_token v3)
+            Run.trans_token (Run.matcher_token v2)
           )
       | _ -> assert false
       )
   | Leaf _ -> assert false
 
-let trans_join_into_clause ((kind, body) : mt) : CST.join_into_clause =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1] ->
-          (
-            Run.trans_token (Run.matcher_token v0),
-            trans_identifier (Run.matcher_token v1)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
 
 let trans_extern_alias_directive ((kind, body) : mt) : CST.extern_alias_directive =
   match body with
@@ -4459,64 +5163,7 @@ let trans_extern_alias_directive ((kind, body) : mt) : CST.extern_alias_directiv
       )
   | Leaf _ -> assert false
 
-
-let rec trans_tuple_pattern ((kind, body) : mt) : CST.tuple_pattern =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3] ->
-          (
-            Run.trans_token (Run.matcher_token v0),
-            (match v1 with
-            | Alt (0, v) ->
-                `Id (
-                  trans_identifier (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `Disc (
-                  trans_discard (Run.matcher_token v)
-                )
-            | Alt (2, v) ->
-                `Tuple_pat (
-                  trans_tuple_pattern (Run.matcher_token v)
-                )
-            | _ -> assert false
-            )
-            ,
-            Run.repeat
-              (fun v ->
-                (match v with
-                | Seq [v0; v1] ->
-                    (
-                      Run.trans_token (Run.matcher_token v0),
-                      (match v1 with
-                      | Alt (0, v) ->
-                          `Id (
-                            trans_identifier (Run.matcher_token v)
-                          )
-                      | Alt (1, v) ->
-                          `Disc (
-                            trans_discard (Run.matcher_token v)
-                          )
-                      | Alt (2, v) ->
-                          `Tuple_pat (
-                            trans_tuple_pattern (Run.matcher_token v)
-                          )
-                      | _ -> assert false
-                      )
-                    )
-                | _ -> assert false
-                )
-              )
-              v2
-            ,
-            Run.trans_token (Run.matcher_token v3)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let rec trans_parenthesized_variable_designation ((kind, body) : mt) : CST.parenthesized_variable_designation =
+let trans_break_statement ((kind, body) : mt) : CST.break_statement =
   match body with
   | Children v ->
       (match v with
@@ -4524,27 +5171,7 @@ let rec trans_parenthesized_variable_designation ((kind, body) : mt) : CST.paren
           (
             Run.trans_token (Run.matcher_token v0),
             Run.opt
-              (fun v ->
-                (match v with
-                | Seq [v0; v1] ->
-                    (
-                      trans_variable_designation (Run.matcher_token v0),
-                      Run.repeat
-                        (fun v ->
-                          (match v with
-                          | Seq [v0; v1] ->
-                              (
-                                Run.trans_token (Run.matcher_token v0),
-                                trans_variable_designation (Run.matcher_token v1)
-                              )
-                          | _ -> assert false
-                          )
-                        )
-                        v1
-                    )
-                | _ -> assert false
-                )
-              )
+              (fun v -> trans_identifier (Run.matcher_token v))
               v1
             ,
             Run.trans_token (Run.matcher_token v2)
@@ -4553,21 +5180,14 @@ let rec trans_parenthesized_variable_designation ((kind, body) : mt) : CST.paren
       )
   | Leaf _ -> assert false
 
-and trans_variable_designation ((kind, body) : mt) : CST.variable_designation =
+let trans_join_into_clause ((kind, body) : mt) : CST.join_into_clause =
   match body with
   | Children v ->
       (match v with
-      | Alt (0, v) ->
-          `Disc (
-            trans_discard (Run.matcher_token v)
-          )
-      | Alt (1, v) ->
-          `Paren_var_desi (
-            trans_parenthesized_variable_designation (Run.matcher_token v)
-          )
-      | Alt (2, v) ->
-          `Id (
-            trans_identifier (Run.matcher_token v)
+      | Seq [v0; v1] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            trans_identifier (Run.matcher_token v1)
           )
       | _ -> assert false
       )
@@ -4615,6 +5235,7 @@ let trans_literal ((kind, body) : mt) : CST.literal =
   | Leaf _ -> assert false
 
 
+
 let trans_var_pattern ((kind, body) : mt) : CST.var_pattern =
   match body with
   | Children v ->
@@ -4628,6 +5249,21 @@ let trans_var_pattern ((kind, body) : mt) : CST.var_pattern =
       )
   | Leaf _ -> assert false
 
+let trans_var_deconstruction ((kind, body) : mt) : CST.var_deconstruction =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            trans_implicit_type (Run.matcher_token v0),
+            trans_parenthesized_variable_designation (Run.matcher_token v1)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+
+
 let rec trans_address_of_expression ((kind, body) : mt) : CST.address_of_expression =
   match body with
   | Children v ->
@@ -4635,7 +5271,17 @@ let rec trans_address_of_expression ((kind, body) : mt) : CST.address_of_express
       | Seq [v0; v1] ->
           (
             Run.trans_token (Run.matcher_token v0),
-            trans_lvalue_expression (Run.matcher_token v1)
+            (match v1 with
+            | Alt (0, v) ->
+                `Lvalue_exp (
+                  trans_lvalue_expression (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Post_un_exp (
+                  trans_postfix_unary_expression (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
           )
       | _ -> assert false
       )
@@ -4774,16 +5420,27 @@ and trans_argument ((kind, body) : mt) : CST.argument =
   | Children v ->
       (match v with
       | Alt (0, v) ->
-          `Opt_id_COLON_opt_choice_ref_choice_exp (
+          `Opt_choice_id_COLON_choice_out_arg (
             (match v with
-            | Seq [v0; v1; v2] ->
+            | Seq [v0; v1] ->
                 (
                   Run.opt
                     (fun v ->
                       (match v with
                       | Seq [v0; v1] ->
                           (
-                            trans_identifier (Run.matcher_token v0),
+                            (match v0 with
+                            | Alt (0, v) ->
+                                `Id (
+                                  trans_identifier (Run.matcher_token v)
+                                )
+                            | Alt (1, v) ->
+                                `Kw_arg_name (
+                                  trans_keyword_argument_name (Run.matcher_token v)
+                                )
+                            | _ -> assert false
+                            )
+                            ,
                             Run.trans_token (Run.matcher_token v1)
                           )
                       | _ -> assert false
@@ -4791,34 +5448,46 @@ and trans_argument ((kind, body) : mt) : CST.argument =
                     )
                     v0
                   ,
-                  Run.opt
-                    (fun v ->
-                      (match v with
-                      | Alt (0, v) ->
-                          `Ref (
-                            Run.trans_token (Run.matcher_token v)
-                          )
-                      | Alt (1, v) ->
-                          `Out (
-                            Run.trans_token (Run.matcher_token v)
-                          )
-                      | Alt (2, v) ->
-                          `In (
-                            Run.trans_token (Run.matcher_token v)
-                          )
-                      | _ -> assert false
-                      )
-                    )
-                    v1
-                  ,
-                  (match v2 with
+                  (match v1 with
                   | Alt (0, v) ->
-                      `Exp (
-                        trans_expression (Run.matcher_token v)
+                      `Out_arg (
+                        trans_out_argument (Run.matcher_token v)
                       )
                   | Alt (1, v) ->
-                      `Decl_exp (
-                        trans_declaration_expression (Run.matcher_token v)
+                      `Opt_choice_ref_choice_exp (
+                        (match v with
+                        | Seq [v0; v1] ->
+                            (
+                              Run.opt
+                                (fun v ->
+                                  (match v with
+                                  | Alt (0, v) ->
+                                      `Ref (
+                                        Run.trans_token (Run.matcher_token v)
+                                      )
+                                  | Alt (1, v) ->
+                                      `In (
+                                        Run.trans_token (Run.matcher_token v)
+                                      )
+                                  | _ -> assert false
+                                  )
+                                )
+                                v0
+                              ,
+                              (match v1 with
+                              | Alt (0, v) ->
+                                  `Exp (
+                                    trans_expression (Run.matcher_token v)
+                                  )
+                              | Alt (1, v) ->
+                                  `Decl_exp (
+                                    trans_declaration_expression (Run.matcher_token v)
+                                  )
+                              | _ -> assert false
+                              )
+                            )
+                        | _ -> assert false
+                        )
                       )
                   | _ -> assert false
                   )
@@ -5001,7 +5670,24 @@ and trans_as_expression ((kind, body) : mt) : CST.as_expression =
           (
             trans_expression (Run.matcher_token v0),
             Run.trans_token (Run.matcher_token v1),
-            trans_type_ (Run.matcher_token v2)
+            (match v2 with
+            | Alt (0, v) ->
+                `Type (
+                  trans_type_ (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Name_type_oper_end (
+                  (match v with
+                  | Seq [v0; v1] ->
+                      (
+                        trans_name (Run.matcher_token v0),
+                        trans_type_operand_end (Run.matcher_token v1)
+                      )
+                  | _ -> assert false
+                  )
+                )
+            | _ -> assert false
+            )
           )
       | _ -> assert false
       )
@@ -5202,18 +5888,6 @@ and trans_attribute_list ((kind, body) : mt) : CST.attribute_list =
       )
   | Leaf _ -> assert false
 
-and trans_attribute_list_ ((kind, body) : mt) : CST.attribute_list_ =
-  match body with
-  | Children v ->
-      (match v with
-      | Alt (0, v) ->
-          `Attr_list (
-            trans_attribute_list (Run.matcher_token v)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
 and trans_await_expression ((kind, body) : mt) : CST.await_expression =
   match body with
   | Children v ->
@@ -5232,244 +5906,12 @@ and trans_binary_expression ((kind, body) : mt) : CST.binary_expression =
   | Children v ->
       (match v with
       | Alt (0, v) ->
-          `Exp_AMPAMP_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
+          `Tight_bin_exp (
+            trans_tight_binary_expression (Run.matcher_token v)
           )
       | Alt (1, v) ->
-          `Exp_BARBAR_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (2, v) ->
-          `Exp_GTGT_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (3, v) ->
-          `Exp_GTGTGT_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (4, v) ->
-          `Exp_LTLT_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (5, v) ->
-          `Exp_AMP_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (6, v) ->
-          `Exp_HAT_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (7, v) ->
-          `Exp_BAR_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (8, v) ->
-          `Exp_PLUS_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (9, v) ->
-          `Exp_DASH_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (10, v) ->
-          `Exp_STAR_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (11, v) ->
-          `Exp_SLASH_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (12, v) ->
-          `Exp_PERC_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (13, v) ->
-          `Exp_LT_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (14, v) ->
-          `Exp_LTEQ_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (15, v) ->
-          `Exp_EQEQ_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (16, v) ->
-          `Exp_BANGEQ_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (17, v) ->
-          `Exp_GTEQ_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (18, v) ->
-          `Exp_GT_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (19, v) ->
-          `Exp_QMARKQMARK_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
+          `Loose_bin_exp (
+            trans_loose_binary_expression (Run.matcher_token v)
           )
       | _ -> assert false
       )
@@ -5523,6 +5965,12 @@ and trans_bracketed_argument_list ((kind, body) : mt) : CST.bracketed_argument_l
       )
   | Leaf _ -> assert false
 
+and trans_case_expression ((kind, body) : mt) : CST.case_expression =
+  match body with
+  | Children v ->
+      trans_expression (Run.matcher_token v)
+  | Leaf _ -> assert false
+
 and trans_cast_expression ((kind, body) : mt) : CST.cast_expression =
   match body with
   | Children v ->
@@ -5530,7 +5978,18 @@ and trans_cast_expression ((kind, body) : mt) : CST.cast_expression =
       | Seq [v0; v1; v2; v3] ->
           (
             Run.trans_token (Run.matcher_token v0),
-            trans_type_ (Run.matcher_token v1),
+            (match v1 with
+            | Alt (0, v) ->
+                `Type (
+                  trans_type_ (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Gene_cast_type (
+                  trans_generic_cast_type (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
             Run.trans_token (Run.matcher_token v2),
             trans_expression (Run.matcher_token v3)
           )
@@ -5589,12 +6048,10 @@ and trans_catch_filter_clause ((kind, body) : mt) : CST.catch_filter_clause =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2; v3] ->
+      | Seq [v0; v1] ->
           (
             Run.trans_token (Run.matcher_token v0),
-            Run.trans_token (Run.matcher_token v1),
-            trans_expression (Run.matcher_token v2),
-            Run.trans_token (Run.matcher_token v3)
+            trans_parenthesized_operand (Run.matcher_token v1)
           )
       | _ -> assert false
       )
@@ -5676,25 +6133,33 @@ and trans_collection_expression ((kind, body) : mt) : CST.collection_expression 
             Run.opt
               (fun v ->
                 (match v with
-                | Seq [v0; v1; v2] ->
-                    (
-                      trans_collection_element (Run.matcher_token v0),
-                      Run.repeat
-                        (fun v ->
-                          (match v with
-                          | Seq [v0; v1] ->
-                              (
-                                Run.trans_token (Run.matcher_token v0),
-                                trans_collection_element (Run.matcher_token v1)
+                | Alt (0, v) ->
+                    `With_elem_opt_COMMA_opt_coll_items (
+                      (match v with
+                      | Seq [v0; v1] ->
+                          (
+                            trans_with_element (Run.matcher_token v0),
+                            Run.opt
+                              (fun v ->
+                                (match v with
+                                | Seq [v0; v1] ->
+                                    (
+                                      Run.trans_token (Run.matcher_token v0),
+                                      Run.opt
+                                        (fun v -> trans_collection_items (Run.matcher_token v))
+                                        v1
+                                    )
+                                | _ -> assert false
+                                )
                               )
-                          | _ -> assert false
+                              v1
                           )
-                        )
-                        v1
-                      ,
-                      Run.opt
-                        (fun v -> Run.trans_token (Run.matcher_token v))
-                        v2
+                      | _ -> assert false
+                      )
+                    )
+                | Alt (1, v) ->
+                    `Coll_items (
+                      trans_collection_items (Run.matcher_token v)
                     )
                 | _ -> assert false
                 )
@@ -5702,6 +6167,43 @@ and trans_collection_expression ((kind, body) : mt) : CST.collection_expression 
               v1
             ,
             Run.trans_token (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_collection_items ((kind, body) : mt) : CST.collection_items =
+  match body with
+  | Children v ->
+      (match v with
+      | Alt (0, v) ->
+          `Rep1_coll_elem_COMMA_opt_coll_elem (
+            (match v with
+            | Seq [v0; v1] ->
+                (
+                  Run.repeat1
+                    (fun v ->
+                      (match v with
+                      | Seq [v0; v1] ->
+                          (
+                            trans_collection_element (Run.matcher_token v0),
+                            Run.trans_token (Run.matcher_token v1)
+                          )
+                      | _ -> assert false
+                      )
+                    )
+                    v0
+                  ,
+                  Run.opt
+                    (fun v -> trans_collection_element (Run.matcher_token v))
+                    v1
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (1, v) ->
+          `Coll_elem (
+            trans_collection_element (Run.matcher_token v)
           )
       | _ -> assert false
       )
@@ -5731,10 +6233,6 @@ and trans_complex_invocation_expression ((kind, body) : mt) : CST.complex_invoca
                   trans_parenthesized_expression (Run.matcher_token v)
                 )
             | Alt (4, v) ->
-                `Cond_access_exp (
-                  trans_conditional_access_expression (Run.matcher_token v)
-                )
-            | Alt (5, v) ->
                 `Cast_exp (
                   trans_cast_expression (Run.matcher_token v)
                 )
@@ -5751,115 +6249,363 @@ and trans_conditional_access_expression ((kind, body) : mt) : CST.conditional_ac
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2] ->
-          (
-            (match v0 with
-            | Alt (0, v) ->
-                `This (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `Base (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | Alt (2, v) ->
-                `Lit (
-                  trans_literal (Run.matcher_token v)
-                )
-            | Alt (3, v) ->
-                `Inte_str_exp (
-                  trans_interpolated_string_expression (Run.matcher_token v)
-                )
-            | Alt (4, v) ->
-                `Simple_name (
-                  trans_simple_name (Run.matcher_token v)
-                )
-            | Alt (5, v) ->
-                `Member_access_exp (
-                  trans_member_access_expression (Run.matcher_token v)
-                )
-            | Alt (6, v) ->
-                `Cond_access_exp (
-                  trans_conditional_access_expression (Run.matcher_token v)
-                )
-            | Alt (7, v) ->
-                `Invo_exp (
-                  trans_invocation_expression (Run.matcher_token v)
-                )
-            | Alt (8, v) ->
-                `Elem_access_exp (
-                  trans_element_access_expression (Run.matcher_token v)
-                )
-            | Alt (9, v) ->
-                `Tuple_exp (
-                  trans_tuple_expression (Run.matcher_token v)
-                )
-            | Alt (10, v) ->
-                `Paren_exp (
-                  trans_parenthesized_expression (Run.matcher_token v)
-                )
-            | Alt (11, v) ->
-                `Paren_lvalue_exp (
-                  trans_parenthesized_lvalue_expression (Run.matcher_token v)
-                )
-            | Alt (12, v) ->
-                `Post_un_exp (
-                  trans_postfix_unary_expression (Run.matcher_token v)
-                )
-            | Alt (13, v) ->
-                `Obj_crea_exp (
-                  trans_object_creation_expression (Run.matcher_token v)
-                )
-            | Alt (14, v) ->
-                `Impl_obj_crea_exp (
-                  trans_implicit_object_creation_expression (Run.matcher_token v)
-                )
-            | Alt (15, v) ->
-                `Anon_obj_crea_exp (
-                  trans_anonymous_object_creation_expression (Run.matcher_token v)
-                )
-            | Alt (16, v) ->
-                `Array_crea_exp (
-                  trans_array_creation_expression (Run.matcher_token v)
-                )
-            | Alt (17, v) ->
-                `Impl_array_crea_exp (
-                  trans_implicit_array_creation_expression (Run.matcher_token v)
-                )
-            | Alt (18, v) ->
-                `Typeof_exp (
-                  trans_typeof_expression (Run.matcher_token v)
-                )
-            | Alt (19, v) ->
-                `Sizeof_exp (
-                  trans_sizeof_expression (Run.matcher_token v)
-                )
-            | Alt (20, v) ->
-                `Chec_exp (
-                  trans_checked_expression (Run.matcher_token v)
-                )
-            | Alt (21, v) ->
-                `Defa_exp (
-                  trans_default_expression (Run.matcher_token v)
+      | Alt (0, v) ->
+          `Exp_cond_member_ques_choice_cond_bind_chain (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  trans_conditional_member_question (Run.matcher_token v1),
+                  (match v2 with
+                  | Alt (0, v) ->
+                      `Cond_bind_chain (
+                        trans_conditional_binding_chain (Run.matcher_token v)
+                      )
+                  | Alt (1, v) ->
+                      `Cond_bind_cond_access (
+                        trans_conditional_binding_conditional_access (Run.matcher_token v)
+                      )
+                  | _ -> assert false
+                  )
                 )
             | _ -> assert false
             )
-            ,
-            Run.trans_token (Run.matcher_token v1),
-            (match v2 with
-            | Alt (0, v) ->
-                `Member_bind_exp (
-                  trans_member_binding_expression (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `Brac_arg_list (
-                  trans_bracketed_argument_list (Run.matcher_token v)
+          )
+      | Alt (1, v) ->
+          `Cond_access_rece_QMARK_choice_cond_bind_chain (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_conditional_access_receiver (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  (match v2 with
+                  | Alt (0, v) ->
+                      `Cond_bind_chain (
+                        trans_conditional_binding_chain (Run.matcher_token v)
+                      )
+                  | Alt (1, v) ->
+                      `Cond_bind_cond_access (
+                        trans_conditional_binding_conditional_access (Run.matcher_token v)
+                      )
+                  | _ -> assert false
+                  )
                 )
             | _ -> assert false
             )
           )
       | _ -> assert false
       )
+  | Leaf _ -> assert false
+
+and trans_conditional_access_receiver ((kind, body) : mt) : CST.conditional_access_receiver =
+  match body with
+  | Children v ->
+      (match v with
+      | Alt (0, v) ->
+          `This (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (1, v) ->
+          `Base (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (2, v) ->
+          `Lit (
+            trans_literal (Run.matcher_token v)
+          )
+      | Alt (3, v) ->
+          `Inte_str_exp (
+            trans_interpolated_string_expression (Run.matcher_token v)
+          )
+      | Alt (4, v) ->
+          `Simple_name (
+            trans_simple_name (Run.matcher_token v)
+          )
+      | Alt (5, v) ->
+          `Member_access_exp (
+            trans_member_access_expression (Run.matcher_token v)
+          )
+      | Alt (6, v) ->
+          `Cond_access_exp (
+            trans_conditional_access_expression (Run.matcher_token v)
+          )
+      | Alt (7, v) ->
+          `Invo_exp (
+            trans_invocation_expression (Run.matcher_token v)
+          )
+      | Alt (8, v) ->
+          `Elem_access_exp (
+            trans_element_access_expression (Run.matcher_token v)
+          )
+      | Alt (9, v) ->
+          `Tuple_exp (
+            trans_tuple_expression (Run.matcher_token v)
+          )
+      | Alt (10, v) ->
+          `Paren_exp (
+            trans_parenthesized_expression (Run.matcher_token v)
+          )
+      | Alt (11, v) ->
+          `Paren_lvalue_exp (
+            trans_parenthesized_lvalue_expression (Run.matcher_token v)
+          )
+      | Alt (12, v) ->
+          `Post_un_exp (
+            trans_postfix_unary_expression (Run.matcher_token v)
+          )
+      | Alt (13, v) ->
+          `Obj_crea_exp (
+            trans_object_creation_expression (Run.matcher_token v)
+          )
+      | Alt (14, v) ->
+          `Impl_obj_crea_exp (
+            trans_implicit_object_creation_expression (Run.matcher_token v)
+          )
+      | Alt (15, v) ->
+          `Anon_obj_crea_exp (
+            trans_anonymous_object_creation_expression (Run.matcher_token v)
+          )
+      | Alt (16, v) ->
+          `Array_crea_exp (
+            trans_array_creation_expression (Run.matcher_token v)
+          )
+      | Alt (17, v) ->
+          `Impl_array_crea_exp (
+            trans_implicit_array_creation_expression (Run.matcher_token v)
+          )
+      | Alt (18, v) ->
+          `Typeof_exp (
+            trans_typeof_expression (Run.matcher_token v)
+          )
+      | Alt (19, v) ->
+          `Sizeof_exp (
+            trans_sizeof_expression (Run.matcher_token v)
+          )
+      | Alt (20, v) ->
+          `Chec_exp (
+            trans_checked_expression (Run.matcher_token v)
+          )
+      | Alt (21, v) ->
+          `Unsafe_exp (
+            trans_unsafe_expression (Run.matcher_token v)
+          )
+      | Alt (22, v) ->
+          `Defa_exp (
+            trans_default_expression (Run.matcher_token v)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_conditional_binding_chain ((kind, body) : mt) : CST.conditional_binding_chain =
+  match body with
+  | Children v ->
+      (match v with
+      | Alt (0, v) ->
+          `Member_bind_exp (
+            trans_member_binding_expression (Run.matcher_token v)
+          )
+      | Alt (1, v) ->
+          `Brac_arg_list (
+            trans_bracketed_argument_list (Run.matcher_token v)
+          )
+      | Alt (2, v) ->
+          `Cond_bind_member_access (
+            trans_conditional_binding_member_access (Run.matcher_token v)
+          )
+      | Alt (3, v) ->
+          `Cond_bind_invo (
+            trans_conditional_binding_invocation (Run.matcher_token v)
+          )
+      | Alt (4, v) ->
+          `Cond_bind_elem_access (
+            trans_conditional_binding_element_access (Run.matcher_token v)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_conditional_binding_conditional_access ((kind, body) : mt) : CST.conditional_binding_conditional_access =
+  match body with
+  | Children v ->
+      (match v with
+      | Alt (0, v) ->
+          `Choice_cond_bind_chain_cond_member_ques_choice_cond_bind_chain (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  (match v0 with
+                  | Alt (0, v) ->
+                      `Cond_bind_chain (
+                        trans_conditional_binding_chain (Run.matcher_token v)
+                      )
+                  | Alt (1, v) ->
+                      `Cond_bind_null_forg (
+                        trans_conditional_binding_null_forgiving (Run.matcher_token v)
+                      )
+                  | _ -> assert false
+                  )
+                  ,
+                  trans_conditional_member_question (Run.matcher_token v1),
+                  (match v2 with
+                  | Alt (0, v) ->
+                      `Cond_bind_chain (
+                        trans_conditional_binding_chain (Run.matcher_token v)
+                      )
+                  | Alt (1, v) ->
+                      `Cond_bind_cond_access (
+                        trans_conditional_binding_conditional_access (Run.matcher_token v)
+                      )
+                  | _ -> assert false
+                  )
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (1, v) ->
+          `Choice_cond_bind_chain_QMARK_choice_cond_bind_chain (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  (match v0 with
+                  | Alt (0, v) ->
+                      `Cond_bind_chain (
+                        trans_conditional_binding_chain (Run.matcher_token v)
+                      )
+                  | Alt (1, v) ->
+                      `Cond_bind_null_forg (
+                        trans_conditional_binding_null_forgiving (Run.matcher_token v)
+                      )
+                  | _ -> assert false
+                  )
+                  ,
+                  Run.trans_token (Run.matcher_token v1),
+                  (match v2 with
+                  | Alt (0, v) ->
+                      `Cond_bind_chain (
+                        trans_conditional_binding_chain (Run.matcher_token v)
+                      )
+                  | Alt (1, v) ->
+                      `Cond_bind_cond_access (
+                        trans_conditional_binding_conditional_access (Run.matcher_token v)
+                      )
+                  | _ -> assert false
+                  )
+                )
+            | _ -> assert false
+            )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_conditional_binding_element_access ((kind, body) : mt) : CST.conditional_binding_element_access =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            (match v0 with
+            | Alt (0, v) ->
+                `Cond_bind_chain (
+                  trans_conditional_binding_chain (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Cond_bind_null_forg (
+                  trans_conditional_binding_null_forgiving (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
+            trans_bracketed_argument_list (Run.matcher_token v1)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_conditional_binding_invocation ((kind, body) : mt) : CST.conditional_binding_invocation =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            (match v0 with
+            | Alt (0, v) ->
+                `Cond_bind_chain (
+                  trans_conditional_binding_chain (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Cond_bind_null_forg (
+                  trans_conditional_binding_null_forgiving (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
+            trans_argument_list (Run.matcher_token v1)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_conditional_binding_member_access ((kind, body) : mt) : CST.conditional_binding_member_access =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            (match v0 with
+            | Alt (0, v) ->
+                `Cond_bind_chain (
+                  trans_conditional_binding_chain (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Cond_bind_null_forg (
+                  trans_conditional_binding_null_forgiving (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
+            Run.trans_token (Run.matcher_token v1),
+            trans_simple_name (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_conditional_binding_null_forgiving ((kind, body) : mt) : CST.conditional_binding_null_forgiving =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            (match v0 with
+            | Alt (0, v) ->
+                `Cond_bind_chain (
+                  trans_conditional_binding_chain (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Cond_bind_null_forg (
+                  trans_conditional_binding_null_forgiving (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
+            Run.trans_token (Run.matcher_token v1)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_conditional_consequence ((kind, body) : mt) : CST.conditional_consequence =
+  match body with
+  | Children v ->
+      trans_expression (Run.matcher_token v)
+  | Leaf _ -> assert false
+
+and trans_conditional_constant_pattern ((kind, body) : mt) : CST.conditional_constant_pattern =
+  match body with
+  | Children v ->
+      trans_conditional_expression (Run.matcher_token v)
   | Leaf _ -> assert false
 
 and trans_conditional_expression ((kind, body) : mt) : CST.conditional_expression =
@@ -5870,7 +6616,7 @@ and trans_conditional_expression ((kind, body) : mt) : CST.conditional_expressio
           (
             trans_expression (Run.matcher_token v0),
             Run.trans_token (Run.matcher_token v1),
-            trans_expression (Run.matcher_token v2),
+            trans_conditional_consequence (Run.matcher_token v2),
             Run.trans_token (Run.matcher_token v3),
             trans_expression (Run.matcher_token v4)
           )
@@ -5883,165 +6629,75 @@ and trans_constant_pattern ((kind, body) : mt) : CST.constant_pattern =
   | Children v ->
       (match v with
       | Alt (0, v) ->
-          `Defa_exp (
-            trans_default_expression (Run.matcher_token v)
+          `Loose_bin_exp (
+            trans_loose_binary_expression (Run.matcher_token v)
           )
       | Alt (1, v) ->
-          `Inte_str_exp (
-            trans_interpolated_string_expression (Run.matcher_token v)
+          `Tight_bin_exp (
+            trans_tight_binary_expression (Run.matcher_token v)
           )
       | Alt (2, v) ->
-          `Paren_exp (
-            trans_parenthesized_expression (Run.matcher_token v)
-          )
-      | Alt (3, v) ->
           `Post_un_exp (
             trans_postfix_unary_expression (Run.matcher_token v)
           )
+      | Alt (3, v) ->
+          `Cond_access_exp (
+            trans_conditional_access_expression (Run.matcher_token v)
+          )
       | Alt (4, v) ->
-          `Prefix_un_exp (
-            trans_prefix_unary_expression (Run.matcher_token v)
-          )
-      | Alt (5, v) ->
-          `Sizeof_exp (
-            trans_sizeof_expression (Run.matcher_token v)
-          )
-      | Alt (6, v) ->
-          `Tuple_exp (
-            trans_tuple_expression (Run.matcher_token v)
-          )
-      | Alt (7, v) ->
-          `Typeof_exp (
-            trans_typeof_expression (Run.matcher_token v)
-          )
-      | Alt (8, v) ->
-          `Member_access_exp (
-            trans_member_access_expression (Run.matcher_token v)
-          )
-      | Alt (9, v) ->
           `Name_invo_pat (
             trans_name_invocation_pattern (Run.matcher_token v)
           )
-      | Alt (10, v) ->
+      | Alt (5, v) ->
           `Comp_invo_exp (
             trans_complex_invocation_expression (Run.matcher_token v)
           )
-      | Alt (11, v) ->
-          `Cast_exp (
-            trans_cast_expression (Run.matcher_token v)
-          )
-      | Alt (12, v) ->
-          `Simple_name (
-            trans_simple_name (Run.matcher_token v)
-          )
-      | Alt (13, v) ->
-          `Lit (
-            trans_literal (Run.matcher_token v)
-          )
-      | Alt (14, v) ->
-          `Cst_pat_bin_exp (
-            trans_constant_pattern_binary_expression (Run.matcher_token v)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-and trans_constant_pattern_binary_expression ((kind, body) : mt) : CST.constant_pattern_binary_expression =
-  match body with
-  | Children v ->
-      (match v with
-      | Alt (0, v) ->
-          `Exp_GTGT_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (1, v) ->
-          `Exp_GTGTGT_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (2, v) ->
-          `Exp_LTLT_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (3, v) ->
-          `Exp_PLUS_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (4, v) ->
-          `Exp_DASH_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (5, v) ->
-          `Exp_STAR_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
-                )
-            | _ -> assert false
-            )
-          )
       | Alt (6, v) ->
-          `Exp_SLASH_exp (
+          `Choice_chec_exp (
             (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
+            | Alt (0, v) ->
+                `Chec_exp (
+                  trans_checked_expression (Run.matcher_token v)
                 )
-            | _ -> assert false
-            )
-          )
-      | Alt (7, v) ->
-          `Exp_PERC_exp (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  trans_expression (Run.matcher_token v0),
-                  Run.trans_token (Run.matcher_token v1),
-                  trans_expression (Run.matcher_token v2)
+            | Alt (1, v) ->
+                `Defa_exp (
+                  trans_default_expression (Run.matcher_token v)
+                )
+            | Alt (2, v) ->
+                `Inte_str_exp (
+                  trans_interpolated_string_expression (Run.matcher_token v)
+                )
+            | Alt (3, v) ->
+                `Paren_exp (
+                  trans_parenthesized_expression (Run.matcher_token v)
+                )
+            | Alt (4, v) ->
+                `Prefix_un_exp (
+                  trans_prefix_unary_expression (Run.matcher_token v)
+                )
+            | Alt (5, v) ->
+                `Sizeof_exp (
+                  trans_sizeof_expression (Run.matcher_token v)
+                )
+            | Alt (6, v) ->
+                `Typeof_exp (
+                  trans_typeof_expression (Run.matcher_token v)
+                )
+            | Alt (7, v) ->
+                `Member_access_exp (
+                  trans_member_access_expression (Run.matcher_token v)
+                )
+            | Alt (8, v) ->
+                `Cast_exp (
+                  trans_cast_expression (Run.matcher_token v)
+                )
+            | Alt (9, v) ->
+                `Simple_name (
+                  trans_simple_name (Run.matcher_token v)
+                )
+            | Alt (10, v) ->
+                `Lit (
+                  trans_literal (Run.matcher_token v)
                 )
             | _ -> assert false
             )
@@ -6119,15 +6775,13 @@ and trans_do_statement ((kind, body) : mt) : CST.do_statement =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2; v3; v4; v5; v6] ->
+      | Seq [v0; v1; v2; v3; v4] ->
           (
             Run.trans_token (Run.matcher_token v0),
             trans_statement (Run.matcher_token v1),
             Run.trans_token (Run.matcher_token v2),
-            Run.trans_token (Run.matcher_token v3),
-            trans_expression (Run.matcher_token v4),
-            Run.trans_token (Run.matcher_token v5),
-            Run.trans_token (Run.matcher_token v6)
+            trans_parenthesized_condition (Run.matcher_token v3),
+            Run.trans_token (Run.matcher_token v4)
           )
       | _ -> assert false
       )
@@ -6139,7 +6793,18 @@ and trans_element_access_expression ((kind, body) : mt) : CST.element_access_exp
       (match v with
       | Seq [v0; v1] ->
           (
-            trans_expression (Run.matcher_token v0),
+            (match v0 with
+            | Alt (0, v) ->
+                `Exp (
+                  trans_expression (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Lvalue_exp (
+                  trans_lvalue_expression (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
             trans_bracketed_argument_list (Run.matcher_token v1)
           )
       | _ -> assert false
@@ -6189,11 +6854,55 @@ and trans_expression_statement ((kind, body) : mt) : CST.expression_statement =
   | Children v ->
       (match v with
       | Alt (0, v) ->
-          `Exp_stmt_exp_SEMI (
+          `Choice_choice_assign_exp_SEMI (
             (match v with
             | Seq [v0; v1] ->
                 (
-                  trans_expression_statement_expression (Run.matcher_token v0)
+                  (match v0 with
+                  | Alt (0, v) ->
+                      `Choice_assign_exp (
+                        (match v with
+                        | Alt (0, v) ->
+                            `Assign_exp (
+                              trans_assignment_expression (Run.matcher_token v)
+                            )
+                        | Alt (1, v) ->
+                            `Post_un_exp (
+                              trans_postfix_unary_expression (Run.matcher_token v)
+                            )
+                        | Alt (2, v) ->
+                            `Prefix_un_exp (
+                              trans_prefix_unary_expression (Run.matcher_token v)
+                            )
+                        | Alt (3, v) ->
+                            `Await_exp (
+                              trans_await_expression (Run.matcher_token v)
+                            )
+                        | Alt (4, v) ->
+                            `Obj_crea_exp (
+                              trans_object_creation_expression (Run.matcher_token v)
+                            )
+                        | Alt (5, v) ->
+                            `Paren_exp (
+                              trans_parenthesized_expression (Run.matcher_token v)
+                            )
+                        | _ -> assert false
+                        )
+                      )
+                  | Alt (1, v) ->
+                      `Invo_exp (
+                        trans_invocation_expression (Run.matcher_token v)
+                      )
+                  | Alt (2, v) ->
+                      `Var_deco_assign (
+                        trans_var_deconstruction_assignment (Run.matcher_token v)
+                      )
+                  | Alt (3, v) ->
+                      `Cond_access_exp (
+                        trans_conditional_access_expression (Run.matcher_token v)
+                      )
+                  | _ -> assert false
+                  )
                   ,
                   Run.trans_token (Run.matcher_token v1)
                 )
@@ -6264,42 +6973,6 @@ and trans_expression_statement ((kind, body) : mt) : CST.expression_statement =
       )
   | Leaf _ -> assert false
 
-and trans_expression_statement_expression ((kind, body) : mt) : CST.expression_statement_expression =
-  match body with
-  | Children v ->
-      (match v with
-      | Alt (0, v) ->
-          `Assign_exp (
-            trans_assignment_expression (Run.matcher_token v)
-          )
-      | Alt (1, v) ->
-          `Invo_exp (
-            trans_invocation_expression (Run.matcher_token v)
-          )
-      | Alt (2, v) ->
-          `Post_un_exp (
-            trans_postfix_unary_expression (Run.matcher_token v)
-          )
-      | Alt (3, v) ->
-          `Prefix_un_exp (
-            trans_prefix_unary_expression (Run.matcher_token v)
-          )
-      | Alt (4, v) ->
-          `Await_exp (
-            trans_await_expression (Run.matcher_token v)
-          )
-      | Alt (5, v) ->
-          `Obj_crea_exp (
-            trans_object_creation_expression (Run.matcher_token v)
-          )
-      | Alt (6, v) ->
-          `Paren_exp (
-            trans_parenthesized_expression (Run.matcher_token v)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
 and trans_finally_clause ((kind, body) : mt) : CST.finally_clause =
   match body with
   | Children v ->
@@ -6347,49 +7020,83 @@ and trans_for_statement_conditions ((kind, body) : mt) : CST.for_statement_condi
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2; v3; v4; v5; v6] ->
+      | Seq [v0; v1; v2] ->
           (
             Run.trans_token (Run.matcher_token v0),
             Run.opt
               (fun v ->
-                (match v with
-                | Alt (0, v) ->
-                    `Var_decl (
-                      trans_variable_declaration (Run.matcher_token v)
-                    )
-                | Alt (1, v) ->
-                    `Exp_rep_COMMA_exp (
+                trans_for_statement_initializer (Run.matcher_token v)
+              )
+              v1
+            ,
+            trans_for_statement_tail (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_for_statement_initializer ((kind, body) : mt) : CST.for_statement_initializer =
+  match body with
+  | Children v ->
+      (match v with
+      | Alt (0, v) ->
+          `Var_decl (
+            trans_variable_declaration (Run.matcher_token v)
+          )
+      | Alt (1, v) ->
+          `Var_deco_assign (
+            trans_var_deconstruction_assignment (Run.matcher_token v)
+          )
+      | Alt (2, v) ->
+          `Exp_rep_COMMA_exp (
+            (match v with
+            | Seq [v0; v1] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.repeat
+                    (fun v ->
                       (match v with
                       | Seq [v0; v1] ->
                           (
-                            trans_expression (Run.matcher_token v0),
-                            Run.repeat
-                              (fun v ->
-                                (match v with
-                                | Seq [v0; v1] ->
-                                    (
-                                      Run.trans_token (Run.matcher_token v0),
-                                      trans_expression (Run.matcher_token v1)
-                                    )
-                                | _ -> assert false
-                                )
-                              )
-                              v1
+                            Run.trans_token (Run.matcher_token v0),
+                            trans_expression (Run.matcher_token v1)
                           )
                       | _ -> assert false
                       )
                     )
-                | _ -> assert false
+                    v1
                 )
-              )
+            | _ -> assert false
+            )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_for_statement_tail ((kind, body) : mt) : CST.for_statement_tail =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            Run.opt
+              (fun v -> trans_expression (Run.matcher_token v))
               v1
             ,
             Run.trans_token (Run.matcher_token v2),
-            Run.opt
-              (fun v -> trans_expression (Run.matcher_token v))
-              v3
-            ,
-            Run.trans_token (Run.matcher_token v4),
+            trans_for_update (Run.matcher_token v3)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_for_update ((kind, body) : mt) : CST.for_update =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
             Run.opt
               (fun v ->
                 (match v with
@@ -6412,9 +7119,9 @@ and trans_for_statement_conditions ((kind, body) : mt) : CST.for_statement_condi
                 | _ -> assert false
                 )
               )
-              v5
+              v0
             ,
-            Run.trans_token (Run.matcher_token v6)
+            Run.trans_token (Run.matcher_token v1)
           )
       | _ -> assert false
       )
@@ -6445,38 +7152,37 @@ and trans_foreach_statement_initializer ((kind, body) : mt) : CST.foreach_statem
             ,
             Run.trans_token (Run.matcher_token v1),
             Run.trans_token (Run.matcher_token v2),
-            (match v3 with
-            | Alt (0, v) ->
-                `Type_choice_id (
-                  (match v with
-                  | Seq [v0; v1] ->
-                      (
-                        trans_type_ (Run.matcher_token v0),
-                        (match v1 with
-                        | Alt (0, v) ->
-                            `Id (
-                              trans_identifier (Run.matcher_token v)
-                            )
-                        | Alt (1, v) ->
-                            `Tuple_pat (
-                              trans_tuple_pattern (Run.matcher_token v)
-                            )
-                        | _ -> assert false
-                        )
-                      )
-                  | _ -> assert false
-                  )
-                )
-            | Alt (1, v) ->
-                `Exp (
-                  trans_expression (Run.matcher_token v)
-                )
-            | _ -> assert false
-            )
-            ,
+            trans_foreach_target (Run.matcher_token v3),
             Run.trans_token (Run.matcher_token v4),
             trans_expression (Run.matcher_token v5),
             Run.trans_token (Run.matcher_token v6)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_foreach_target ((kind, body) : mt) : CST.foreach_target =
+  match body with
+  | Children v ->
+      (match v with
+      | Alt (0, v) ->
+          `Type_id (
+            (match v with
+            | Seq [v0; v1] ->
+                (
+                  trans_type_ (Run.matcher_token v0),
+                  trans_identifier (Run.matcher_token v1)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (1, v) ->
+          `Var_deco (
+            trans_var_deconstruction (Run.matcher_token v)
+          )
+      | Alt (2, v) ->
+          `Exp (
+            trans_expression (Run.matcher_token v)
           )
       | _ -> assert false
       )
@@ -6493,7 +7199,18 @@ and trans_from_clause ((kind, body) : mt) : CST.from_clause =
               (fun v -> trans_type_ (Run.matcher_token v))
               v1
             ,
-            trans_identifier (Run.matcher_token v2),
+            (match v2 with
+            | Alt (0, v) ->
+                `Id (
+                  trans_identifier (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Disc (
+                  trans_discard (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
             Run.trans_token (Run.matcher_token v3),
             trans_expression (Run.matcher_token v4)
           )
@@ -6549,12 +7266,57 @@ and trans_function_pointer_parameter ((kind, body) : mt) : CST.function_pointer_
                     `In (
                       Run.trans_token (Run.matcher_token v)
                     )
+                | Alt (3, v) ->
+                    `Ref_read (
+                      (match v with
+                      | Seq [v0; v1] ->
+                          (
+                            Run.trans_token (Run.matcher_token v0),
+                            Run.trans_token (Run.matcher_token v1)
+                          )
+                      | _ -> assert false
+                      )
+                    )
                 | _ -> assert false
                 )
               )
               v0
             ,
-            trans_ref_base_type (Run.matcher_token v1)
+            (match v1 with
+            | Alt (0, v) ->
+                `Impl_type (
+                  trans_implicit_type (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Name (
+                  trans_name (Run.matcher_token v)
+                )
+            | Alt (2, v) ->
+                `Null_type (
+                  trans_nullable_type (Run.matcher_token v)
+                )
+            | Alt (3, v) ->
+                `Array_type (
+                  trans_array_type (Run.matcher_token v)
+                )
+            | Alt (4, v) ->
+                `Poin_type (
+                  trans_pointer_type (Run.matcher_token v)
+                )
+            | Alt (5, v) ->
+                `Func_poin_type (
+                  trans_function_pointer_type (Run.matcher_token v)
+                )
+            | Alt (6, v) ->
+                `Pred_type (
+                  trans_predefined_type (Run.matcher_token v)
+                )
+            | Alt (7, v) ->
+                `Tuple_type (
+                  trans_tuple_type (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
           )
       | _ -> assert false
       )
@@ -6593,6 +7355,22 @@ and trans_function_pointer_type ((kind, body) : mt) : CST.function_pointer_type 
       )
   | Leaf _ -> assert false
 
+and trans_generic_cast_type ((kind, body) : mt) : CST.generic_cast_type =
+  match body with
+  | Children v ->
+      (match v with
+      | Alt (0, v) ->
+          `Gene_name (
+            trans_generic_name (Run.matcher_token v)
+          )
+      | Alt (1, v) ->
+          `Qual_gene_name (
+            trans_qualified_generic_name (Run.matcher_token v)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
 and trans_generic_name ((kind, body) : mt) : CST.generic_name =
   match body with
   | Children v ->
@@ -6610,7 +7388,7 @@ and trans_goto_statement ((kind, body) : mt) : CST.goto_statement =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2; v3] ->
+      | Seq [v0; v1; v2] ->
           (
             Run.trans_token (Run.matcher_token v0),
             Run.opt
@@ -6629,11 +7407,7 @@ and trans_goto_statement ((kind, body) : mt) : CST.goto_statement =
               )
               v1
             ,
-            Run.opt
-              (fun v -> trans_expression (Run.matcher_token v))
-              v2
-            ,
-            Run.trans_token (Run.matcher_token v3)
+            trans_jump_statement_tail (Run.matcher_token v2)
           )
       | _ -> assert false
       )
@@ -6658,25 +7432,29 @@ and trans_if_statement ((kind, body) : mt) : CST.if_statement =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2; v3; v4; v5] ->
+      | Seq [v0; v1; v2; v3] ->
           (
             Run.trans_token (Run.matcher_token v0),
-            Run.trans_token (Run.matcher_token v1),
-            trans_expression (Run.matcher_token v2),
-            Run.trans_token (Run.matcher_token v3),
-            trans_statement (Run.matcher_token v4),
+            trans_parenthesized_condition (Run.matcher_token v1),
+            trans_statement (Run.matcher_token v2),
             Run.opt
               (fun v ->
                 (match v with
-                | Seq [v0; v1] ->
-                    (
-                      Run.trans_token (Run.matcher_token v0),
-                      trans_statement (Run.matcher_token v1)
+                | Alt (0, v) ->
+                    `Else_stmt (
+                      (match v with
+                      | Seq [v0; v1] ->
+                          (
+                            Run.trans_token (Run.matcher_token v0),
+                            trans_statement (Run.matcher_token v1)
+                          )
+                      | _ -> assert false
+                      )
                     )
                 | _ -> assert false
                 )
               )
-              v5
+              v3
           )
       | _ -> assert false
       )
@@ -6738,74 +7516,51 @@ and trans_initializer_expression ((kind, body) : mt) : CST.initializer_expressio
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2; v3] ->
+      | Seq [v0; v1; v2] ->
           (
             Run.trans_token (Run.matcher_token v0),
             Run.opt
-              (fun v ->
-                (match v with
-                | Seq [v0; v1] ->
-                    (
-                      trans_expression (Run.matcher_token v0),
-                      Run.repeat
-                        (fun v ->
-                          (match v with
-                          | Seq [v0; v1] ->
-                              (
-                                Run.trans_token (Run.matcher_token v0),
-                                trans_expression (Run.matcher_token v1)
-                              )
-                          | _ -> assert false
-                          )
-                        )
-                        v1
-                    )
-                | _ -> assert false
-                )
-              )
+              (fun v -> trans_initializer_items (Run.matcher_token v))
               v1
             ,
-            Run.opt
-              (fun v -> Run.trans_token (Run.matcher_token v))
-              v2
-            ,
-            Run.trans_token (Run.matcher_token v3)
+            Run.trans_token (Run.matcher_token v2)
           )
       | _ -> assert false
       )
   | Leaf _ -> assert false
 
-and trans_interpolated_raw_string_content ((kind, body) : mt) : CST.interpolated_raw_string_content =
+and trans_initializer_items ((kind, body) : mt) : CST.initializer_items =
   match body with
   | Children v ->
       (match v with
       | Alt (0, v) ->
-          `Interp_str_content (
-            trans_interpolation_string_content (Run.matcher_token v)
+          `Rep1_exp_COMMA_opt_exp (
+            (match v with
+            | Seq [v0; v1] ->
+                (
+                  Run.repeat1
+                    (fun v ->
+                      (match v with
+                      | Seq [v0; v1] ->
+                          (
+                            trans_expression (Run.matcher_token v0),
+                            Run.trans_token (Run.matcher_token v1)
+                          )
+                      | _ -> assert false
+                      )
+                    )
+                    v0
+                  ,
+                  Run.opt
+                    (fun v -> trans_expression (Run.matcher_token v))
+                    v1
+                )
+            | _ -> assert false
+            )
           )
       | Alt (1, v) ->
-          `Interp (
-            trans_interpolation (Run.matcher_token v)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-and trans_interpolated_string_content ((kind, body) : mt) : CST.interpolated_string_content =
-  match body with
-  | Children v ->
-      (match v with
-      | Alt (0, v) ->
-          `Interp_str_content (
-            trans_interpolation_string_content (Run.matcher_token v)
-          )
-      | Alt (1, v) ->
-          `Esc_seq (
-            trans_escape_sequence (Run.matcher_token v)
-          )
-      | Alt (2, v) ->
-          `Interp (
-            trans_interpolation (Run.matcher_token v)
+          `Exp (
+            trans_expression (Run.matcher_token v)
           )
       | _ -> assert false
       )
@@ -6816,7 +7571,7 @@ and trans_interpolated_string_expression ((kind, body) : mt) : CST.interpolated_
   | Children v ->
       (match v with
       | Alt (0, v) ->
-          `Interp_regu_start_interp_start_quote_rep_inte_str_content_interp_end_quote (
+          `Interp_regu_start_interp_start_quote_rep_choice_interp_str_content_interp_end_quote (
             (match v with
             | Seq [v0; v1; v2; v3] ->
                 (
@@ -6824,7 +7579,21 @@ and trans_interpolated_string_expression ((kind, body) : mt) : CST.interpolated_
                   trans_interpolation_start_quote (Run.matcher_token v1),
                   Run.repeat
                     (fun v ->
-                      trans_interpolated_string_content (Run.matcher_token v)
+                      (match v with
+                      | Alt (0, v) ->
+                          `Interp_str_content (
+                            trans_interpolation_string_content (Run.matcher_token v)
+                          )
+                      | Alt (1, v) ->
+                          `Esc_seq (
+                            trans_escape_sequence (Run.matcher_token v)
+                          )
+                      | Alt (2, v) ->
+                          `Interp (
+                            trans_interpolation (Run.matcher_token v)
+                          )
+                      | _ -> assert false
+                      )
                     )
                     v2
                   ,
@@ -6834,7 +7603,7 @@ and trans_interpolated_string_expression ((kind, body) : mt) : CST.interpolated_
             )
           )
       | Alt (1, v) ->
-          `Interp_verb_start_interp_start_quote_rep_inte_verb_str_content_interp_end_quote (
+          `Interp_verb_start_interp_start_quote_rep_choice_interp_str_content_interp_end_quote (
             (match v with
             | Seq [v0; v1; v2; v3] ->
                 (
@@ -6842,7 +7611,17 @@ and trans_interpolated_string_expression ((kind, body) : mt) : CST.interpolated_
                   trans_interpolation_start_quote (Run.matcher_token v1),
                   Run.repeat
                     (fun v ->
-                      trans_interpolated_verbatim_string_content (Run.matcher_token v)
+                      (match v with
+                      | Alt (0, v) ->
+                          `Interp_str_content (
+                            trans_interpolation_string_content (Run.matcher_token v)
+                          )
+                      | Alt (1, v) ->
+                          `Interp (
+                            trans_interpolation (Run.matcher_token v)
+                          )
+                      | _ -> assert false
+                      )
                     )
                     v2
                   ,
@@ -6852,7 +7631,7 @@ and trans_interpolated_string_expression ((kind, body) : mt) : CST.interpolated_
             )
           )
       | Alt (2, v) ->
-          `Interp_raw_start_interp_start_quote_rep_inte_raw_str_content_interp_end_quote (
+          `Interp_raw_start_interp_start_quote_rep_choice_interp_str_content_interp_end_quote (
             (match v with
             | Seq [v0; v1; v2; v3] ->
                 (
@@ -6860,7 +7639,17 @@ and trans_interpolated_string_expression ((kind, body) : mt) : CST.interpolated_
                   trans_interpolation_start_quote (Run.matcher_token v1),
                   Run.repeat
                     (fun v ->
-                      trans_interpolated_raw_string_content (Run.matcher_token v)
+                      (match v with
+                      | Alt (0, v) ->
+                          `Interp_str_content (
+                            trans_interpolation_string_content (Run.matcher_token v)
+                          )
+                      | Alt (1, v) ->
+                          `Interp (
+                            trans_interpolation (Run.matcher_token v)
+                          )
+                      | _ -> assert false
+                      )
                     )
                     v2
                   ,
@@ -6868,22 +7657,6 @@ and trans_interpolated_string_expression ((kind, body) : mt) : CST.interpolated_
                 )
             | _ -> assert false
             )
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-and trans_interpolated_verbatim_string_content ((kind, body) : mt) : CST.interpolated_verbatim_string_content =
-  match body with
-  | Children v ->
-      (match v with
-      | Alt (0, v) ->
-          `Interp_str_content (
-            trans_interpolation_string_content (Run.matcher_token v)
-          )
-      | Alt (1, v) ->
-          `Interp (
-            trans_interpolation (Run.matcher_token v)
           )
       | _ -> assert false
       )
@@ -6934,7 +7707,18 @@ and trans_invocation_expression ((kind, body) : mt) : CST.invocation_expression 
       (match v with
       | Seq [v0; v1] ->
           (
-            trans_expression (Run.matcher_token v0),
+            (match v0 with
+            | Alt (0, v) ->
+                `Exp (
+                  trans_expression (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Lvalue_exp (
+                  trans_lvalue_expression (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
             trans_argument_list (Run.matcher_token v1)
           )
       | _ -> assert false
@@ -6949,7 +7733,24 @@ and trans_is_expression ((kind, body) : mt) : CST.is_expression =
           (
             trans_expression (Run.matcher_token v0),
             Run.trans_token (Run.matcher_token v1),
-            trans_type_ (Run.matcher_token v2)
+            (match v2 with
+            | Alt (0, v) ->
+                `Type (
+                  trans_type_ (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Name_type_oper_end (
+                  (match v with
+                  | Seq [v0; v1] ->
+                      (
+                        trans_name (Run.matcher_token v0),
+                        trans_type_operand_end (Run.matcher_token v1)
+                      )
+                  | _ -> assert false
+                  )
+                )
+            | _ -> assert false
+            )
           )
       | _ -> assert false
       )
@@ -6959,26 +7760,31 @@ and trans_is_pattern_expression ((kind, body) : mt) : CST.is_pattern_expression 
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2] ->
-          (
-            trans_expression (Run.matcher_token v0),
-            Run.trans_token (Run.matcher_token v1),
-            trans_pattern (Run.matcher_token v2)
+      | Alt (0, v) ->
+          `Exp_is_pat (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_pattern (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
           )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-and trans_join_body ((kind, body) : mt) : CST.join_body =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3] ->
-          (
-            Run.trans_token (Run.matcher_token v0),
-            trans_expression (Run.matcher_token v1),
-            Run.trans_token (Run.matcher_token v2),
-            trans_expression (Run.matcher_token v3)
+      | Alt (1, v) ->
+          `Exp_is_pat_DOT_skip_text_never (
+            (match v with
+            | Seq [v0; v1; v2; v3; v4] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_pattern (Run.matcher_token v2),
+                  Run.trans_token (Run.matcher_token v3),
+                  trans_skipped_text_never (Run.matcher_token v4)
+                )
+            | _ -> assert false
+            )
           )
       | _ -> assert false
       )
@@ -6988,14 +7794,17 @@ and trans_join_clause ((kind, body) : mt) : CST.join_clause =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2; v3] ->
+      | Seq [v0; v1; v2; v3; v4; v5; v6] ->
           (
             Run.trans_token (Run.matcher_token v0),
             trans_join_header (Run.matcher_token v1),
-            trans_join_body (Run.matcher_token v2),
+            Run.trans_token (Run.matcher_token v2),
+            trans_expression (Run.matcher_token v3),
+            Run.trans_token (Run.matcher_token v4),
+            trans_expression (Run.matcher_token v5),
             Run.opt
               (fun v -> trans_join_into_clause (Run.matcher_token v))
-              v3
+              v6
           )
       | _ -> assert false
       )
@@ -7014,6 +7823,22 @@ and trans_join_header ((kind, body) : mt) : CST.join_header =
             trans_identifier (Run.matcher_token v1),
             Run.trans_token (Run.matcher_token v2),
             trans_expression (Run.matcher_token v3)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_jump_statement_tail ((kind, body) : mt) : CST.jump_statement_tail =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            Run.opt
+              (fun v -> trans_expression (Run.matcher_token v))
+              v0
+            ,
+            Run.trans_token (Run.matcher_token v1)
           )
       | _ -> assert false
       )
@@ -7064,7 +7889,7 @@ and trans_lambda_expression_init ((kind, body) : mt) : CST.lambda_expression_ini
       | Seq [v0; v1; v2; v3] ->
           (
             Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
+              (fun v -> trans_attribute_list (Run.matcher_token v))
               v0
             ,
             Run.repeat
@@ -7087,27 +7912,106 @@ and trans_lambda_expression_init ((kind, body) : mt) : CST.lambda_expression_ini
               (fun v -> trans_type_ (Run.matcher_token v))
               v2
             ,
-            trans_lambda_parameters (Run.matcher_token v3)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-and trans_lambda_parameters ((kind, body) : mt) : CST.lambda_parameters =
-  match body with
-  | Children v ->
-      (match v with
-      | Alt (0, v) ->
-          `Param_list (
-            trans_parameter_list (Run.matcher_token v)
-          )
-      | Alt (1, v) ->
-          `Id (
-            trans_identifier (Run.matcher_token v)
-          )
-      | Alt (2, v) ->
-          `Impl_param_list_with_modifs (
-            trans_implicit_parameter_list_with_modifiers (Run.matcher_token v)
+            (match v3 with
+            | Alt (0, v) ->
+                `Param_list (
+                  trans_parameter_list (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Id (
+                  trans_identifier (Run.matcher_token v)
+                )
+            | Alt (2, v) ->
+                `Lambda_paren_open_rep_attr_list_rep_choice_scoped_id_rep_COMMA_rep_attr_list_rep_choice_scoped_id_RPAR (
+                  (match v with
+                  | Seq [v0; v1; v2; v3; v4; v5] ->
+                      (
+                        trans_lambda_paren_open (Run.matcher_token v0),
+                        Run.repeat
+                          (fun v -> trans_attribute_list (Run.matcher_token v))
+                          v1
+                        ,
+                        Run.repeat
+                          (fun v ->
+                            (match v with
+                            | Alt (0, v) ->
+                                `Scoped (
+                                  Run.trans_token (Run.matcher_token v)
+                                )
+                            | Alt (1, v) ->
+                                `Ref (
+                                  Run.trans_token (Run.matcher_token v)
+                                )
+                            | Alt (2, v) ->
+                                `Out (
+                                  Run.trans_token (Run.matcher_token v)
+                                )
+                            | Alt (3, v) ->
+                                `In (
+                                  Run.trans_token (Run.matcher_token v)
+                                )
+                            | Alt (4, v) ->
+                                `Read (
+                                  Run.trans_token (Run.matcher_token v)
+                                )
+                            | _ -> assert false
+                            )
+                          )
+                          v2
+                        ,
+                        trans_identifier (Run.matcher_token v3),
+                        Run.repeat
+                          (fun v ->
+                            (match v with
+                            | Seq [v0; v1; v2; v3] ->
+                                (
+                                  Run.trans_token (Run.matcher_token v0),
+                                  Run.repeat
+                                    (fun v -> trans_attribute_list (Run.matcher_token v))
+                                    v1
+                                  ,
+                                  Run.repeat
+                                    (fun v ->
+                                      (match v with
+                                      | Alt (0, v) ->
+                                          `Scoped (
+                                            Run.trans_token (Run.matcher_token v)
+                                          )
+                                      | Alt (1, v) ->
+                                          `Ref (
+                                            Run.trans_token (Run.matcher_token v)
+                                          )
+                                      | Alt (2, v) ->
+                                          `Out (
+                                            Run.trans_token (Run.matcher_token v)
+                                          )
+                                      | Alt (3, v) ->
+                                          `In (
+                                            Run.trans_token (Run.matcher_token v)
+                                          )
+                                      | Alt (4, v) ->
+                                          `Read (
+                                            Run.trans_token (Run.matcher_token v)
+                                          )
+                                      | _ -> assert false
+                                      )
+                                    )
+                                    v2
+                                  ,
+                                  trans_identifier (Run.matcher_token v3)
+                                )
+                            | _ -> assert false
+                            )
+                          )
+                          v4
+                        ,
+                        Run.trans_token (Run.matcher_token v5)
+                      )
+                  | _ -> assert false
+                  )
+                )
+            | _ -> assert false
+            )
           )
       | _ -> assert false
       )
@@ -7132,7 +8036,30 @@ and trans_list_pattern ((kind, body) : mt) : CST.list_pattern =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2; v3] ->
+      | Alt (0, v) ->
+          `List_pat_body (
+            trans_list_pattern_body (Run.matcher_token v)
+          )
+      | Alt (1, v) ->
+          `List_pat_body_var_desi (
+            (match v with
+            | Seq [v0; v1] ->
+                (
+                  trans_list_pattern_body (Run.matcher_token v0),
+                  trans_variable_designation (Run.matcher_token v1)
+                )
+            | _ -> assert false
+            )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_list_pattern_body ((kind, body) : mt) : CST.list_pattern_body =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
           (
             Run.trans_token (Run.matcher_token v0),
             Run.opt
@@ -7184,10 +8111,7 @@ and trans_list_pattern ((kind, body) : mt) : CST.list_pattern =
               )
               v1
             ,
-            Run.trans_token (Run.matcher_token v2),
-            Run.opt
-              (fun v -> trans_variable_designation (Run.matcher_token v))
-              v3
+            Run.trans_token (Run.matcher_token v2)
           )
       | _ -> assert false
       )
@@ -7222,10 +8146,10 @@ and trans_local_function_declaration ((kind, body) : mt) : CST.local_function_de
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2; v3; v4; v5] ->
+      | Seq [v0; v1; v2; v3] ->
           (
             Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
+              (fun v -> trans_attribute_list (Run.matcher_token v))
               v0
             ,
             Run.repeat
@@ -7233,12 +8157,7 @@ and trans_local_function_declaration ((kind, body) : mt) : CST.local_function_de
               v1
             ,
             trans_type_ (Run.matcher_token v2),
-            trans_identifier (Run.matcher_token v3),
-            Run.opt
-              (fun v -> trans_type_parameter_list (Run.matcher_token v))
-              v4
-            ,
-            trans_parameter_list (Run.matcher_token v5)
+            trans_method_signature (Run.matcher_token v3)
           )
       | _ -> assert false
       )
@@ -7267,13 +8186,174 @@ and trans_lock_statement ((kind, body) : mt) : CST.lock_statement =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2; v3; v4] ->
+      | Seq [v0; v1; v2] ->
           (
             Run.trans_token (Run.matcher_token v0),
-            Run.trans_token (Run.matcher_token v1),
-            trans_expression (Run.matcher_token v2),
-            Run.trans_token (Run.matcher_token v3),
-            trans_statement (Run.matcher_token v4)
+            trans_parenthesized_operand (Run.matcher_token v1),
+            trans_statement (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_loose_binary_expression ((kind, body) : mt) : CST.loose_binary_expression =
+  match body with
+  | Children v ->
+      (match v with
+      | Alt (0, v) ->
+          `Exp_AMPAMP_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (1, v) ->
+          `Exp_BARBAR_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (2, v) ->
+          `Exp_AMP_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (3, v) ->
+          `Exp_HAT_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (4, v) ->
+          `Exp_BAR_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (5, v) ->
+          `Exp_choice_LT_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  (match v1 with
+                  | Alt (0, v) ->
+                      `LT (
+                        Run.trans_token (Run.matcher_token v)
+                      )
+                  | Alt (1, v) ->
+                      `Less_than (
+                        trans_less_than (Run.matcher_token v)
+                      )
+                  | _ -> assert false
+                  )
+                  ,
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (6, v) ->
+          `Exp_LTEQ_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (7, v) ->
+          `Exp_EQEQ_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (8, v) ->
+          `Exp_BANGEQ_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (9, v) ->
+          `Exp_GTEQ_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (10, v) ->
+          `Exp_GT_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (11, v) ->
+          `Exp_QMARKQMARK_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
           )
       | _ -> assert false
       )
@@ -7284,38 +8364,54 @@ and trans_lvalue_expression ((kind, body) : mt) : CST.lvalue_expression =
   | Children v ->
       (match v with
       | Alt (0, v) ->
-          `This (
+          `Async (
             Run.trans_token (Run.matcher_token v)
           )
       | Alt (1, v) ->
+          `This (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (2, v) ->
           `Member_access_exp (
             trans_member_access_expression (Run.matcher_token v)
           )
-      | Alt (2, v) ->
+      | Alt (3, v) ->
           `Tuple_exp (
             trans_tuple_expression (Run.matcher_token v)
           )
-      | Alt (3, v) ->
+      | Alt (4, v) ->
           `Simple_name (
             trans_simple_name (Run.matcher_token v)
           )
-      | Alt (4, v) ->
+      | Alt (5, v) ->
           `Elem_access_exp (
             trans_element_access_expression (Run.matcher_token v)
           )
-      | Alt (5, v) ->
+      | Alt (6, v) ->
+          `Chec_exp (
+            trans_checked_expression (Run.matcher_token v)
+          )
+      | Alt (7, v) ->
+          `Refv_exp (
+            trans_refvalue_expression (Run.matcher_token v)
+          )
+      | Alt (8, v) ->
           `Brac_arg_list (
             trans_bracketed_argument_list (Run.matcher_token v)
           )
-      | Alt (6, v) ->
+      | Alt (9, v) ->
           `Poin_indi_exp (
             trans_pointer_indirection_expression (Run.matcher_token v)
           )
-      | Alt (7, v) ->
+      | Alt (10, v) ->
           `Paren_lvalue_exp (
             trans_parenthesized_lvalue_expression (Run.matcher_token v)
           )
-      | Alt (8, v) ->
+      | Alt (11, v) ->
+          `Invo_exp (
+            trans_invocation_expression (Run.matcher_token v)
+          )
+      | Alt (12, v) ->
           `Cond_access_exp (
             trans_conditional_access_expression (Run.matcher_token v)
           )
@@ -7327,12 +8423,10 @@ and trans_makeref_expression ((kind, body) : mt) : CST.makeref_expression =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2; v3] ->
+      | Seq [v0; v1] ->
           (
             Run.trans_token (Run.matcher_token v0),
-            Run.trans_token (Run.matcher_token v1),
-            trans_expression (Run.matcher_token v2),
-            Run.trans_token (Run.matcher_token v3)
+            trans_parenthesized_operand (Run.matcher_token v1)
           )
       | _ -> assert false
       )
@@ -7350,10 +8444,14 @@ and trans_member_access_ellipsis_expression ((kind, body) : mt) : CST.member_acc
                   trans_expression (Run.matcher_token v)
                 )
             | Alt (1, v) ->
+                `Lvalue_exp (
+                  trans_lvalue_expression (Run.matcher_token v)
+                )
+            | Alt (2, v) ->
                 `Pred_type (
                   trans_predefined_type (Run.matcher_token v)
                 )
-            | Alt (2, v) ->
+            | Alt (3, v) ->
                 `Name (
                   trans_name (Run.matcher_token v)
                 )
@@ -7390,10 +8488,14 @@ and trans_member_access_expression ((kind, body) : mt) : CST.member_access_expre
                   trans_expression (Run.matcher_token v)
                 )
             | Alt (1, v) ->
+                `Lvalue_exp (
+                  trans_lvalue_expression (Run.matcher_token v)
+                )
+            | Alt (2, v) ->
                 `Pred_type (
                   trans_predefined_type (Run.matcher_token v)
                 )
-            | Alt (2, v) ->
+            | Alt (3, v) ->
                 `Name (
                   trans_name (Run.matcher_token v)
                 )
@@ -7426,6 +8528,23 @@ and trans_member_binding_expression ((kind, body) : mt) : CST.member_binding_exp
           (
             Run.trans_token (Run.matcher_token v0),
             trans_simple_name (Run.matcher_token v1)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_method_signature ((kind, body) : mt) : CST.method_signature =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            trans_identifier (Run.matcher_token v0),
+            Run.opt
+              (fun v -> trans_type_parameter_list (Run.matcher_token v))
+              v1
+            ,
+            trans_parameter_list (Run.matcher_token v2)
           )
       | _ -> assert false
       )
@@ -7498,126 +8617,144 @@ and trans_non_lvalue_expression ((kind, body) : mt) : CST.non_lvalue_expression 
             trans_conditional_expression (Run.matcher_token v)
           )
       | Alt (4, v) ->
-          `Cond_access_exp (
-            trans_conditional_access_expression (Run.matcher_token v)
-          )
-      | Alt (5, v) ->
           `Lit (
             trans_literal (Run.matcher_token v)
           )
-      | Alt (6, v) ->
-          `Exp_stmt_exp (
-            trans_expression_statement_expression (Run.matcher_token v)
+      | Alt (5, v) ->
+          `Choice_assign_exp (
+            (match v with
+            | Alt (0, v) ->
+                `Assign_exp (
+                  trans_assignment_expression (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Post_un_exp (
+                  trans_postfix_unary_expression (Run.matcher_token v)
+                )
+            | Alt (2, v) ->
+                `Prefix_un_exp (
+                  trans_prefix_unary_expression (Run.matcher_token v)
+                )
+            | Alt (3, v) ->
+                `Await_exp (
+                  trans_await_expression (Run.matcher_token v)
+                )
+            | Alt (4, v) ->
+                `Obj_crea_exp (
+                  trans_object_creation_expression (Run.matcher_token v)
+                )
+            | Alt (5, v) ->
+                `Paren_exp (
+                  trans_parenthesized_expression (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
           )
-      | Alt (7, v) ->
+      | Alt (6, v) ->
           `Is_exp (
             trans_is_expression (Run.matcher_token v)
           )
-      | Alt (8, v) ->
+      | Alt (7, v) ->
           `Is_pat_exp (
             trans_is_pattern_expression (Run.matcher_token v)
           )
-      | Alt (9, v) ->
+      | Alt (8, v) ->
           `As_exp (
             trans_as_expression (Run.matcher_token v)
           )
-      | Alt (10, v) ->
+      | Alt (9, v) ->
           `Cast_exp (
             trans_cast_expression (Run.matcher_token v)
           )
-      | Alt (11, v) ->
-          `Chec_exp (
-            trans_checked_expression (Run.matcher_token v)
+      | Alt (10, v) ->
+          `Unsafe_exp (
+            trans_unsafe_expression (Run.matcher_token v)
           )
-      | Alt (12, v) ->
+      | Alt (11, v) ->
           `Coll_exp (
             trans_collection_expression (Run.matcher_token v)
           )
-      | Alt (13, v) ->
+      | Alt (12, v) ->
           `Switch_exp (
             trans_switch_expression (Run.matcher_token v)
           )
-      | Alt (14, v) ->
+      | Alt (13, v) ->
           `Throw_exp (
             trans_throw_expression (Run.matcher_token v)
           )
-      | Alt (15, v) ->
+      | Alt (14, v) ->
           `Defa_exp (
             trans_default_expression (Run.matcher_token v)
           )
-      | Alt (16, v) ->
+      | Alt (15, v) ->
           `Lambda_exp (
             trans_lambda_expression (Run.matcher_token v)
           )
-      | Alt (17, v) ->
+      | Alt (16, v) ->
           `With_exp (
             trans_with_expression (Run.matcher_token v)
           )
-      | Alt (18, v) ->
+      | Alt (17, v) ->
           `Sizeof_exp (
             trans_sizeof_expression (Run.matcher_token v)
           )
-      | Alt (19, v) ->
+      | Alt (18, v) ->
           `Typeof_exp (
             trans_typeof_expression (Run.matcher_token v)
           )
-      | Alt (20, v) ->
+      | Alt (19, v) ->
           `Make_exp (
             trans_makeref_expression (Run.matcher_token v)
           )
-      | Alt (21, v) ->
+      | Alt (20, v) ->
           `Ref_exp (
             trans_ref_expression (Run.matcher_token v)
           )
-      | Alt (22, v) ->
+      | Alt (21, v) ->
           `Addr_of_exp (
             trans_address_of_expression (Run.matcher_token v)
           )
-      | Alt (23, v) ->
+      | Alt (22, v) ->
           `Reft_exp (
             trans_reftype_expression (Run.matcher_token v)
           )
-      | Alt (24, v) ->
-          `Refv_exp (
-            trans_refvalue_expression (Run.matcher_token v)
-          )
-      | Alt (25, v) ->
+      | Alt (23, v) ->
           `Stac_exp (
             trans_stackalloc_expression (Run.matcher_token v)
           )
-      | Alt (26, v) ->
+      | Alt (24, v) ->
           `Range_exp (
             trans_range_expression (Run.matcher_token v)
           )
-      | Alt (27, v) ->
+      | Alt (25, v) ->
           `Array_crea_exp (
             trans_array_creation_expression (Run.matcher_token v)
           )
-      | Alt (28, v) ->
+      | Alt (26, v) ->
           `Anon_meth_exp (
             trans_anonymous_method_expression (Run.matcher_token v)
           )
-      | Alt (29, v) ->
+      | Alt (27, v) ->
           `Anon_obj_crea_exp (
             trans_anonymous_object_creation_expression (Run.matcher_token v)
           )
-      | Alt (30, v) ->
+      | Alt (28, v) ->
           `Impl_array_crea_exp (
             trans_implicit_array_creation_expression (Run.matcher_token v)
           )
-      | Alt (31, v) ->
+      | Alt (29, v) ->
           `Impl_obj_crea_exp (
             trans_implicit_object_creation_expression (Run.matcher_token v)
           )
-      | Alt (32, v) ->
+      | Alt (30, v) ->
           `Impl_stac_exp (
             trans_implicit_stackalloc_expression (Run.matcher_token v)
           )
-      | Alt (33, v) ->
+      | Alt (31, v) ->
           `Init_exp (
             trans_initializer_expression (Run.matcher_token v)
           )
-      | Alt (34, v) ->
+      | Alt (32, v) ->
           `Query_exp (
             trans_query_expression (Run.matcher_token v)
           )
@@ -7745,17 +8882,40 @@ and trans_ordering ((kind, body) : mt) : CST.ordering =
       )
   | Leaf _ -> assert false
 
+and trans_out_argument ((kind, body) : mt) : CST.out_argument =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            (match v1 with
+            | Alt (0, v) ->
+                `Exp (
+                  trans_expression (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Decl_exp (
+                  trans_declaration_expression (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
 and trans_parameter ((kind, body) : mt) : CST.parameter =
   match body with
   | Children v ->
       (match v with
       | Alt (0, v) ->
-          `Rep_attr_list__opt_rep_choice_this_type_id_opt_EQ_exp (
+          `Rep_attr_list_opt_rep_choice_choice_this_type_id_opt_var_init (
             (match v with
             | Seq [v0; v1; v2; v3] ->
                 (
                   Run.repeat
-                    (fun v -> trans_attribute_list_ (Run.matcher_token v))
+                    (fun v -> trans_attribute_list (Run.matcher_token v))
                     v0
                   ,
                   Run.opt
@@ -7767,28 +8927,40 @@ and trans_parameter ((kind, body) : mt) : CST.parameter =
                               (fun v ->
                                 (match v with
                                 | Alt (0, v) ->
-                                    `This (
-                                      Run.trans_token (Run.matcher_token v)
+                                    `Choice_this (
+                                      (match v with
+                                      | Alt (0, v) ->
+                                          `This (
+                                            Run.trans_token (Run.matcher_token v)
+                                          )
+                                      | Alt (1, v) ->
+                                          `Scoped (
+                                            Run.trans_token (Run.matcher_token v)
+                                          )
+                                      | Alt (2, v) ->
+                                          `Ref (
+                                            Run.trans_token (Run.matcher_token v)
+                                          )
+                                      | Alt (3, v) ->
+                                          `Read (
+                                            Run.trans_token (Run.matcher_token v)
+                                          )
+                                      | _ -> assert false
+                                      )
                                     )
                                 | Alt (1, v) ->
-                                    `Scoped (
-                                      Run.trans_token (Run.matcher_token v)
-                                    )
-                                | Alt (2, v) ->
-                                    `Ref (
-                                      Run.trans_token (Run.matcher_token v)
-                                    )
-                                | Alt (3, v) ->
-                                    `Out (
-                                      Run.trans_token (Run.matcher_token v)
-                                    )
-                                | Alt (4, v) ->
-                                    `In (
-                                      Run.trans_token (Run.matcher_token v)
-                                    )
-                                | Alt (5, v) ->
-                                    `Read (
-                                      Run.trans_token (Run.matcher_token v)
+                                    `Choice_out (
+                                      (match v with
+                                      | Alt (0, v) ->
+                                          `Out (
+                                            Run.trans_token (Run.matcher_token v)
+                                          )
+                                      | Alt (1, v) ->
+                                          `In (
+                                            Run.trans_token (Run.matcher_token v)
+                                          )
+                                      | _ -> assert false
+                                      )
                                     )
                                 | _ -> assert false
                                 )
@@ -7804,16 +8976,7 @@ and trans_parameter ((kind, body) : mt) : CST.parameter =
                   ,
                   trans_identifier (Run.matcher_token v2),
                   Run.opt
-                    (fun v ->
-                      (match v with
-                      | Seq [v0; v1] ->
-                          (
-                            Run.trans_token (Run.matcher_token v0),
-                            trans_expression (Run.matcher_token v1)
-                          )
-                      | _ -> assert false
-                      )
-                    )
+                    (fun v -> trans_variable_initializer (Run.matcher_token v))
                     v3
                 )
             | _ -> assert false
@@ -7834,7 +8997,7 @@ and trans_parameter_array ((kind, body) : mt) : CST.parameter_array =
       | Seq [v0; v1; v2; v3] ->
           (
             Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
+              (fun v -> trans_attribute_list (Run.matcher_token v))
               v0
             ,
             Run.trans_token (Run.matcher_token v1),
@@ -7903,6 +9066,20 @@ and trans_parameter_list ((kind, body) : mt) : CST.parameter_list =
       )
   | Leaf _ -> assert false
 
+and trans_parenthesized_condition ((kind, body) : mt) : CST.parenthesized_condition =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            trans_expression (Run.matcher_token v1),
+            Run.trans_token (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
 and trans_parenthesized_expression ((kind, body) : mt) : CST.parenthesized_expression =
   match body with
   | Children v ->
@@ -7924,7 +9101,32 @@ and trans_parenthesized_lvalue_expression ((kind, body) : mt) : CST.parenthesize
       | Seq [v0; v1; v2] ->
           (
             Run.trans_token (Run.matcher_token v0),
-            trans_lvalue_expression (Run.matcher_token v1),
+            (match v1 with
+            | Alt (0, v) ->
+                `Lvalue_exp (
+                  trans_lvalue_expression (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Ref_cond_exp (
+                  trans_ref_conditional_expression (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
+            Run.trans_token (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_parenthesized_operand ((kind, body) : mt) : CST.parenthesized_operand =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            trans_expression (Run.matcher_token v1),
             Run.trans_token (Run.matcher_token v2)
           )
       | _ -> assert false
@@ -7973,48 +9175,56 @@ and trans_pattern ((kind, body) : mt) : CST.pattern =
             trans_declaration_pattern (Run.matcher_token v)
           )
       | Alt (2, v) ->
+          `Var_deco (
+            trans_var_deconstruction (Run.matcher_token v)
+          )
+      | Alt (3, v) ->
           `Disc (
             trans_discard (Run.matcher_token v)
           )
-      | Alt (3, v) ->
+      | Alt (4, v) ->
           `Recu_pat (
             trans_recursive_pattern (Run.matcher_token v)
           )
-      | Alt (4, v) ->
+      | Alt (5, v) ->
           `Var_pat (
             trans_var_pattern (Run.matcher_token v)
           )
-      | Alt (5, v) ->
+      | Alt (6, v) ->
           `Nega_pat (
             trans_negated_pattern (Run.matcher_token v)
           )
-      | Alt (6, v) ->
+      | Alt (7, v) ->
           `Paren_pat_with_desi (
             trans_parenthesized_pattern_with_designation (Run.matcher_token v)
           )
-      | Alt (7, v) ->
+      | Alt (8, v) ->
           `Paren_pat (
             trans_parenthesized_pattern (Run.matcher_token v)
           )
-      | Alt (8, v) ->
+      | Alt (9, v) ->
           `Rela_pat (
             trans_relational_pattern (Run.matcher_token v)
           )
-      | Alt (9, v) ->
+      | Alt (10, v) ->
           `Or_pat (
             trans_or_pattern (Run.matcher_token v)
           )
-      | Alt (10, v) ->
+      | Alt (11, v) ->
           `And_pat (
             trans_and_pattern (Run.matcher_token v)
           )
-      | Alt (11, v) ->
+      | Alt (12, v) ->
           `List_pat (
             trans_list_pattern (Run.matcher_token v)
           )
-      | Alt (12, v) ->
+      | Alt (13, v) ->
           `Type_pat (
             trans_type_pattern (Run.matcher_token v)
+          )
+      | Alt (14, v) ->
+          `Ellips (
+            trans_ellipsis (Run.matcher_token v)
           )
       | _ -> assert false
       )
@@ -8025,31 +9235,82 @@ and trans_pointer_base_type ((kind, body) : mt) : CST.pointer_base_type =
   | Children v ->
       (match v with
       | Alt (0, v) ->
+          `Array_type (
+            trans_array_type (Run.matcher_token v)
+          )
+      | Alt (1, v) ->
           `Name (
             trans_name (Run.matcher_token v)
           )
-      | Alt (1, v) ->
+      | Alt (2, v) ->
           `Null_type (
             trans_nullable_type (Run.matcher_token v)
           )
-      | Alt (2, v) ->
+      | Alt (3, v) ->
           `Poin_type (
             trans_pointer_type (Run.matcher_token v)
           )
-      | Alt (3, v) ->
+      | Alt (4, v) ->
           `Func_poin_type (
             trans_function_pointer_type (Run.matcher_token v)
           )
-      | Alt (4, v) ->
+      | Alt (5, v) ->
           `Pred_type (
             trans_predefined_type (Run.matcher_token v)
           )
-      | Alt (5, v) ->
+      | Alt (6, v) ->
           `Tuple_type (
             trans_tuple_type (Run.matcher_token v)
           )
       | _ -> assert false
       )
+  | Leaf _ -> assert false
+
+and trans_pointer_cast_expression ((kind, body) : mt) : CST.pointer_cast_expression =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            trans_pointer_type (Run.matcher_token v1),
+            Run.trans_token (Run.matcher_token v2),
+            (match v3 with
+            | Alt (0, v) ->
+                `Lvalue_exp (
+                  trans_lvalue_expression (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Paren_exp (
+                  trans_parenthesized_expression (Run.matcher_token v)
+                )
+            | Alt (2, v) ->
+                `Poin_cast_post_oper (
+                  trans_pointer_cast_postfix_operand (Run.matcher_token v)
+                )
+            | Alt (3, v) ->
+                `Poin_cast_exp (
+                  trans_pointer_cast_expression (Run.matcher_token v)
+                )
+            | Alt (4, v) ->
+                `Poin_step_exp (
+                  trans_pointer_step_expression (Run.matcher_token v)
+                )
+            | Alt (5, v) ->
+                `Addr_of_exp (
+                  trans_address_of_expression (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_pointer_cast_postfix_operand ((kind, body) : mt) : CST.pointer_cast_postfix_operand =
+  match body with
+  | Children v ->
+      trans_postfix_unary_expression (Run.matcher_token v)
   | Leaf _ -> assert false
 
 and trans_pointer_indirection_expression ((kind, body) : mt) : CST.pointer_indirection_expression =
@@ -8059,7 +9320,57 @@ and trans_pointer_indirection_expression ((kind, body) : mt) : CST.pointer_indir
       | Seq [v0; v1] ->
           (
             Run.trans_token (Run.matcher_token v0),
-            trans_expression (Run.matcher_token v1)
+            (match v1 with
+            | Alt (0, v) ->
+                `Lvalue_exp (
+                  trans_lvalue_expression (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Paren_exp (
+                  trans_parenthesized_expression (Run.matcher_token v)
+                )
+            | Alt (2, v) ->
+                `Post_un_exp (
+                  trans_postfix_unary_expression (Run.matcher_token v)
+                )
+            | Alt (3, v) ->
+                `Poin_step_exp (
+                  trans_pointer_step_expression (Run.matcher_token v)
+                )
+            | Alt (4, v) ->
+                `Poin_cast_exp (
+                  trans_pointer_cast_expression (Run.matcher_token v)
+                )
+            | Alt (5, v) ->
+                `Addr_of_exp (
+                  trans_address_of_expression (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_pointer_step_expression ((kind, body) : mt) : CST.pointer_step_expression =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            (match v0 with
+            | Alt (0, v) ->
+                `PLUSPLUS (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `DASHDASH (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
+            trans_lvalue_expression (Run.matcher_token v1)
           )
       | _ -> assert false
       )
@@ -8125,7 +9436,18 @@ and trans_postfix_unary_expression ((kind, body) : mt) : CST.postfix_unary_expre
       (match v with
       | Seq [v0; v1] ->
           (
-            trans_expression (Run.matcher_token v0),
+            (match v0 with
+            | Alt (0, v) ->
+                `Exp (
+                  trans_expression (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Lvalue_exp (
+                  trans_lvalue_expression (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
             (match v1 with
             | Alt (0, v) ->
                 `PLUSPLUS (
@@ -8162,23 +9484,29 @@ and trans_prefix_unary_expression ((kind, body) : mt) : CST.prefix_unary_express
                   Run.trans_token (Run.matcher_token v)
                 )
             | Alt (2, v) ->
-                `PLUS (
-                  Run.trans_token (Run.matcher_token v)
+                `Choice_PLUS (
+                  (match v with
+                  | Alt (0, v) ->
+                      `PLUS (
+                        Run.trans_token (Run.matcher_token v)
+                      )
+                  | Alt (1, v) ->
+                      `DASH (
+                        Run.trans_token (Run.matcher_token v)
+                      )
+                  | Alt (2, v) ->
+                      `HAT (
+                        Run.trans_token (Run.matcher_token v)
+                      )
+                  | _ -> assert false
+                  )
                 )
             | Alt (3, v) ->
-                `DASH (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | Alt (4, v) ->
                 `BANG (
                   Run.trans_token (Run.matcher_token v)
                 )
-            | Alt (5, v) ->
+            | Alt (4, v) ->
                 `TILDE (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | Alt (6, v) ->
-                `HAT (
                   Run.trans_token (Run.matcher_token v)
                 )
             | _ -> assert false
@@ -8231,6 +9559,20 @@ and trans_property_pattern_clause ((kind, body) : mt) : CST.property_pattern_cla
       )
   | Leaf _ -> assert false
 
+and trans_qualified_generic_name ((kind, body) : mt) : CST.qualified_generic_name =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            trans_name (Run.matcher_token v0),
+            Run.trans_token (Run.matcher_token v1),
+            trans_generic_name (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
 and trans_qualified_name ((kind, body) : mt) : CST.qualified_name =
   match body with
   | Children v ->
@@ -8245,17 +9587,53 @@ and trans_qualified_name ((kind, body) : mt) : CST.qualified_name =
       )
   | Leaf _ -> assert false
 
-and trans_query_body ((kind, body) : mt) : CST.query_body =
+and trans_query_expression ((kind, body) : mt) : CST.query_expression =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2] ->
+      | Seq [v0; v1; v2; v3] ->
           (
+            trans_from_clause (Run.matcher_token v0),
             Run.repeat
-              (fun v -> trans_query_clause (Run.matcher_token v))
-              v0
+              (fun v ->
+                (match v with
+                | Alt (0, v) ->
+                    `From_clause (
+                      trans_from_clause (Run.matcher_token v)
+                    )
+                | Alt (1, v) ->
+                    `Join_clause (
+                      trans_join_clause (Run.matcher_token v)
+                    )
+                | Alt (2, v) ->
+                    `Let_clause (
+                      trans_let_clause (Run.matcher_token v)
+                    )
+                | Alt (3, v) ->
+                    `Order_by_clause (
+                      trans_order_by_clause (Run.matcher_token v)
+                    )
+                | Alt (4, v) ->
+                    `Where_clause (
+                      trans_where_clause (Run.matcher_token v)
+                    )
+                | _ -> assert false
+                )
+              )
+              v1
             ,
-            trans_select_or_group_clause (Run.matcher_token v1),
+            (match v2 with
+            | Alt (0, v) ->
+                `Group_clause (
+                  trans_group_clause (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Select_clause (
+                  trans_select_clause (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
             Run.repeat
               (fun v ->
                 (match v with
@@ -8264,56 +9642,49 @@ and trans_query_body ((kind, body) : mt) : CST.query_body =
                       Run.trans_token (Run.matcher_token v0),
                       trans_identifier (Run.matcher_token v1),
                       Run.repeat
-                        (fun v -> trans_query_clause (Run.matcher_token v))
+                        (fun v ->
+                          (match v with
+                          | Alt (0, v) ->
+                              `From_clause (
+                                trans_from_clause (Run.matcher_token v)
+                              )
+                          | Alt (1, v) ->
+                              `Join_clause (
+                                trans_join_clause (Run.matcher_token v)
+                              )
+                          | Alt (2, v) ->
+                              `Let_clause (
+                                trans_let_clause (Run.matcher_token v)
+                              )
+                          | Alt (3, v) ->
+                              `Order_by_clause (
+                                trans_order_by_clause (Run.matcher_token v)
+                              )
+                          | Alt (4, v) ->
+                              `Where_clause (
+                                trans_where_clause (Run.matcher_token v)
+                              )
+                          | _ -> assert false
+                          )
+                        )
                         v2
                       ,
-                      trans_select_or_group_clause (Run.matcher_token v3)
+                      (match v3 with
+                      | Alt (0, v) ->
+                          `Group_clause (
+                            trans_group_clause (Run.matcher_token v)
+                          )
+                      | Alt (1, v) ->
+                          `Select_clause (
+                            trans_select_clause (Run.matcher_token v)
+                          )
+                      | _ -> assert false
+                      )
                     )
                 | _ -> assert false
                 )
               )
-              v2
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-and trans_query_clause ((kind, body) : mt) : CST.query_clause =
-  match body with
-  | Children v ->
-      (match v with
-      | Alt (0, v) ->
-          `From_clause (
-            trans_from_clause (Run.matcher_token v)
-          )
-      | Alt (1, v) ->
-          `Join_clause (
-            trans_join_clause (Run.matcher_token v)
-          )
-      | Alt (2, v) ->
-          `Let_clause (
-            trans_let_clause (Run.matcher_token v)
-          )
-      | Alt (3, v) ->
-          `Order_by_clause (
-            trans_order_by_clause (Run.matcher_token v)
-          )
-      | Alt (4, v) ->
-          `Where_clause (
-            trans_where_clause (Run.matcher_token v)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-and trans_query_expression ((kind, body) : mt) : CST.query_expression =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1] ->
-          (
-            trans_from_clause (Run.matcher_token v0),
-            trans_query_body (Run.matcher_token v1)
+              v3
           )
       | _ -> assert false
       )
@@ -8323,16 +9694,35 @@ and trans_range_expression ((kind, body) : mt) : CST.range_expression =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2] ->
+      | Alt (0, v) ->
+          `Exp_range_tail (
+            (match v with
+            | Seq [v0; v1] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  trans_range_tail (Run.matcher_token v1)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (1, v) ->
+          `Range_tail (
+            trans_range_tail (Run.matcher_token v)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_range_tail ((kind, body) : mt) : CST.range_tail =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
           (
+            Run.trans_token (Run.matcher_token v0),
             Run.opt
               (fun v -> trans_expression (Run.matcher_token v))
-              v0
-            ,
-            Run.trans_token (Run.matcher_token v1),
-            Run.opt
-              (fun v -> trans_expression (Run.matcher_token v))
-              v2
+              v1
           )
       | _ -> assert false
       )
@@ -8377,6 +9767,28 @@ and trans_recursive_pattern ((kind, body) : mt) : CST.recursive_pattern =
             )
           )
       | Alt (2, v) ->
+          `Opt_type_recu_pat_clauses (
+            (match v with
+            | Seq [v0; v1] ->
+                (
+                  Run.opt
+                    (fun v -> trans_type_ (Run.matcher_token v))
+                    v0
+                  ,
+                  trans_recursive_pattern_clauses (Run.matcher_token v1)
+                )
+            | _ -> assert false
+            )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_recursive_pattern_clauses ((kind, body) : mt) : CST.recursive_pattern_clauses =
+  match body with
+  | Children v ->
+      (match v with
+      | Alt (0, v) ->
           `Posi_pat_clause_var_desi (
             (match v with
             | Seq [v0; v1] ->
@@ -8387,73 +9799,35 @@ and trans_recursive_pattern ((kind, body) : mt) : CST.recursive_pattern =
             | _ -> assert false
             )
           )
-      | Alt (3, v) ->
+      | Alt (1, v) ->
           `Posi_pat_clause (
             trans_positional_pattern_clause (Run.matcher_token v)
           )
-      | Alt (4, v) ->
-          `Type_choice_posi_pat_clause_opt_prop_pat_clause_opt_var_desi (
+      | Alt (2, v) ->
+          `Opt_choice_posi_pat_clause_prop_pat_clause_opt_var_desi (
             (match v with
             | Seq [v0; v1; v2] ->
                 (
-                  trans_type_ (Run.matcher_token v0),
-                  (match v1 with
-                  | Alt (0, v) ->
-                      `Posi_pat_clause_opt_prop_pat_clause (
-                        (match v with
-                        | Seq [v0; v1] ->
-                            (
-                              trans_positional_pattern_clause (Run.matcher_token v0),
-                              Run.opt
-                                (fun v ->
-                                  trans_property_pattern_clause (Run.matcher_token v)
-                                )
-                                v1
-                            )
-                        | _ -> assert false
-                        )
+                  Run.opt
+                    (fun v ->
+                      (match v with
+                      | Alt (0, v) ->
+                          `Posi_pat_clause (
+                            trans_positional_pattern_clause (Run.matcher_token v)
+                          )
+                      | Alt (1, v) ->
+                          `Single_posi_pat_clause (
+                            trans_single_positional_pattern_clause (Run.matcher_token v)
+                          )
+                      | _ -> assert false
                       )
-                  | Alt (1, v) ->
-                      `Prop_pat_clause (
-                        trans_property_pattern_clause (Run.matcher_token v)
-                      )
-                  | _ -> assert false
-                  )
+                    )
+                    v0
                   ,
+                  trans_property_pattern_clause (Run.matcher_token v1),
                   Run.opt
                     (fun v -> trans_variable_designation (Run.matcher_token v))
                     v2
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (5, v) ->
-          `Choice_posi_pat_clause_prop_pat_clause_opt_var_desi (
-            (match v with
-            | Seq [v0; v1] ->
-                (
-                  (match v0 with
-                  | Alt (0, v) ->
-                      `Posi_pat_clause_prop_pat_clause (
-                        (match v with
-                        | Seq [v0; v1] ->
-                            (
-                              trans_positional_pattern_clause (Run.matcher_token v0),
-                              trans_property_pattern_clause (Run.matcher_token v1)
-                            )
-                        | _ -> assert false
-                        )
-                      )
-                  | Alt (1, v) ->
-                      `Prop_pat_clause (
-                        trans_property_pattern_clause (Run.matcher_token v)
-                      )
-                  | _ -> assert false
-                  )
-                  ,
-                  Run.opt
-                    (fun v -> trans_variable_designation (Run.matcher_token v))
-                    v1
                 )
             | _ -> assert false
             )
@@ -8462,41 +9836,17 @@ and trans_recursive_pattern ((kind, body) : mt) : CST.recursive_pattern =
       )
   | Leaf _ -> assert false
 
-and trans_ref_base_type ((kind, body) : mt) : CST.ref_base_type =
+and trans_ref_conditional_expression ((kind, body) : mt) : CST.ref_conditional_expression =
   match body with
   | Children v ->
       (match v with
-      | Alt (0, v) ->
-          `Impl_type (
-            trans_implicit_type (Run.matcher_token v)
-          )
-      | Alt (1, v) ->
-          `Name (
-            trans_name (Run.matcher_token v)
-          )
-      | Alt (2, v) ->
-          `Null_type (
-            trans_nullable_type (Run.matcher_token v)
-          )
-      | Alt (3, v) ->
-          `Array_type (
-            trans_array_type (Run.matcher_token v)
-          )
-      | Alt (4, v) ->
-          `Poin_type (
-            trans_pointer_type (Run.matcher_token v)
-          )
-      | Alt (5, v) ->
-          `Func_poin_type (
-            trans_function_pointer_type (Run.matcher_token v)
-          )
-      | Alt (6, v) ->
-          `Pred_type (
-            trans_predefined_type (Run.matcher_token v)
-          )
-      | Alt (7, v) ->
-          `Tuple_type (
-            trans_tuple_type (Run.matcher_token v)
+      | Seq [v0; v1; v2; v3; v4] ->
+          (
+            trans_expression (Run.matcher_token v0),
+            Run.trans_token (Run.matcher_token v1),
+            trans_ref_expression (Run.matcher_token v2),
+            Run.trans_token (Run.matcher_token v3),
+            trans_ref_expression (Run.matcher_token v4)
           )
       | _ -> assert false
       )
@@ -8536,12 +9886,10 @@ and trans_reftype_expression ((kind, body) : mt) : CST.reftype_expression =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2; v3] ->
+      | Seq [v0; v1] ->
           (
             Run.trans_token (Run.matcher_token v0),
-            Run.trans_token (Run.matcher_token v1),
-            trans_expression (Run.matcher_token v2),
-            Run.trans_token (Run.matcher_token v3)
+            trans_parenthesized_operand (Run.matcher_token v1)
           )
       | _ -> assert false
       )
@@ -8620,30 +9968,10 @@ and trans_return_statement ((kind, body) : mt) : CST.return_statement =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2] ->
+      | Seq [v0; v1] ->
           (
             Run.trans_token (Run.matcher_token v0),
-            Run.opt
-              (fun v -> trans_expression (Run.matcher_token v))
-              v1
-            ,
-            Run.trans_token (Run.matcher_token v2)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-and trans_scoped_base_type ((kind, body) : mt) : CST.scoped_base_type =
-  match body with
-  | Children v ->
-      (match v with
-      | Alt (0, v) ->
-          `Name (
-            trans_name (Run.matcher_token v)
-          )
-      | Alt (1, v) ->
-          `Ref_type (
-            trans_ref_type (Run.matcher_token v)
+            trans_jump_statement_tail (Run.matcher_token v1)
           )
       | _ -> assert false
       )
@@ -8656,7 +9984,17 @@ and trans_scoped_type ((kind, body) : mt) : CST.scoped_type =
       | Seq [v0; v1] ->
           (
             Run.trans_token (Run.matcher_token v0),
-            trans_scoped_base_type (Run.matcher_token v1)
+            (match v1 with
+            | Alt (0, v) ->
+                `Name (
+                  trans_name (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Ref_type (
+                  trans_ref_type (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
           )
       | _ -> assert false
       )
@@ -8675,22 +10013,6 @@ and trans_select_clause ((kind, body) : mt) : CST.select_clause =
       )
   | Leaf _ -> assert false
 
-and trans_select_or_group_clause ((kind, body) : mt) : CST.select_or_group_clause =
-  match body with
-  | Children v ->
-      (match v with
-      | Alt (0, v) ->
-          `Group_clause (
-            trans_group_clause (Run.matcher_token v)
-          )
-      | Alt (1, v) ->
-          `Select_clause (
-            trans_select_clause (Run.matcher_token v)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
 and trans_simple_name ((kind, body) : mt) : CST.simple_name =
   match body with
   | Children v ->
@@ -8702,6 +10024,20 @@ and trans_simple_name ((kind, body) : mt) : CST.simple_name =
       | Alt (1, v) ->
           `Gene_name (
             trans_generic_name (Run.matcher_token v)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_single_positional_pattern_clause ((kind, body) : mt) : CST.single_positional_pattern_clause =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            trans_pattern (Run.matcher_token v1),
+            Run.trans_token (Run.matcher_token v2)
           )
       | _ -> assert false
       )
@@ -8726,12 +10062,20 @@ and trans_slice_pattern ((kind, body) : mt) : CST.slice_pattern =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1] ->
-          (
-            Run.trans_token (Run.matcher_token v0),
-            Run.opt
-              (fun v -> trans_pattern (Run.matcher_token v))
-              v1
+      | Alt (0, v) ->
+          `DOTDOT (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (1, v) ->
+          `DOTDOT_pat (
+            (match v with
+            | Seq [v0; v1] ->
+                (
+                  Run.trans_token (Run.matcher_token v0),
+                  trans_pattern (Run.matcher_token v1)
+                )
+            | _ -> assert false
+            )
           )
       | _ -> assert false
       )
@@ -8881,34 +10225,42 @@ and trans_subpattern ((kind, body) : mt) : CST.subpattern =
             Run.opt
               (fun v ->
                 (match v with
-                | Alt (0, v) ->
-                    `Exp_COLON (
-                      (match v with
-                      | Seq [v0; v1] ->
-                          (
-                            trans_expression (Run.matcher_token v0),
-                            Run.trans_token (Run.matcher_token v1)
+                | Seq [v0; v1] ->
+                    (
+                      (match v0 with
+                      | Alt (0, v) ->
+                          `Exp (
+                            trans_expression (Run.matcher_token v)
+                          )
+                      | Alt (1, v) ->
+                          `Id (
+                            trans_identifier (Run.matcher_token v)
+                          )
+                      | Alt (2, v) ->
+                          `Kw_arg_name (
+                            trans_keyword_argument_name (Run.matcher_token v)
                           )
                       | _ -> assert false
                       )
-                    )
-                | Alt (1, v) ->
-                    `Id_COLON (
-                      (match v with
-                      | Seq [v0; v1] ->
-                          (
-                            trans_identifier (Run.matcher_token v0),
-                            Run.trans_token (Run.matcher_token v1)
-                          )
-                      | _ -> assert false
-                      )
+                      ,
+                      Run.trans_token (Run.matcher_token v1)
                     )
                 | _ -> assert false
                 )
               )
               v0
             ,
-            trans_pattern (Run.matcher_token v1)
+            (match v1 with
+            | Alt (0, v) ->
+                `Pat (
+                  trans_pattern (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Cond_cst_pat (
+                  trans_conditional_constant_pattern (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
           )
       | _ -> assert false
       )
@@ -8935,41 +10287,11 @@ and trans_switch_expression ((kind, body) : mt) : CST.switch_expression =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2] ->
+      | Seq [v0; v1; v2; v3; v4; v5] ->
           (
             trans_expression (Run.matcher_token v0),
             Run.trans_token (Run.matcher_token v1),
-            trans_switch_expression_body (Run.matcher_token v2)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-and trans_switch_expression_arm ((kind, body) : mt) : CST.switch_expression_arm =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3] ->
-          (
-            trans_pattern (Run.matcher_token v0),
-            Run.opt
-              (fun v -> trans_when_clause (Run.matcher_token v))
-              v1
-            ,
             Run.trans_token (Run.matcher_token v2),
-            trans_expression (Run.matcher_token v3)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-and trans_switch_expression_body ((kind, body) : mt) : CST.switch_expression_body =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3] ->
-          (
-            Run.trans_token (Run.matcher_token v0),
             Run.opt
               (fun v ->
                 (match v with
@@ -8992,13 +10314,43 @@ and trans_switch_expression_body ((kind, body) : mt) : CST.switch_expression_bod
                 | _ -> assert false
                 )
               )
-              v1
+              v3
             ,
             Run.opt
               (fun v -> Run.trans_token (Run.matcher_token v))
-              v2
+              v4
             ,
-            Run.trans_token (Run.matcher_token v3)
+            Run.trans_token (Run.matcher_token v5)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_switch_expression_arm ((kind, body) : mt) : CST.switch_expression_arm =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            trans_pattern (Run.matcher_token v0),
+            Run.opt
+              (fun v -> trans_when_clause (Run.matcher_token v))
+              v1
+            ,
+            trans_switch_expression_arm_tail (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_switch_expression_arm_tail ((kind, body) : mt) : CST.switch_expression_arm_tail =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            trans_expression (Run.matcher_token v1)
           )
       | _ -> assert false
       )
@@ -9012,15 +10364,15 @@ and trans_switch_section ((kind, body) : mt) : CST.switch_section =
           (
             (match v0 with
             | Alt (0, v) ->
-                `Case_choice_exp (
+                `Case_choice_case_exp (
                   (match v with
                   | Seq [v0; v1] ->
                       (
                         Run.trans_token (Run.matcher_token v0),
                         (match v1 with
                         | Alt (0, v) ->
-                            `Exp (
-                              trans_expression (Run.matcher_token v)
+                            `Case_exp (
+                              trans_case_expression (Run.matcher_token v)
                             )
                         | Alt (1, v) ->
                             `Pat_opt_when_clause (
@@ -9107,14 +10459,114 @@ and trans_throw_statement ((kind, body) : mt) : CST.throw_statement =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2] ->
+      | Seq [v0; v1] ->
           (
             Run.trans_token (Run.matcher_token v0),
-            Run.opt
-              (fun v -> trans_expression (Run.matcher_token v))
-              v1
-            ,
-            Run.trans_token (Run.matcher_token v2)
+            trans_jump_statement_tail (Run.matcher_token v1)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_tight_binary_expression ((kind, body) : mt) : CST.tight_binary_expression =
+  match body with
+  | Children v ->
+      (match v with
+      | Alt (0, v) ->
+          `Exp_GTGT_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (1, v) ->
+          `Exp_GTGTGT_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (2, v) ->
+          `Exp_LTLT_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (3, v) ->
+          `Exp_PLUS_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (4, v) ->
+          `Exp_DASH_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (5, v) ->
+          `Exp_STAR_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (6, v) ->
+          `Exp_SLASH_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (7, v) ->
+          `Exp_PERC_exp (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  trans_expression (Run.matcher_token v0),
+                  Run.trans_token (Run.matcher_token v1),
+                  trans_expression (Run.matcher_token v2)
+                )
+            | _ -> assert false
+            )
           )
       | _ -> assert false
       )
@@ -9140,16 +10592,102 @@ and trans_try_statement ((kind, body) : mt) : CST.try_statement =
       )
   | Leaf _ -> assert false
 
-and trans_tuple_element ((kind, body) : mt) : CST.tuple_element =
+and trans_tuple_argument ((kind, body) : mt) : CST.tuple_argument =
   match body with
   | Children v ->
       (match v with
       | Seq [v0; v1] ->
           (
-            trans_type_ (Run.matcher_token v0),
             Run.opt
-              (fun v -> trans_identifier (Run.matcher_token v))
-              v1
+              (fun v ->
+                (match v with
+                | Seq [v0; v1] ->
+                    (
+                      (match v0 with
+                      | Alt (0, v) ->
+                          `Id (
+                            trans_identifier (Run.matcher_token v)
+                          )
+                      | Alt (1, v) ->
+                          `Kw_arg_name (
+                            trans_keyword_argument_name (Run.matcher_token v)
+                          )
+                      | _ -> assert false
+                      )
+                      ,
+                      Run.trans_token (Run.matcher_token v1)
+                    )
+                | _ -> assert false
+                )
+              )
+              v0
+            ,
+            (match v1 with
+            | Alt (0, v) ->
+                `Out_arg (
+                  trans_out_argument (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Opt_choice_ref_choice_exp (
+                  (match v with
+                  | Seq [v0; v1] ->
+                      (
+                        Run.opt
+                          (fun v ->
+                            (match v with
+                            | Alt (0, v) ->
+                                `Ref (
+                                  Run.trans_token (Run.matcher_token v)
+                                )
+                            | Alt (1, v) ->
+                                `In (
+                                  Run.trans_token (Run.matcher_token v)
+                                )
+                            | _ -> assert false
+                            )
+                          )
+                          v0
+                        ,
+                        (match v1 with
+                        | Alt (0, v) ->
+                            `Exp (
+                              trans_expression (Run.matcher_token v)
+                            )
+                        | Alt (1, v) ->
+                            `Decl_exp (
+                              trans_declaration_expression (Run.matcher_token v)
+                            )
+                        | _ -> assert false
+                        )
+                      )
+                  | _ -> assert false
+                  )
+                )
+            | _ -> assert false
+            )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_tuple_element ((kind, body) : mt) : CST.tuple_element =
+  match body with
+  | Children v ->
+      (match v with
+      | Alt (0, v) ->
+          `Type (
+            trans_type_ (Run.matcher_token v)
+          )
+      | Alt (1, v) ->
+          `Type_id (
+            (match v with
+            | Seq [v0; v1] ->
+                (
+                  trans_type_ (Run.matcher_token v0),
+                  trans_identifier (Run.matcher_token v1)
+                )
+            | _ -> assert false
+            )
           )
       | _ -> assert false
       )
@@ -9162,14 +10700,14 @@ and trans_tuple_expression ((kind, body) : mt) : CST.tuple_expression =
       | Seq [v0; v1; v2; v3] ->
           (
             Run.trans_token (Run.matcher_token v0),
-            trans_argument (Run.matcher_token v1),
+            trans_tuple_argument (Run.matcher_token v1),
             Run.repeat1
               (fun v ->
                 (match v with
                 | Seq [v0; v1] ->
                     (
                       Run.trans_token (Run.matcher_token v0),
-                      trans_argument (Run.matcher_token v1)
+                      trans_tuple_argument (Run.matcher_token v1)
                     )
                 | _ -> assert false
                 )
@@ -9309,7 +10847,7 @@ and trans_type_parameter ((kind, body) : mt) : CST.type_parameter =
       | Seq [v0; v1; v2] ->
           (
             Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
+              (fun v -> trans_attribute_list (Run.matcher_token v))
               v0
             ,
             Run.opt
@@ -9339,45 +10877,39 @@ and trans_type_parameter_constraint ((kind, body) : mt) : CST.type_parameter_con
   | Children v ->
       (match v with
       | Alt (0, v) ->
-          `Choice_class_opt_QMARK (
+          `Class_opt_QMARK (
             (match v with
-            | Alt (0, v) ->
-                `Class_opt_QMARK (
-                  (match v with
-                  | Seq [v0; v1] ->
-                      (
-                        Run.trans_token (Run.matcher_token v0),
-                        Run.opt
-                          (fun v -> Run.trans_token (Run.matcher_token v))
-                          v1
-                      )
-                  | _ -> assert false
-                  )
-                )
-            | Alt (1, v) ->
-                `Struct (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | Alt (2, v) ->
-                `Notn (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | Alt (3, v) ->
-                `Unma (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | Alt (4, v) ->
-                `Cons_cons (
-                  trans_constructor_constraint (Run.matcher_token v)
-                )
-            | Alt (5, v) ->
-                `Type (
-                  trans_type_ (Run.matcher_token v)
+            | Seq [v0; v1] ->
+                (
+                  Run.trans_token (Run.matcher_token v0),
+                  Run.opt
+                    (fun v -> Run.trans_token (Run.matcher_token v))
+                    v1
                 )
             | _ -> assert false
             )
           )
       | Alt (1, v) ->
+          `Struct (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (2, v) ->
+          `Notn (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (3, v) ->
+          `Unma (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (4, v) ->
+          `Defa (
+            Run.trans_token (Run.matcher_token v)
+          )
+      | Alt (5, v) ->
+          `Cons_cons (
+            trans_constructor_constraint (Run.matcher_token v)
+          )
+      | Alt (6, v) ->
           `Allows_ref_struct (
             (match v with
             | Seq [v0; v1; v2] ->
@@ -9388,6 +10920,10 @@ and trans_type_parameter_constraint ((kind, body) : mt) : CST.type_parameter_con
                 )
             | _ -> assert false
             )
+          )
+      | Alt (7, v) ->
+          `Type (
+            trans_type_ (Run.matcher_token v)
           )
       | _ -> assert false
       )
@@ -9483,6 +11019,19 @@ and trans_typeof_expression ((kind, body) : mt) : CST.typeof_expression =
       )
   | Leaf _ -> assert false
 
+and trans_unsafe_expression ((kind, body) : mt) : CST.unsafe_expression =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            trans_parenthesized_operand (Run.matcher_token v1)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
 and trans_unsafe_statement ((kind, body) : mt) : CST.unsafe_statement =
   match body with
   | Children v ->
@@ -9560,17 +11109,22 @@ and trans_using_variable_declarator ((kind, body) : mt) : CST.using_variable_dec
           (
             trans_identifier (Run.matcher_token v0),
             Run.opt
-              (fun v ->
-                (match v with
-                | Seq [v0; v1] ->
-                    (
-                      Run.trans_token (Run.matcher_token v0),
-                      trans_expression (Run.matcher_token v1)
-                    )
-                | _ -> assert false
-                )
-              )
+              (fun v -> trans_variable_initializer (Run.matcher_token v))
               v1
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_var_deconstruction_assignment ((kind, body) : mt) : CST.var_deconstruction_assignment =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            trans_var_deconstruction (Run.matcher_token v0),
+            Run.trans_token (Run.matcher_token v1),
+            trans_expression (Run.matcher_token v2)
           )
       | _ -> assert false
       )
@@ -9607,18 +11161,7 @@ and trans_variable_declarator ((kind, body) : mt) : CST.variable_declarator =
       (match v with
       | Seq [v0; v1; v2] ->
           (
-            (match v0 with
-            | Alt (0, v) ->
-                `Id (
-                  trans_identifier (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `Tuple_pat (
-                  trans_tuple_pattern (Run.matcher_token v)
-                )
-            | _ -> assert false
-            )
-            ,
+            trans_identifier (Run.matcher_token v0),
             Run.opt
               (fun v ->
                 trans_bracketed_argument_list (Run.matcher_token v)
@@ -9626,17 +11169,21 @@ and trans_variable_declarator ((kind, body) : mt) : CST.variable_declarator =
               v1
             ,
             Run.opt
-              (fun v ->
-                (match v with
-                | Seq [v0; v1] ->
-                    (
-                      Run.trans_token (Run.matcher_token v0),
-                      trans_expression (Run.matcher_token v1)
-                    )
-                | _ -> assert false
-                )
-              )
+              (fun v -> trans_variable_initializer (Run.matcher_token v))
               v2
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_variable_initializer ((kind, body) : mt) : CST.variable_initializer =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            trans_expression (Run.matcher_token v1)
           )
       | _ -> assert false
       )
@@ -9672,25 +11219,38 @@ and trans_while_statement ((kind, body) : mt) : CST.while_statement =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2; v3; v4] ->
+      | Seq [v0; v1; v2] ->
           (
             Run.trans_token (Run.matcher_token v0),
-            Run.trans_token (Run.matcher_token v1),
-            trans_expression (Run.matcher_token v2),
-            Run.trans_token (Run.matcher_token v3),
-            trans_statement (Run.matcher_token v4)
+            trans_parenthesized_condition (Run.matcher_token v1),
+            trans_statement (Run.matcher_token v2)
           )
       | _ -> assert false
       )
   | Leaf _ -> assert false
 
-and trans_with_body ((kind, body) : mt) : CST.with_body =
+and trans_with_element ((kind, body) : mt) : CST.with_element =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2; v3] ->
+      | Seq [v0; v1] ->
           (
             Run.trans_token (Run.matcher_token v0),
+            trans_argument_list (Run.matcher_token v1)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_with_expression ((kind, body) : mt) : CST.with_expression =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3; v4; v5] ->
+          (
+            trans_expression (Run.matcher_token v0),
+            Run.trans_token (Run.matcher_token v1),
+            Run.trans_token (Run.matcher_token v2),
             Run.opt
               (fun v ->
                 (match v with
@@ -9713,27 +11273,13 @@ and trans_with_body ((kind, body) : mt) : CST.with_body =
                 | _ -> assert false
                 )
               )
-              v1
+              v3
             ,
             Run.opt
               (fun v -> Run.trans_token (Run.matcher_token v))
-              v2
+              v4
             ,
-            Run.trans_token (Run.matcher_token v3)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-and trans_with_expression ((kind, body) : mt) : CST.with_expression =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2] ->
-          (
-            trans_expression (Run.matcher_token v0),
-            Run.trans_token (Run.matcher_token v1),
-            trans_with_body (Run.matcher_token v2)
+            Run.trans_token (Run.matcher_token v5)
           )
       | _ -> assert false
       )
@@ -9743,11 +11289,10 @@ and trans_with_initializer ((kind, body) : mt) : CST.with_initializer =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2] ->
+      | Seq [v0; v1] ->
           (
             trans_identifier (Run.matcher_token v0),
-            Run.trans_token (Run.matcher_token v1),
-            trans_expression (Run.matcher_token v2)
+            trans_variable_initializer (Run.matcher_token v1)
           )
       | _ -> assert false
       )
@@ -9785,43 +11330,117 @@ and trans_yield_statement ((kind, body) : mt) : CST.yield_statement =
       )
   | Leaf _ -> assert false
 
-let trans_constructor_initializer ((kind, body) : mt) : CST.constructor_initializer =
+
+let trans_conditional_parameter ((kind, body) : mt) : CST.conditional_parameter =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2] ->
+      | Seq [v0; v1; v2; v3] ->
           (
-            Run.trans_token (Run.matcher_token v0),
-            (match v1 with
-            | Alt (0, v) ->
-                `Base (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `This (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | _ -> assert false
-            )
+            Run.repeat
+              (fun v -> trans_attribute_list (Run.matcher_token v))
+              v0
             ,
-            trans_argument_list (Run.matcher_token v2)
+            Run.opt
+              (fun v ->
+                (match v with
+                | Seq [v0; v1] ->
+                    (
+                      Run.repeat
+                        (fun v ->
+                          (match v with
+                          | Alt (0, v) ->
+                              `Choice_this (
+                                (match v with
+                                | Alt (0, v) ->
+                                    `This (
+                                      Run.trans_token (Run.matcher_token v)
+                                    )
+                                | Alt (1, v) ->
+                                    `Scoped (
+                                      Run.trans_token (Run.matcher_token v)
+                                    )
+                                | Alt (2, v) ->
+                                    `Ref (
+                                      Run.trans_token (Run.matcher_token v)
+                                    )
+                                | Alt (3, v) ->
+                                    `Read (
+                                      Run.trans_token (Run.matcher_token v)
+                                    )
+                                | _ -> assert false
+                                )
+                              )
+                          | Alt (1, v) ->
+                              `Choice_out (
+                                (match v with
+                                | Alt (0, v) ->
+                                    `Out (
+                                      Run.trans_token (Run.matcher_token v)
+                                    )
+                                | Alt (1, v) ->
+                                    `In (
+                                      Run.trans_token (Run.matcher_token v)
+                                    )
+                                | _ -> assert false
+                                )
+                              )
+                          | _ -> assert false
+                          )
+                        )
+                        v0
+                      ,
+                      trans_type_ (Run.matcher_token v1)
+                    )
+                | _ -> assert false
+                )
+              )
+              v1
+            ,
+            trans_identifier (Run.matcher_token v2),
+            Run.opt
+              (fun v ->
+                (match v with
+                | Seq [v0; v1] ->
+                    (
+                      Run.trans_token (Run.matcher_token v0),
+                      (match v1 with
+                      | Alt (0, v) ->
+                          `Lit (
+                            trans_literal (Run.matcher_token v)
+                          )
+                      | Alt (1, v) ->
+                          `Id (
+                            trans_identifier (Run.matcher_token v)
+                          )
+                      | Alt (2, v) ->
+                          `Defa_exp (
+                            trans_default_expression (Run.matcher_token v)
+                          )
+                      | Alt (3, v) ->
+                          `Member_access_exp (
+                            trans_member_access_expression (Run.matcher_token v)
+                          )
+                      | Alt (4, v) ->
+                          `Invo_exp (
+                            trans_invocation_expression (Run.matcher_token v)
+                          )
+                      | Alt (5, v) ->
+                          `Paren_exp (
+                            trans_parenthesized_expression (Run.matcher_token v)
+                          )
+                      | _ -> assert false
+                      )
+                    )
+                | _ -> assert false
+                )
+              )
+              v3
           )
       | _ -> assert false
       )
   | Leaf _ -> assert false
 
-let trans_semgrep_expression ((kind, body) : mt) : CST.semgrep_expression =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1] ->
-          (
-            Run.trans_token (Run.matcher_token v0),
-            trans_expression (Run.matcher_token v1)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
 
 let trans_base_list ((kind, body) : mt) : CST.base_list =
   match body with
@@ -9850,6 +11469,429 @@ let trans_base_list ((kind, body) : mt) : CST.base_list =
                 )
               )
               v3
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+
+
+let trans_global_attribute ((kind, body) : mt) : CST.global_attribute =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3; v4; v5; v6] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            (match v1 with
+            | Alt (0, v) ->
+                `Asse (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Module (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
+            Run.trans_token (Run.matcher_token v2),
+            trans_attribute (Run.matcher_token v3),
+            Run.repeat
+              (fun v ->
+                (match v with
+                | Seq [v0; v1] ->
+                    (
+                      Run.trans_token (Run.matcher_token v0),
+                      trans_attribute (Run.matcher_token v1)
+                    )
+                | _ -> assert false
+                )
+              )
+              v4
+            ,
+            Run.opt
+              (fun v -> Run.trans_token (Run.matcher_token v))
+              v5
+            ,
+            Run.trans_token (Run.matcher_token v6)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+
+
+let trans_field_declaration ((kind, body) : mt) : CST.field_declaration =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3] ->
+          (
+            Run.repeat
+              (fun v -> trans_attribute_list (Run.matcher_token v))
+              v0
+            ,
+            Run.repeat
+              (fun v -> trans_modifier (Run.matcher_token v))
+              v1
+            ,
+            trans_variable_declaration (Run.matcher_token v2),
+            Run.trans_token (Run.matcher_token v3)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+
+
+
+let trans_method_body ((kind, body) : mt) : CST.method_body =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            Run.repeat
+              (fun v ->
+                trans_type_parameter_constraints_clause (Run.matcher_token v)
+              )
+              v0
+            ,
+            trans_function_body (Run.matcher_token v1)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+
+let trans_global_statement ((kind, body) : mt) : CST.global_statement =
+  match body with
+  | Children v ->
+      trans_statement (Run.matcher_token v)
+  | Leaf _ -> assert false
+
+
+
+
+
+let trans_bracketed_parameter_list ((kind, body) : mt) : CST.bracketed_parameter_list =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            Run.opt
+              (fun v ->
+                (match v with
+                | Seq [v0; v1] ->
+                    (
+                      (match v0 with
+                      | Alt (0, v) ->
+                          `Param (
+                            trans_parameter (Run.matcher_token v)
+                          )
+                      | Alt (1, v) ->
+                          `Param_array (
+                            trans_parameter_array (Run.matcher_token v)
+                          )
+                      | _ -> assert false
+                      )
+                      ,
+                      Run.repeat
+                        (fun v ->
+                          (match v with
+                          | Seq [v0; v1] ->
+                              (
+                                Run.trans_token (Run.matcher_token v0),
+                                (match v1 with
+                                | Alt (0, v) ->
+                                    `Param (
+                                      trans_parameter (Run.matcher_token v)
+                                    )
+                                | Alt (1, v) ->
+                                    `Param_array (
+                                      trans_parameter_array (Run.matcher_token v)
+                                    )
+                                | _ -> assert false
+                                )
+                              )
+                          | _ -> assert false
+                          )
+                        )
+                        v1
+                    )
+                | _ -> assert false
+                )
+              )
+              v1
+            ,
+            Run.trans_token (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_delegate_declaration_initializer ((kind, body) : mt) : CST.delegate_declaration_initializer =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3; v4] ->
+          (
+            Run.repeat
+              (fun v -> trans_attribute_list (Run.matcher_token v))
+              v0
+            ,
+            Run.repeat
+              (fun v -> trans_modifier (Run.matcher_token v))
+              v1
+            ,
+            Run.trans_token (Run.matcher_token v2),
+            trans_type_ (Run.matcher_token v3),
+            trans_method_signature (Run.matcher_token v4)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_semgrep_expression ((kind, body) : mt) : CST.semgrep_expression =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            trans_expression (Run.matcher_token v1)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+
+let trans_property_default ((kind, body) : mt) : CST.property_default =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            trans_expression (Run.matcher_token v1),
+            Run.trans_token (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_union_case_list ((kind, body) : mt) : CST.union_case_list =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            trans_type_ (Run.matcher_token v1),
+            Run.repeat
+              (fun v ->
+                (match v with
+                | Seq [v0; v1] ->
+                    (
+                      Run.trans_token (Run.matcher_token v0),
+                      trans_type_ (Run.matcher_token v1)
+                    )
+                | _ -> assert false
+                )
+              )
+              v2
+            ,
+            Run.trans_token (Run.matcher_token v3)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+
+
+let trans_explicit_interface_specifier ((kind, body) : mt) : CST.explicit_interface_specifier =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            trans_name (Run.matcher_token v0),
+            Run.trans_token (Run.matcher_token v1)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_receiver_parameter ((kind, body) : mt) : CST.receiver_parameter =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3] ->
+          (
+            Run.repeat
+              (fun v -> trans_attribute_list (Run.matcher_token v))
+              v0
+            ,
+            Run.repeat
+              (fun v ->
+                (match v with
+                | Alt (0, v) ->
+                    `Choice_this (
+                      (match v with
+                      | Alt (0, v) ->
+                          `This (
+                            Run.trans_token (Run.matcher_token v)
+                          )
+                      | Alt (1, v) ->
+                          `Scoped (
+                            Run.trans_token (Run.matcher_token v)
+                          )
+                      | Alt (2, v) ->
+                          `Ref (
+                            Run.trans_token (Run.matcher_token v)
+                          )
+                      | Alt (3, v) ->
+                          `Read (
+                            Run.trans_token (Run.matcher_token v)
+                          )
+                      | _ -> assert false
+                      )
+                    )
+                | Alt (1, v) ->
+                    `Choice_out (
+                      (match v with
+                      | Alt (0, v) ->
+                          `Out (
+                            Run.trans_token (Run.matcher_token v)
+                          )
+                      | Alt (1, v) ->
+                          `In (
+                            Run.trans_token (Run.matcher_token v)
+                          )
+                      | _ -> assert false
+                      )
+                    )
+                | _ -> assert false
+                )
+              )
+              v1
+            ,
+            trans_type_ (Run.matcher_token v2),
+            Run.opt
+              (fun v -> trans_identifier (Run.matcher_token v))
+              v3
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_constructor_initializer ((kind, body) : mt) : CST.constructor_initializer =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            (match v1 with
+            | Alt (0, v) ->
+                `Base (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `This (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
+            trans_argument_list (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_event_field_declaration ((kind, body) : mt) : CST.event_field_declaration =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3; v4] ->
+          (
+            Run.repeat
+              (fun v -> trans_attribute_list (Run.matcher_token v))
+              v0
+            ,
+            Run.repeat
+              (fun v -> trans_modifier (Run.matcher_token v))
+              v1
+            ,
+            Run.trans_token (Run.matcher_token v2),
+            trans_variable_declaration (Run.matcher_token v3),
+            Run.trans_token (Run.matcher_token v4)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+
+let trans_accessor_declaration ((kind, body) : mt) : CST.accessor_declaration =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3] ->
+          (
+            Run.repeat
+              (fun v -> trans_attribute_list (Run.matcher_token v))
+              v0
+            ,
+            Run.repeat
+              (fun v -> trans_modifier (Run.matcher_token v))
+              v1
+            ,
+            (match v2 with
+            | Alt (0, v) ->
+                `Get (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Set (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (2, v) ->
+                `Add (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (3, v) ->
+                `Remove (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (4, v) ->
+                `Init (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (5, v) ->
+                `Id (
+                  trans_identifier (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
+            trans_function_body (Run.matcher_token v3)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_primary_constructor_base_type ((kind, body) : mt) : CST.primary_constructor_base_type =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            trans_name (Run.matcher_token v0),
+            trans_argument_list (Run.matcher_token v1)
           )
       | _ -> assert false
       )
@@ -9919,361 +11961,17 @@ let trans_using_directive ((kind, body) : mt) : CST.using_directive =
       )
   | Leaf _ -> assert false
 
-let trans_destructor_declaration ((kind, body) : mt) : CST.destructor_declaration =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3; v4; v5] ->
-          (
-            Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
-              v0
-            ,
-            Run.opt
-              (fun v -> Run.trans_token (Run.matcher_token v))
-              v1
-            ,
-            Run.trans_token (Run.matcher_token v2),
-            trans_identifier (Run.matcher_token v3),
-            trans_parameter_list (Run.matcher_token v4),
-            trans_function_body (Run.matcher_token v5)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-
-
-let trans_receiver_parameter ((kind, body) : mt) : CST.receiver_parameter =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3] ->
-          (
-            Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
-              v0
-            ,
-            Run.repeat
-              (fun v ->
-                (match v with
-                | Alt (0, v) ->
-                    `This (
-                      Run.trans_token (Run.matcher_token v)
-                    )
-                | Alt (1, v) ->
-                    `Scoped (
-                      Run.trans_token (Run.matcher_token v)
-                    )
-                | Alt (2, v) ->
-                    `Ref (
-                      Run.trans_token (Run.matcher_token v)
-                    )
-                | Alt (3, v) ->
-                    `Out (
-                      Run.trans_token (Run.matcher_token v)
-                    )
-                | Alt (4, v) ->
-                    `In (
-                      Run.trans_token (Run.matcher_token v)
-                    )
-                | Alt (5, v) ->
-                    `Read (
-                      Run.trans_token (Run.matcher_token v)
-                    )
-                | _ -> assert false
-                )
-              )
-              v1
-            ,
-            trans_type_ (Run.matcher_token v2),
-            Run.opt
-              (fun v -> trans_identifier (Run.matcher_token v))
-              v3
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_file_scoped_namespace_declaration ((kind, body) : mt) : CST.file_scoped_namespace_declaration =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2] ->
-          (
-            Run.trans_token (Run.matcher_token v0),
-            trans_name (Run.matcher_token v1),
-            Run.trans_token (Run.matcher_token v2)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-
-let trans_primary_constructor_base_type ((kind, body) : mt) : CST.primary_constructor_base_type =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1] ->
-          (
-            trans_name (Run.matcher_token v0),
-            trans_argument_list (Run.matcher_token v1)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_bracketed_parameter_list ((kind, body) : mt) : CST.bracketed_parameter_list =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2] ->
-          (
-            Run.trans_token (Run.matcher_token v0),
-            Run.opt
-              (fun v ->
-                (match v with
-                | Seq [v0; v1] ->
-                    (
-                      (match v0 with
-                      | Alt (0, v) ->
-                          `Param (
-                            trans_parameter (Run.matcher_token v)
-                          )
-                      | Alt (1, v) ->
-                          `Param_array (
-                            trans_parameter_array (Run.matcher_token v)
-                          )
-                      | _ -> assert false
-                      )
-                      ,
-                      Run.repeat
-                        (fun v ->
-                          (match v with
-                          | Seq [v0; v1] ->
-                              (
-                                Run.trans_token (Run.matcher_token v0),
-                                (match v1 with
-                                | Alt (0, v) ->
-                                    `Param (
-                                      trans_parameter (Run.matcher_token v)
-                                    )
-                                | Alt (1, v) ->
-                                    `Param_array (
-                                      trans_parameter_array (Run.matcher_token v)
-                                    )
-                                | _ -> assert false
-                                )
-                              )
-                          | _ -> assert false
-                          )
-                        )
-                        v1
-                    )
-                | _ -> assert false
-                )
-              )
-              v1
-            ,
-            Run.trans_token (Run.matcher_token v2)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_explicit_interface_specifier ((kind, body) : mt) : CST.explicit_interface_specifier =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1] ->
-          (
-            trans_name (Run.matcher_token v0),
-            Run.trans_token (Run.matcher_token v1)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_delegate_declaration_initializer ((kind, body) : mt) : CST.delegate_declaration_initializer =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3; v4; v5; v6] ->
-          (
-            Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
-              v0
-            ,
-            Run.repeat
-              (fun v -> trans_modifier (Run.matcher_token v))
-              v1
-            ,
-            Run.trans_token (Run.matcher_token v2),
-            trans_type_ (Run.matcher_token v3),
-            trans_identifier (Run.matcher_token v4),
-            Run.opt
-              (fun v -> trans_type_parameter_list (Run.matcher_token v))
-              v5
-            ,
-            trans_parameter_list (Run.matcher_token v6)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_event_field_declaration ((kind, body) : mt) : CST.event_field_declaration =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3; v4] ->
-          (
-            Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
-              v0
-            ,
-            Run.repeat
-              (fun v -> trans_modifier (Run.matcher_token v))
-              v1
-            ,
-            Run.trans_token (Run.matcher_token v2),
-            trans_variable_declaration (Run.matcher_token v3),
-            Run.trans_token (Run.matcher_token v4)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_global_attribute ((kind, body) : mt) : CST.global_attribute =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3; v4; v5; v6] ->
-          (
-            Run.trans_token (Run.matcher_token v0),
-            (match v1 with
-            | Alt (0, v) ->
-                `Asse (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `Module (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | _ -> assert false
-            )
-            ,
-            Run.trans_token (Run.matcher_token v2),
-            trans_attribute (Run.matcher_token v3),
-            Run.repeat
-              (fun v ->
-                (match v with
-                | Seq [v0; v1] ->
-                    (
-                      Run.trans_token (Run.matcher_token v0),
-                      trans_attribute (Run.matcher_token v1)
-                    )
-                | _ -> assert false
-                )
-              )
-              v4
-            ,
-            Run.opt
-              (fun v -> Run.trans_token (Run.matcher_token v))
-              v5
-            ,
-            Run.trans_token (Run.matcher_token v6)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_global_statement ((kind, body) : mt) : CST.global_statement =
-  match body with
-  | Children v ->
-      trans_statement (Run.matcher_token v)
-  | Leaf _ -> assert false
-
-let trans_accessor_declaration ((kind, body) : mt) : CST.accessor_declaration =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3] ->
-          (
-            Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
-              v0
-            ,
-            Run.repeat
-              (fun v -> trans_modifier (Run.matcher_token v))
-              v1
-            ,
-            (match v2 with
-            | Alt (0, v) ->
-                `Get (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `Set (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | Alt (2, v) ->
-                `Add (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | Alt (3, v) ->
-                `Remove (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | Alt (4, v) ->
-                `Init (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | Alt (5, v) ->
-                `Id (
-                  trans_identifier (Run.matcher_token v)
-                )
-            | _ -> assert false
-            )
-            ,
-            trans_function_body (Run.matcher_token v3)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_field_declaration ((kind, body) : mt) : CST.field_declaration =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3] ->
-          (
-            Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
-              v0
-            ,
-            Run.repeat
-              (fun v -> trans_modifier (Run.matcher_token v))
-              v1
-            ,
-            trans_variable_declaration (Run.matcher_token v2),
-            Run.trans_token (Run.matcher_token v3)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-
 let trans_enum_member_declaration ((kind, body) : mt) : CST.enum_member_declaration =
   match body with
   | Children v ->
       (match v with
       | Alt (0, v) ->
-          `Rep_attr_list__id_opt_EQ_exp (
+          `Rep_attr_list_id_opt_EQ_exp (
             (match v with
             | Seq [v0; v1; v2] ->
                 (
                   Run.repeat
-                    (fun v -> trans_attribute_list_ (Run.matcher_token v))
+                    (fun v -> trans_attribute_list (Run.matcher_token v))
                     v0
                   ,
                   trans_identifier (Run.matcher_token v1),
@@ -10301,131 +11999,72 @@ let trans_enum_member_declaration ((kind, body) : mt) : CST.enum_member_declarat
       )
   | Leaf _ -> assert false
 
-let trans_constructor_declaration_initializer ((kind, body) : mt) : CST.constructor_declaration_initializer =
+let trans_unsafe_destructor_parameters ((kind, body) : mt) : CST.unsafe_destructor_parameters =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2; v3; v4] ->
+      | Seq [v0; v1; v2] ->
           (
-            Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
-              v0
-            ,
-            Run.repeat
-              (fun v -> trans_modifier (Run.matcher_token v))
-              v1
-            ,
-            trans_identifier (Run.matcher_token v2),
-            trans_parameter_list (Run.matcher_token v3),
-            Run.opt
-              (fun v ->
-                trans_constructor_initializer (Run.matcher_token v)
-              )
-              v4
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_interface_declaration_initializer ((kind, body) : mt) : CST.interface_declaration_initializer =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3; v4; v5; v6] ->
-          (
-            Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
-              v0
-            ,
-            Run.repeat
-              (fun v -> trans_modifier (Run.matcher_token v))
-              v1
-            ,
-            Run.trans_token (Run.matcher_token v2),
-            trans_identifier (Run.matcher_token v3),
-            Run.opt
-              (fun v -> trans_type_parameter_list (Run.matcher_token v))
-              v4
-            ,
-            Run.opt
-              (fun v -> trans_base_list (Run.matcher_token v))
-              v5
-            ,
-            Run.repeat
-              (fun v ->
-                trans_type_parameter_constraints_clause (Run.matcher_token v)
-              )
-              v6
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_class_declaration_initializer ((kind, body) : mt) : CST.class_declaration_initializer =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3; v4; v5] ->
-          (
-            Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
-              v0
-            ,
-            Run.repeat
-              (fun v -> trans_modifier (Run.matcher_token v))
-              v1
-            ,
-            Run.trans_token (Run.matcher_token v2),
-            trans_identifier (Run.matcher_token v3),
+            Run.trans_token (Run.matcher_token v0),
             Run.repeat
               (fun v ->
                 (match v with
-                | Alt (0, v) ->
-                    `Type_param_list (
-                      trans_type_parameter_list (Run.matcher_token v)
-                    )
-                | Alt (1, v) ->
-                    `Param_list (
-                      trans_parameter_list (Run.matcher_token v)
-                    )
-                | Alt (2, v) ->
-                    `Base_list (
-                      trans_base_list (Run.matcher_token v)
+                | Seq [v0; v1; v2] ->
+                    (
+                      trans_destructor_if (Run.matcher_token v0),
+                      Run.opt
+                        (fun v ->
+                          (match v with
+                          | Seq [v0; v1] ->
+                              (
+                                (match v0 with
+                                | Alt (0, v) ->
+                                    `Cond_param (
+                                      trans_conditional_parameter (Run.matcher_token v)
+                                    )
+                                | Alt (1, v) ->
+                                    `Param_array (
+                                      trans_parameter_array (Run.matcher_token v)
+                                    )
+                                | _ -> assert false
+                                )
+                                ,
+                                Run.repeat
+                                  (fun v ->
+                                    (match v with
+                                    | Seq [v0; v1] ->
+                                        (
+                                          Run.trans_token (Run.matcher_token v0),
+                                          (match v1 with
+                                          | Alt (0, v) ->
+                                              `Cond_param (
+                                                trans_conditional_parameter (Run.matcher_token v)
+                                              )
+                                          | Alt (1, v) ->
+                                              `Param_array (
+                                                trans_parameter_array (Run.matcher_token v)
+                                              )
+                                          | _ -> assert false
+                                          )
+                                        )
+                                    | _ -> assert false
+                                    )
+                                  )
+                                  v1
+                              )
+                          | _ -> assert false
+                          )
+                        )
+                        v1
+                      ,
+                      trans_destructor_endif (Run.matcher_token v2)
                     )
                 | _ -> assert false
                 )
               )
-              v4
-            ,
-            Run.repeat
-              (fun v ->
-                trans_type_parameter_constraints_clause (Run.matcher_token v)
-              )
-              v5
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_enum_declaration_initializer ((kind, body) : mt) : CST.enum_declaration_initializer =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3; v4] ->
-          (
-            Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
-              v0
-            ,
-            Run.repeat
-              (fun v -> trans_modifier (Run.matcher_token v))
               v1
             ,
-            Run.trans_token (Run.matcher_token v2),
-            trans_identifier (Run.matcher_token v3),
-            Run.opt
-              (fun v -> trans_base_list (Run.matcher_token v))
-              v4
+            Run.trans_token (Run.matcher_token v2)
           )
       | _ -> assert false
       )
@@ -10438,7 +12077,7 @@ let trans_struct_declaration_initializer ((kind, body) : mt) : CST.struct_declar
       | Seq [v0; v1; v2; v3; v4; v5; v6] ->
           (
             Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
+              (fun v -> trans_attribute_list (Run.matcher_token v))
               v0
             ,
             Run.repeat
@@ -10446,7 +12085,18 @@ let trans_struct_declaration_initializer ((kind, body) : mt) : CST.struct_declar
               v1
             ,
             Run.opt
-              (fun v -> Run.trans_token (Run.matcher_token v))
+              (fun v ->
+                (match v with
+                | Seq [v0; v1] ->
+                    (
+                      Run.trans_token (Run.matcher_token v0),
+                      Run.repeat
+                        (fun v -> trans_modifier (Run.matcher_token v))
+                        v1
+                    )
+                | _ -> assert false
+                )
+              )
               v2
             ,
             Run.trans_token (Run.matcher_token v3),
@@ -10481,108 +12131,145 @@ let trans_struct_declaration_initializer ((kind, body) : mt) : CST.struct_declar
       )
   | Leaf _ -> assert false
 
-
-
-let trans_record_base ((kind, body) : mt) : CST.record_base =
+let trans_class_declaration_initializer ((kind, body) : mt) : CST.class_declaration_initializer =
   match body with
   | Children v ->
       (match v with
-      | Alt (0, v) ->
-          `COLON_name_rep_COMMA_name (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  Run.trans_token (Run.matcher_token v0),
-                  trans_name (Run.matcher_token v1),
-                  Run.repeat
-                    (fun v ->
-                      (match v with
-                      | Seq [v0; v1] ->
-                          (
-                            Run.trans_token (Run.matcher_token v0),
-                            trans_name (Run.matcher_token v1)
-                          )
-                      | _ -> assert false
-                      )
-                    )
-                    v2
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (1, v) ->
-          `COLON_prim_cons_base_type_opt_COMMA_name_rep_COMMA_name (
-            (match v with
-            | Seq [v0; v1; v2] ->
-                (
-                  Run.trans_token (Run.matcher_token v0),
-                  trans_primary_constructor_base_type (Run.matcher_token v1),
-                  Run.opt
-                    (fun v ->
-                      (match v with
-                      | Seq [v0; v1; v2] ->
-                          (
-                            Run.trans_token (Run.matcher_token v0),
-                            trans_name (Run.matcher_token v1),
-                            Run.repeat
-                              (fun v ->
-                                (match v with
-                                | Seq [v0; v1] ->
-                                    (
-                                      Run.trans_token (Run.matcher_token v0),
-                                      trans_name (Run.matcher_token v1)
-                                    )
-                                | _ -> assert false
-                                )
-                              )
-                              v2
-                          )
-                      | _ -> assert false
-                      )
-                    )
-                    v2
-                )
-            | _ -> assert false
-            )
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_method_declaration ((kind, body) : mt) : CST.method_declaration =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3; v4; v5; v6; v7; v8] ->
+      | Seq [v0; v1; v2; v3; v4; v5] ->
           (
             Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
+              (fun v -> trans_attribute_list (Run.matcher_token v))
               v0
             ,
             Run.repeat
               (fun v -> trans_modifier (Run.matcher_token v))
               v1
             ,
-            trans_type_ (Run.matcher_token v2),
-            Run.opt
+            Run.trans_token (Run.matcher_token v2),
+            trans_identifier (Run.matcher_token v3),
+            Run.repeat
               (fun v ->
-                trans_explicit_interface_specifier (Run.matcher_token v)
+                (match v with
+                | Alt (0, v) ->
+                    `Type_param_list (
+                      trans_type_parameter_list (Run.matcher_token v)
+                    )
+                | Alt (1, v) ->
+                    `Param_list (
+                      trans_parameter_list (Run.matcher_token v)
+                    )
+                | Alt (2, v) ->
+                    `Base_list (
+                      trans_base_list (Run.matcher_token v)
+                    )
+                | _ -> assert false
+                )
               )
-              v3
+              v4
             ,
-            trans_identifier (Run.matcher_token v4),
-            Run.opt
-              (fun v -> trans_type_parameter_list (Run.matcher_token v))
-              v5
-            ,
-            trans_parameter_list (Run.matcher_token v6),
             Run.repeat
               (fun v ->
                 trans_type_parameter_constraints_clause (Run.matcher_token v)
               )
-              v7
+              v5
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_interface_declaration_initializer ((kind, body) : mt) : CST.interface_declaration_initializer =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3; v4; v5; v6] ->
+          (
+            Run.repeat
+              (fun v -> trans_attribute_list (Run.matcher_token v))
+              v0
             ,
-            trans_function_body (Run.matcher_token v8)
+            Run.repeat
+              (fun v -> trans_modifier (Run.matcher_token v))
+              v1
+            ,
+            Run.trans_token (Run.matcher_token v2),
+            trans_identifier (Run.matcher_token v3),
+            Run.opt
+              (fun v -> trans_type_parameter_list (Run.matcher_token v))
+              v4
+            ,
+            Run.opt
+              (fun v -> trans_base_list (Run.matcher_token v))
+              v5
+            ,
+            Run.repeat
+              (fun v ->
+                trans_type_parameter_constraints_clause (Run.matcher_token v)
+              )
+              v6
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_enum_declaration_initializer ((kind, body) : mt) : CST.enum_declaration_initializer =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3; v4] ->
+          (
+            Run.repeat
+              (fun v -> trans_attribute_list (Run.matcher_token v))
+              v0
+            ,
+            Run.repeat
+              (fun v -> trans_modifier (Run.matcher_token v))
+              v1
+            ,
+            Run.trans_token (Run.matcher_token v2),
+            trans_identifier (Run.matcher_token v3),
+            Run.opt
+              (fun v -> trans_base_list (Run.matcher_token v))
+              v4
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_delegate_declaration ((kind, body) : mt) : CST.delegate_declaration =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            trans_delegate_declaration_initializer (Run.matcher_token v0)
+            ,
+            Run.repeat
+              (fun v ->
+                trans_type_parameter_constraints_clause (Run.matcher_token v)
+              )
+              v1
+            ,
+            Run.trans_token (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_union_head ((kind, body) : mt) : CST.union_head =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            trans_identifier (Run.matcher_token v1),
+            Run.opt
+              (fun v -> trans_type_parameter_list (Run.matcher_token v))
+              v2
+            ,
+            Run.opt
+              (fun v -> trans_union_case_list (Run.matcher_token v))
+              v3
           )
       | _ -> assert false
       )
@@ -10595,7 +12282,7 @@ let trans_operator_declaration ((kind, body) : mt) : CST.operator_declaration =
       | Seq [v0; v1; v2; v3; v4; v5; v6; v7; v8] ->
           (
             Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
+              (fun v -> trans_attribute_list (Run.matcher_token v))
               v0
             ,
             Run.repeat
@@ -10768,7 +12455,7 @@ let trans_conversion_operator_declaration ((kind, body) : mt) : CST.conversion_o
       | Seq [v0; v1; v2; v3; v4; v5; v6] ->
           (
             Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
+              (fun v -> trans_attribute_list (Run.matcher_token v))
               v0
             ,
             Run.repeat
@@ -10815,21 +12502,55 @@ let trans_conversion_operator_declaration ((kind, body) : mt) : CST.conversion_o
       )
   | Leaf _ -> assert false
 
-let trans_delegate_declaration ((kind, body) : mt) : CST.delegate_declaration =
+let trans_method_declaration ((kind, body) : mt) : CST.method_declaration =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2] ->
+      | Seq [v0; v1; v2; v3; v4; v5] ->
           (
-            trans_delegate_declaration_initializer (Run.matcher_token v0)
+            Run.repeat
+              (fun v -> trans_attribute_list (Run.matcher_token v))
+              v0
             ,
             Run.repeat
-              (fun v ->
-                trans_type_parameter_constraints_clause (Run.matcher_token v)
-              )
+              (fun v -> trans_modifier (Run.matcher_token v))
               v1
             ,
-            Run.trans_token (Run.matcher_token v2)
+            trans_type_ (Run.matcher_token v2),
+            Run.opt
+              (fun v ->
+                trans_explicit_interface_specifier (Run.matcher_token v)
+              )
+              v3
+            ,
+            trans_method_signature (Run.matcher_token v4),
+            trans_method_body (Run.matcher_token v5)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_constructor_declaration_initializer ((kind, body) : mt) : CST.constructor_declaration_initializer =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3; v4] ->
+          (
+            Run.repeat
+              (fun v -> trans_attribute_list (Run.matcher_token v))
+              v0
+            ,
+            Run.repeat
+              (fun v -> trans_modifier (Run.matcher_token v))
+              v1
+            ,
+            trans_identifier (Run.matcher_token v2),
+            trans_parameter_list (Run.matcher_token v3),
+            Run.opt
+              (fun v ->
+                trans_constructor_initializer (Run.matcher_token v)
+              )
+              v4
           )
       | _ -> assert false
       )
@@ -10852,6 +12573,72 @@ let trans_accessor_list ((kind, body) : mt) : CST.accessor_list =
       )
   | Leaf _ -> assert false
 
+let trans_record_base ((kind, body) : mt) : CST.record_base =
+  match body with
+  | Children v ->
+      (match v with
+      | Alt (0, v) ->
+          `COLON_name_rep_COMMA_name (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  Run.trans_token (Run.matcher_token v0),
+                  trans_name (Run.matcher_token v1),
+                  Run.repeat
+                    (fun v ->
+                      (match v with
+                      | Seq [v0; v1] ->
+                          (
+                            Run.trans_token (Run.matcher_token v0),
+                            trans_name (Run.matcher_token v1)
+                          )
+                      | _ -> assert false
+                      )
+                    )
+                    v2
+                )
+            | _ -> assert false
+            )
+          )
+      | Alt (1, v) ->
+          `COLON_prim_cons_base_type_opt_COMMA_name_rep_COMMA_name (
+            (match v with
+            | Seq [v0; v1; v2] ->
+                (
+                  Run.trans_token (Run.matcher_token v0),
+                  trans_primary_constructor_base_type (Run.matcher_token v1),
+                  Run.opt
+                    (fun v ->
+                      (match v with
+                      | Seq [v0; v1; v2] ->
+                          (
+                            Run.trans_token (Run.matcher_token v0),
+                            trans_name (Run.matcher_token v1),
+                            Run.repeat
+                              (fun v ->
+                                (match v with
+                                | Seq [v0; v1] ->
+                                    (
+                                      Run.trans_token (Run.matcher_token v0),
+                                      trans_name (Run.matcher_token v1)
+                                    )
+                                | _ -> assert false
+                                )
+                              )
+                              v2
+                          )
+                      | _ -> assert false
+                      )
+                    )
+                    v2
+                )
+            | _ -> assert false
+            )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
 let trans_enum_member_declaration_list ((kind, body) : mt) : CST.enum_member_declaration_list =
   match body with
   | Children v ->
@@ -10864,27 +12651,14 @@ let trans_enum_member_declaration_list ((kind, body) : mt) : CST.enum_member_dec
                 (match v with
                 | Seq [v0; v1] ->
                     (
-                      (match v0 with
-                      | Alt (0, v) ->
-                          `Enum_member_decl (
-                            trans_enum_member_declaration (Run.matcher_token v)
-                          )
-                      | _ -> assert false
-                      )
-                      ,
+                      trans_enum_member_declaration (Run.matcher_token v0),
                       Run.repeat
                         (fun v ->
                           (match v with
                           | Seq [v0; v1] ->
                               (
                                 Run.trans_token (Run.matcher_token v0),
-                                (match v1 with
-                                | Alt (0, v) ->
-                                    `Enum_member_decl (
-                                      trans_enum_member_declaration (Run.matcher_token v)
-                                    )
-                                | _ -> assert false
-                                )
+                                trans_enum_member_declaration (Run.matcher_token v1)
                               )
                           | _ -> assert false
                           )
@@ -10906,6 +12680,81 @@ let trans_enum_member_declaration_list ((kind, body) : mt) : CST.enum_member_dec
       )
   | Leaf _ -> assert false
 
+let trans_destructor_declaration ((kind, body) : mt) : CST.destructor_declaration =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            Run.repeat
+              (fun v -> trans_attribute_list (Run.matcher_token v))
+              v0
+            ,
+            (match v1 with
+            | Alt (0, v) ->
+                `Opt_extern_TILDE_id_param_list (
+                  (match v with
+                  | Seq [v0; v1; v2; v3] ->
+                      (
+                        Run.opt
+                          (fun v -> Run.trans_token (Run.matcher_token v))
+                          v0
+                        ,
+                        Run.trans_token (Run.matcher_token v1),
+                        trans_identifier (Run.matcher_token v2),
+                        trans_parameter_list (Run.matcher_token v3)
+                      )
+                  | _ -> assert false
+                  )
+                )
+            | Alt (1, v) ->
+                `Choice_extern_unsafe_TILDE_id_unsafe_dest_params (
+                  (match v with
+                  | Seq [v0; v1; v2; v3] ->
+                      (
+                        (match v0 with
+                        | Alt (0, v) ->
+                            `Extern_unsafe (
+                              (match v with
+                              | Seq [v0; v1] ->
+                                  (
+                                    Run.trans_token (Run.matcher_token v0),
+                                    Run.trans_token (Run.matcher_token v1)
+                                  )
+                              | _ -> assert false
+                              )
+                            )
+                        | Alt (1, v) ->
+                            `Unsafe_opt_extern (
+                              (match v with
+                              | Seq [v0; v1] ->
+                                  (
+                                    Run.trans_token (Run.matcher_token v0),
+                                    Run.opt
+                                      (fun v -> Run.trans_token (Run.matcher_token v))
+                                      v1
+                                  )
+                              | _ -> assert false
+                              )
+                            )
+                        | _ -> assert false
+                        )
+                        ,
+                        Run.trans_token (Run.matcher_token v1),
+                        trans_identifier (Run.matcher_token v2),
+                        trans_unsafe_destructor_parameters (Run.matcher_token v3)
+                      )
+                  | _ -> assert false
+                  )
+                )
+            | _ -> assert false
+            )
+            ,
+            trans_function_body (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
 
 let trans_constructor_declaration ((kind, body) : mt) : CST.constructor_declaration =
   match body with
@@ -10921,7 +12770,144 @@ let trans_constructor_declaration ((kind, body) : mt) : CST.constructor_declarat
       )
   | Leaf _ -> assert false
 
+let trans_property_declaration ((kind, body) : mt) : CST.property_declaration =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3; v4; v5] ->
+          (
+            Run.repeat
+              (fun v -> trans_attribute_list (Run.matcher_token v))
+              v0
+            ,
+            Run.repeat
+              (fun v -> trans_modifier (Run.matcher_token v))
+              v1
+            ,
+            trans_type_ (Run.matcher_token v2),
+            Run.opt
+              (fun v ->
+                trans_explicit_interface_specifier (Run.matcher_token v)
+              )
+              v3
+            ,
+            trans_identifier (Run.matcher_token v4),
+            (match v5 with
+            | Alt (0, v) ->
+                `Acce_list_opt_prop_defa (
+                  (match v with
+                  | Seq [v0; v1] ->
+                      (
+                        trans_accessor_list (Run.matcher_token v0),
+                        Run.opt
+                          (fun v -> trans_property_default (Run.matcher_token v))
+                          v1
+                      )
+                  | _ -> assert false
+                  )
+                )
+            | Alt (1, v) ->
+                `Arrow_exp_clause_SEMI (
+                  (match v with
+                  | Seq [v0; v1] ->
+                      (
+                        trans_arrow_expression_clause (Run.matcher_token v0),
+                        Run.trans_token (Run.matcher_token v1)
+                      )
+                  | _ -> assert false
+                  )
+                )
+            | _ -> assert false
+            )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
 
+let trans_indexer_declaration ((kind, body) : mt) : CST.indexer_declaration =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3; v4; v5; v6] ->
+          (
+            Run.repeat
+              (fun v -> trans_attribute_list (Run.matcher_token v))
+              v0
+            ,
+            Run.repeat
+              (fun v -> trans_modifier (Run.matcher_token v))
+              v1
+            ,
+            trans_type_ (Run.matcher_token v2),
+            Run.opt
+              (fun v ->
+                trans_explicit_interface_specifier (Run.matcher_token v)
+              )
+              v3
+            ,
+            Run.trans_token (Run.matcher_token v4),
+            trans_bracketed_parameter_list (Run.matcher_token v5),
+            (match v6 with
+            | Alt (0, v) ->
+                `Acce_list (
+                  trans_accessor_list (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Arrow_exp_clause_SEMI (
+                  (match v with
+                  | Seq [v0; v1] ->
+                      (
+                        trans_arrow_expression_clause (Run.matcher_token v0),
+                        Run.trans_token (Run.matcher_token v1)
+                      )
+                  | _ -> assert false
+                  )
+                )
+            | _ -> assert false
+            )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_event_declaration ((kind, body) : mt) : CST.event_declaration =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3; v4; v5; v6] ->
+          (
+            Run.repeat
+              (fun v -> trans_attribute_list (Run.matcher_token v))
+              v0
+            ,
+            Run.repeat
+              (fun v -> trans_modifier (Run.matcher_token v))
+              v1
+            ,
+            Run.trans_token (Run.matcher_token v2),
+            trans_type_ (Run.matcher_token v3),
+            Run.opt
+              (fun v ->
+                trans_explicit_interface_specifier (Run.matcher_token v)
+              )
+              v4
+            ,
+            trans_identifier (Run.matcher_token v5),
+            (match v6 with
+            | Alt (0, v) ->
+                `Acce_list (
+                  trans_accessor_list (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `SEMI (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
 
 let trans_record_declaration_initializer ((kind, body) : mt) : CST.record_declaration_initializer =
   match body with
@@ -10930,7 +12916,7 @@ let trans_record_declaration_initializer ((kind, body) : mt) : CST.record_declar
       | Seq [v0; v1; v2; v3; v4; v5; v6; v7] ->
           (
             Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
+              (fun v -> trans_attribute_list (Run.matcher_token v))
               v0
             ,
             Run.repeat
@@ -10985,155 +12971,6 @@ let trans_record_declaration_initializer ((kind, body) : mt) : CST.record_declar
       )
   | Leaf _ -> assert false
 
-let trans_property_declaration ((kind, body) : mt) : CST.property_declaration =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3; v4; v5] ->
-          (
-            Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
-              v0
-            ,
-            Run.repeat
-              (fun v -> trans_modifier (Run.matcher_token v))
-              v1
-            ,
-            trans_type_ (Run.matcher_token v2),
-            Run.opt
-              (fun v ->
-                trans_explicit_interface_specifier (Run.matcher_token v)
-              )
-              v3
-            ,
-            trans_identifier (Run.matcher_token v4),
-            (match v5 with
-            | Alt (0, v) ->
-                `Acce_list_opt_EQ_exp_SEMI (
-                  (match v with
-                  | Seq [v0; v1] ->
-                      (
-                        trans_accessor_list (Run.matcher_token v0),
-                        Run.opt
-                          (fun v ->
-                            (match v with
-                            | Seq [v0; v1; v2] ->
-                                (
-                                  Run.trans_token (Run.matcher_token v0),
-                                  trans_expression (Run.matcher_token v1),
-                                  Run.trans_token (Run.matcher_token v2)
-                                )
-                            | _ -> assert false
-                            )
-                          )
-                          v1
-                      )
-                  | _ -> assert false
-                  )
-                )
-            | Alt (1, v) ->
-                `Arrow_exp_clause_SEMI (
-                  (match v with
-                  | Seq [v0; v1] ->
-                      (
-                        trans_arrow_expression_clause (Run.matcher_token v0),
-                        Run.trans_token (Run.matcher_token v1)
-                      )
-                  | _ -> assert false
-                  )
-                )
-            | _ -> assert false
-            )
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_event_declaration ((kind, body) : mt) : CST.event_declaration =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3; v4; v5; v6] ->
-          (
-            Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
-              v0
-            ,
-            Run.repeat
-              (fun v -> trans_modifier (Run.matcher_token v))
-              v1
-            ,
-            Run.trans_token (Run.matcher_token v2),
-            trans_type_ (Run.matcher_token v3),
-            Run.opt
-              (fun v ->
-                trans_explicit_interface_specifier (Run.matcher_token v)
-              )
-              v4
-            ,
-            trans_identifier (Run.matcher_token v5),
-            (match v6 with
-            | Alt (0, v) ->
-                `Acce_list (
-                  trans_accessor_list (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `SEMI (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | _ -> assert false
-            )
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_indexer_declaration ((kind, body) : mt) : CST.indexer_declaration =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3; v4; v5; v6] ->
-          (
-            Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
-              v0
-            ,
-            Run.repeat
-              (fun v -> trans_modifier (Run.matcher_token v))
-              v1
-            ,
-            trans_type_ (Run.matcher_token v2),
-            Run.opt
-              (fun v ->
-                trans_explicit_interface_specifier (Run.matcher_token v)
-              )
-              v3
-            ,
-            Run.trans_token (Run.matcher_token v4),
-            trans_bracketed_parameter_list (Run.matcher_token v5),
-            (match v6 with
-            | Alt (0, v) ->
-                `Acce_list (
-                  trans_accessor_list (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `Arrow_exp_clause_SEMI (
-                  (match v with
-                  | Seq [v0; v1] ->
-                      (
-                        trans_arrow_expression_clause (Run.matcher_token v0),
-                        Run.trans_token (Run.matcher_token v1)
-                      )
-                  | _ -> assert false
-                  )
-                )
-            | _ -> assert false
-            )
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
 let trans_enum_declaration ((kind, body) : mt) : CST.enum_declaration =
   match body with
   | Children v ->
@@ -11143,12 +12980,12 @@ let trans_enum_declaration ((kind, body) : mt) : CST.enum_declaration =
             trans_enum_declaration_initializer (Run.matcher_token v0),
             (match v1 with
             | Alt (0, v) ->
-                `Enum_member_decl_list_opt_semi (
+                `Enum_member_decl_list_decl_end (
                   (match v with
                   | Seq [v0; v1] ->
                       (
                         trans_enum_member_declaration_list (Run.matcher_token v0),
-                        trans_optional_semi (Run.matcher_token v1)
+                        trans_declaration_end (Run.matcher_token v1)
                       )
                   | _ -> assert false
                   )
@@ -11163,32 +13000,6 @@ let trans_enum_declaration ((kind, body) : mt) : CST.enum_declaration =
       | _ -> assert false
       )
   | Leaf _ -> assert false
-
-
-let trans_extension_member_declaration ((kind, body) : mt) : CST.extension_member_declaration =
-  match body with
-  | Children v ->
-      (match v with
-      | Alt (0, v) ->
-          `Meth_decl (
-            trans_method_declaration (Run.matcher_token v)
-          )
-      | Alt (1, v) ->
-          `Prop_decl (
-            trans_property_declaration (Run.matcher_token v)
-          )
-      | Alt (2, v) ->
-          `Op_decl (
-            trans_operator_declaration (Run.matcher_token v)
-          )
-      | Alt (3, v) ->
-          `Ellips (
-            trans_ellipsis (Run.matcher_token v)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
 
 let trans_extension_body ((kind, body) : mt) : CST.extension_body =
   match body with
@@ -11199,7 +13010,29 @@ let trans_extension_body ((kind, body) : mt) : CST.extension_body =
             Run.trans_token (Run.matcher_token v0),
             Run.repeat
               (fun v ->
-                trans_extension_member_declaration (Run.matcher_token v)
+                (match v with
+                | Alt (0, v) ->
+                    `Meth_decl (
+                      trans_method_declaration (Run.matcher_token v)
+                    )
+                | Alt (1, v) ->
+                    `Prop_decl (
+                      trans_property_declaration (Run.matcher_token v)
+                    )
+                | Alt (2, v) ->
+                    `Op_decl (
+                      trans_operator_declaration (Run.matcher_token v)
+                    )
+                | Alt (3, v) ->
+                    `Inde_decl (
+                      trans_indexer_declaration (Run.matcher_token v)
+                    )
+                | Alt (4, v) ->
+                    `Ellips (
+                      trans_ellipsis (Run.matcher_token v)
+                    )
+                | _ -> assert false
+                )
               )
               v1
             ,
@@ -11212,6 +13045,7 @@ let trans_extension_body ((kind, body) : mt) : CST.extension_body =
       )
   | Leaf _ -> assert false
 
+
 let trans_extension_declaration ((kind, body) : mt) : CST.extension_declaration =
   match body with
   | Children v ->
@@ -11219,7 +13053,7 @@ let trans_extension_declaration ((kind, body) : mt) : CST.extension_declaration 
       | Seq [v0; v1; v2; v3; v4; v5; v6; v7] ->
           (
             Run.repeat
-              (fun v -> trans_attribute_list_ (Run.matcher_token v))
+              (fun v -> trans_attribute_list (Run.matcher_token v))
               v0
             ,
             Run.trans_token (Run.matcher_token v1),
@@ -11296,46 +13130,50 @@ and trans_declaration ((kind, body) : mt) : CST.declaration =
             trans_record_declaration (Run.matcher_token v)
           )
       | Alt (9, v) ->
+          `Union_decl (
+            trans_union_declaration (Run.matcher_token v)
+          )
+      | Alt (10, v) ->
           `Cons_decl (
             trans_constructor_declaration (Run.matcher_token v)
           )
-      | Alt (10, v) ->
+      | Alt (11, v) ->
           `Dest_decl (
             trans_destructor_declaration (Run.matcher_token v)
           )
-      | Alt (11, v) ->
+      | Alt (12, v) ->
           `Inde_decl (
             trans_indexer_declaration (Run.matcher_token v)
           )
-      | Alt (12, v) ->
+      | Alt (13, v) ->
           `Inte_decl (
             trans_interface_declaration (Run.matcher_token v)
           )
-      | Alt (13, v) ->
+      | Alt (14, v) ->
           `Name_decl (
             trans_namespace_declaration (Run.matcher_token v)
           )
-      | Alt (14, v) ->
+      | Alt (15, v) ->
           `Op_decl (
             trans_operator_declaration (Run.matcher_token v)
           )
-      | Alt (15, v) ->
+      | Alt (16, v) ->
           `Conv_op_decl (
             trans_conversion_operator_declaration (Run.matcher_token v)
           )
-      | Alt (16, v) ->
+      | Alt (17, v) ->
           `Prop_decl (
             trans_property_declaration (Run.matcher_token v)
           )
-      | Alt (17, v) ->
+      | Alt (18, v) ->
           `Using_dire (
             trans_using_directive (Run.matcher_token v)
           )
-      | Alt (18, v) ->
+      | Alt (19, v) ->
           `Exte_decl (
             trans_extension_declaration (Run.matcher_token v)
           )
-      | Alt (19, v) ->
+      | Alt (20, v) ->
           `Ellips (
             trans_ellipsis (Run.matcher_token v)
           )
@@ -11365,12 +13203,12 @@ and trans_declaration_list_body ((kind, body) : mt) : CST.declaration_list_body 
   | Children v ->
       (match v with
       | Alt (0, v) ->
-          `Decl_list_opt_semi (
+          `Decl_list_decl_end (
             (match v with
             | Seq [v0; v1] ->
                 (
                   trans_declaration_list (Run.matcher_token v0),
-                  trans_optional_semi (Run.matcher_token v1)
+                  trans_declaration_end (Run.matcher_token v1)
                 )
             | _ -> assert false
             )
@@ -11397,6 +13235,29 @@ and trans_interface_declaration ((kind, body) : mt) : CST.interface_declaration 
       )
   | Leaf _ -> assert false
 
+and trans_namespace_body ((kind, body) : mt) : CST.namespace_body =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            Run.repeat
+              (fun v ->
+                trans_extern_alias_directive (Run.matcher_token v)
+              )
+              v1
+            ,
+            Run.repeat
+              (fun v -> trans_declaration (Run.matcher_token v))
+              v2
+            ,
+            Run.trans_token (Run.matcher_token v3)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
 and trans_namespace_declaration ((kind, body) : mt) : CST.namespace_declaration =
   match body with
   | Children v ->
@@ -11405,8 +13266,8 @@ and trans_namespace_declaration ((kind, body) : mt) : CST.namespace_declaration 
           (
             Run.trans_token (Run.matcher_token v0),
             trans_name (Run.matcher_token v1),
-            trans_declaration_list (Run.matcher_token v2),
-            trans_optional_semi (Run.matcher_token v3)
+            trans_namespace_body (Run.matcher_token v2),
+            trans_declaration_end (Run.matcher_token v3)
           )
       | _ -> assert false
       )
@@ -11433,6 +13294,49 @@ and trans_struct_declaration ((kind, body) : mt) : CST.struct_declaration =
           (
             trans_struct_declaration_initializer (Run.matcher_token v0),
             trans_declaration_list_body (Run.matcher_token v1)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_union_body ((kind, body) : mt) : CST.union_body =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            Run.opt
+              (fun v -> trans_base_list (Run.matcher_token v))
+              v0
+            ,
+            Run.repeat
+              (fun v ->
+                trans_type_parameter_constraints_clause (Run.matcher_token v)
+              )
+              v1
+            ,
+            trans_declaration_list_body (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+and trans_union_declaration ((kind, body) : mt) : CST.union_declaration =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3] ->
+          (
+            Run.repeat
+              (fun v -> trans_attribute_list (Run.matcher_token v))
+              v0
+            ,
+            Run.repeat
+              (fun v -> trans_modifier (Run.matcher_token v))
+              v1
+            ,
+            trans_union_head (Run.matcher_token v2),
+            trans_union_body (Run.matcher_token v3)
           )
       | _ -> assert false
       )
@@ -11467,6 +13371,10 @@ let trans_type_declaration ((kind, body) : mt) : CST.type_declaration =
             trans_record_declaration (Run.matcher_token v)
           )
       | Alt (6, v) ->
+          `Union_decl (
+            trans_union_declaration (Run.matcher_token v)
+          )
+      | Alt (7, v) ->
           `Ellips (
             trans_ellipsis (Run.matcher_token v)
           )
@@ -11476,56 +13384,52 @@ let trans_type_declaration ((kind, body) : mt) : CST.type_declaration =
 
 
 
-let trans_top_level_item ((kind, body) : mt) : CST.top_level_item =
+let trans_file_scoped_namespace_declaration ((kind, body) : mt) : CST.file_scoped_namespace_declaration =
   match body with
   | Children v ->
       (match v with
-      | Alt (0, v) ->
-          `Choice_extern_alias_dire (
-            (match v with
-            | Alt (0, v) ->
-                `Extern_alias_dire (
-                  trans_extern_alias_directive (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `Using_dire (
-                  trans_using_directive (Run.matcher_token v)
-                )
-            | Alt (2, v) ->
-                `Global_attr (
-                  trans_global_attribute (Run.matcher_token v)
-                )
-            | Alt (3, v) ->
-                `Choice_name_decl (
-                  (match v with
-                  | Alt (0, v) ->
-                      `Name_decl (
-                        trans_namespace_declaration (Run.matcher_token v)
+      | Seq [v0; v1; v2; v3] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            trans_name (Run.matcher_token v1),
+            Run.trans_token (Run.matcher_token v2),
+            Run.repeat
+              (fun v ->
+                (match v with
+                | Alt (0, v) ->
+                    `Extern_alias_dire (
+                      trans_extern_alias_directive (Run.matcher_token v)
+                    )
+                | Alt (1, v) ->
+                    `Using_dire (
+                      trans_using_directive (Run.matcher_token v)
+                    )
+                | Alt (2, v) ->
+                    `Global_attr (
+                      trans_global_attribute (Run.matcher_token v)
+                    )
+                | Alt (3, v) ->
+                    `Choice_name_decl (
+                      (match v with
+                      | Alt (0, v) ->
+                          `Name_decl (
+                            trans_namespace_declaration (Run.matcher_token v)
+                          )
+                      | Alt (1, v) ->
+                          `Type_decl (
+                            trans_type_declaration (Run.matcher_token v)
+                          )
+                      | _ -> assert false
                       )
-                  | Alt (1, v) ->
-                      `Type_decl (
-                        trans_type_declaration (Run.matcher_token v)
-                      )
-                  | _ -> assert false
-                  )
+                    )
+                | _ -> assert false
                 )
-            | Alt (4, v) ->
-                `File_scoped_name_decl (
-                  trans_file_scoped_namespace_declaration (Run.matcher_token v)
-                )
-            | _ -> assert false
-            )
-          )
-      | Alt (1, v) ->
-          `Global_stmt (
-            trans_global_statement (Run.matcher_token v)
+              )
+              v3
           )
       | _ -> assert false
       )
   | Leaf _ -> assert false
-
-
-
 
 
 let trans_compilation_unit ((kind, body) : mt) : CST.compilation_unit =
@@ -11533,17 +13437,63 @@ let trans_compilation_unit ((kind, body) : mt) : CST.compilation_unit =
   | Children v ->
       (match v with
       | Alt (0, v) ->
-          `Opt_sheb_dire_rep_top_level_item (
+          `Opt_sheb_dire_rep_choice_choice_extern_alias_dire_opt_file_scoped_name_decl (
             (match v with
-            | Seq [v0; v1] ->
+            | Seq [v0; v1; v2] ->
                 (
                   Run.opt
                     (fun v -> trans_shebang_directive (Run.matcher_token v))
                     v0
                   ,
                   Run.repeat
-                    (fun v -> trans_top_level_item (Run.matcher_token v))
+                    (fun v ->
+                      (match v with
+                      | Alt (0, v) ->
+                          `Choice_extern_alias_dire (
+                            (match v with
+                            | Alt (0, v) ->
+                                `Extern_alias_dire (
+                                  trans_extern_alias_directive (Run.matcher_token v)
+                                )
+                            | Alt (1, v) ->
+                                `Using_dire (
+                                  trans_using_directive (Run.matcher_token v)
+                                )
+                            | Alt (2, v) ->
+                                `Global_attr (
+                                  trans_global_attribute (Run.matcher_token v)
+                                )
+                            | Alt (3, v) ->
+                                `Choice_name_decl (
+                                  (match v with
+                                  | Alt (0, v) ->
+                                      `Name_decl (
+                                        trans_namespace_declaration (Run.matcher_token v)
+                                      )
+                                  | Alt (1, v) ->
+                                      `Type_decl (
+                                        trans_type_declaration (Run.matcher_token v)
+                                      )
+                                  | _ -> assert false
+                                  )
+                                )
+                            | _ -> assert false
+                            )
+                          )
+                      | Alt (1, v) ->
+                          `Global_stmt (
+                            trans_global_statement (Run.matcher_token v)
+                          )
+                      | _ -> assert false
+                      )
+                    )
                     v1
+                  ,
+                  Run.opt
+                    (fun v ->
+                      trans_file_scoped_namespace_declaration (Run.matcher_token v)
+                    )
+                    v2
                 )
             | _ -> assert false
             )
@@ -11555,8 +13505,6 @@ let trans_compilation_unit ((kind, body) : mt) : CST.compilation_unit =
       | _ -> assert false
       )
   | Leaf _ -> assert false
-
-
 
 (*
    Costly operation that translates a whole tree or subtree.
@@ -11584,6 +13532,10 @@ let translate_extra src (node : Tree_sitter_output_t.node) : CST.extra option =
       (match translate_tree src node trans_comment with
       | None -> None
       | Some x -> Some (`Comment (Run.get_loc node, x)))
+  | "documentation_comment" ->
+      (match translate_tree src node trans_documentation_comment with
+      | None -> None
+      | Some x -> Some (`Documentation_comment (Run.get_loc node, x)))
   | "pp_directive" ->
       (match translate_tree src node trans_pp_directive with
       | None -> None

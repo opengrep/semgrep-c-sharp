@@ -1,6 +1,6 @@
 File: semgrep-grammars/src/tree-sitter-c-sharp/LICENSE
 Git repo name: tree-sitter-c-sharp
-Latest commit in repo: 8c0abe0b84a3681d3e6852ce2e2a1eecb4f731c5
+Latest commit in repo: 6996b92739cc3e9014476f05771b9f1363d93d16
 Last change in file:
   commit bf99ce8e40358bd215b06727b07ecc3f1e575afb
   Author: Amaan Qureshi <amaanq12@gmail.com>
@@ -10,64 +10,251 @@ Last change in file:
 ---
 File: semgrep-grammars/src/tree-sitter-c-sharp/grammar.js
 Git repo name: tree-sitter-c-sharp
-Latest commit in repo: 8c0abe0b84a3681d3e6852ce2e2a1eecb4f731c5
+Latest commit in repo: 6996b92739cc3e9014476f05771b9f1363d93d16
 Last change in file:
-  commit f1c7c1ee21f56a33412c12efb8abe0c483f05f0d
-  Author: Alexandre Laroche <larochealexandre@hotmail.com>
-  Date:   Tue Jun 2 12:56:56 2026 -0400
+  commit 6996b92739cc3e9014476f05771b9f1363d93d16
+  Author: Damien Guard <damieng@gmail.com>
+  Date:   Thu Dec 31 13:08:18 2026 +0000
   
-      fix: parse `(IDENT) && EXPR` as logical-AND, not cast (#413) (#430)
+      0.25.2 (#540)
       
-      Tree-sitter's state-aware lexer was splitting `&&` into two `&`
-      tokens when the parser was exploring the cast-expression
-      interpretation of `(IDENT)`. With `&` listed as a prefix unary
-      operator and `cast_expression` accepting any expression as its
-      value, the cast state always preferred a unary `&` over the binary
-      `&&` (which isn't valid as an expression-start token), producing
-      the misparse `cast(IDENT, &(&EXPR))`.
+      * fix: repair the tags query, Python query constants and missing highlights (#520)
       
-      Fix: split address-of out of `prefix_unary_expression` into a
-      separate `_address_of_expression` rule that requires its operand
-      to be an lvalue (matching the C# spec's address-of-expression).
-      `(b > 0)` is not an lvalue, so once the lexer splits `&&` the
-      inner `& (b > 0)` no longer matches and the cast interpretation
-      fails; the parser then takes the parenthesized-expression path and
-      the lexer emits `&&` as a single token, giving the correct
-      logical-AND parse.
+      The tags query has failed with "Invalid capture @module" since #291
+      (January 2023, first released in v0.21.0). Remove that capture, stop
+      listing constructor arguments and type parameters as classes, and tag
+      structs, records, enums and unions.
       
-      The shape mirrors the existing `_pointer_indirection_expression`
-      (the `*` operator): both restrict their operand to an lvalue and
-      both alias back to the public `prefix_unary_expression` node so the
-      AST shape is preserved for downstream consumers. The intentional
-      omission of `&` and `*` from `prefix_unary_expression`'s choice
-      list is now documented inline.
+      The Python query constants have been None since v0.23.1, because setup.py
+      copied the queries to tree_sitter_c-sharp instead of tree_sitter_c_sharp.
       
-      The existing `Dereference versus logical and` corpus test pinned
-      the buggy behavior — it is renamed to `Logical AND vs cast
-      disambiguation with parenthesized LHS (#413)` and expanded from 1
-      to 10 cases covering: chained `&&`, mixed `&&`/`||`, the negation
-      `!(x) && (y)`, the issue's exact `(x) && (y > 0)`, the
-      generic-type LHS `(MyType<T>) && c`, a single-`&` cast-like
-      `(l) & m`, an address-of on the RHS `(i) && &j`, and two
-      preservation sentinels for legitimate address-of (`(IntPtr) &x`
-      and `&x`).
+      Highlight and, or, not, fixed, scoped, extension, managed, unmanaged,
+      readonly after ref, -> and ::.
       
-      One known intentional consequence: `(int) && b` (and other
-      predefined-type LHS forms) now produce an ERROR node where they
-      previously misparsed as a cast. This is correct — `(int) && b` is
-      not valid C# (you can't logical-AND a type with a value), so the
-      previous "cast" parse was producing misleading output. The
-      parenthesized-expression fallback isn't available for predefined
-      types because they aren't expressions, so there's no clean
-      non-cast interpretation. Producing ERROR matches Roslyn's behavior
-      for the same input.
+      Co-authored-by: Claude Code <noreply@anthropic.com>
       
-      The single-`&` cast-vs-bitwise-AND ambiguity (`(l) & m`) is left
-      as cast — that interpretation matches the C# spec's syntactic
-      disambiguation rule, and resolving it would require semantic
-      information that tree-sitter does not have.
+      * fix: correct pattern, cast, pointer and format clause parsing (#519) (#521)
       
-      Closes #413
+      - Parse `var (a, b)` in pattern positions as a declaration_pattern, not a
+        call to `var`.
+      - Keep a dotted name whole in combined patterns: `x is A.B or C.D || y`.
+      - Bind `not` tighter than `and` and `or`.
+      - Read `x is A()` as a positional pattern.
+      - Read `(a) - 1`, `(a) * b`, `(a) & b` and `(a)[0]` as operators rather than
+        casts, as Roslyn does.
+      - Read `foo(a < b, c >= d)` as two comparisons.
+      - Accept `*p++ = x`, `A<B>* p = q;`, `(A<B>*)p` and `(ref @class) =>`.
+      - Scan interpolation format text in the scanner, so that it can hold escaped
+        quotes and `//`, or be empty.
+      - List `and` and `or` as names under the exceptions in the README.
+      
+      Co-authored-by: Claude Code <noreply@anthropic.com>
+      
+      * fix: read #pragma checksum strings without escape sequences (#522) (#523)
+      
+      Strings in a directive have no escape sequences, so the backslashes in
+      `#pragma checksum "D:\k\Page.cshtml"` are plain characters. Parse the
+      three checksum strings with the rule `#line` already uses for its file
+      name, which also makes `"D:\dir\"` a complete string.
+      
+      Co-authored-by: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * feat: tag more definitions, calls and type references
+      
+      Tag unqualified and generic calls, dotted namespaces, and types in every
+      position with a type field, including record bases such as
+      `record E() : global::F()`. Also tag return types, as/is, attributes, type
+      arguments, union cases and explicit interface names.
+      
+      Add definitions for delegates, constructors, local functions, properties,
+      events, fields and enum members.
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * fix: address the 0.25.1 review comments and parse more valid C#
+      
+      - Read an ordinary string such as `"@"` inside `#if` as a string. The scanner
+        took its closing quote for the start of a verbatim string (since 0.25.0).
+      - Accept `async:` and `await:` as argument names.
+      - Accept `unchecked(x) = v` and `__refvalue(r, int) = v`.
+      - Accept a pointer to an array type: `string[]* p`.
+      - Accept `_` as a range variable: `from _ in y`.
+      - Accept a `;` on a later line than the type declaration it ends.
+      - Read `*(T*)p++` as `*((T*)(p++))`, and accept nested pointer casts.
+      - Read `y is (A)B` as a constant pattern with a cast.
+      - Read `for (A* p = x; ...)` and `foreach (A<B>* p in x)` as declarations.
+      - Let format clauses in `$@""` strings hold line breaks and escaped quotes.
+      - Tag alias-qualified base types of records with primary constructors (#526).
+      
+      Add corpus tests for patterns that had none, and known-limits.txt for the
+      forms we do not parse.
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * fix: read a tuple-shaped pattern as a positional pattern
+      
+      `x is (true, false)` and `case (1, 1):` parsed as a constant pattern holding
+      a tuple_expression. They are now a recursive_pattern with a
+      positional_pattern_clause, as in Roslyn and as `(_, 1)` already was.
+      
+      A tuple is no longer a constant pattern, so subpatterns no longer need the
+      negative dynamic precedence that chose between the two. Correct the
+      `case (1, 1):` corpus test, which expected the tuple.
+      
+      Queries that match a tuple_expression in a constant_pattern need updating.
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * ci: parse garnet and bepuphysics2 as examples
+      
+      bepuphysics2 is the only example that would have caught the generic pointer
+      regression in 0.25.0. garnet covers more syntax than any other example.
+      All files in both parse without exclusions.
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * fix: read a * *b in tuples and patterns as a multiplication
+      
+      Since 0.25.1, `(a * *b, c)`, `x is a * -b` and `x is A(B<C> d)` were read
+      as a declaration, a type test and an invocation. Allowing pointers to array
+      types had also broken `(a[i] * *b, c)` and `using (a[i] * b) { }`.
+      
+      Adds a conditional expression in a positional pattern and a subpattern
+      called async to the known limits.
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * docs: describe the known limits as deliberate trade-offs
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * fix: accept a comment before the semicolon that ends a type declaration
+      
+      Also report an interpolation format clause that hides an #else or #endif
+      line inside an #if, as the scanner already does for other string content.
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * perf: look past the comments before a declaration's semicolon only once
+      
+      The scanner looked for the `;` again after each comment, so a long run of
+      comments took quadratic time. A zero-width marker token now records the
+      answer. Adds 23 KB to parser.c.
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * fix: skip the same whitespace in the scanner as in the grammar
+      
+      The scanner stopped at U+FEFF, and where the locale does not count it as a
+      space at U+00A0, before a declaration's semicolon, a string, a lambda and
+      an interpolation's closing brace.
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * fix: read past directives wherever the scanner looks ahead
+      
+      Three lookaheads skipped comments but not directive lines: type arguments
+      after `<`, lambda parameters with modifiers, and the semicolon that ends a
+      type. So `M(a < b,` followed by an #if was misread. One routine now skips
+      whatever the grammar takes as extras.
+      
+      Add corpus tests with comments, directives and #else branches inside each,
+      and for forms of the pattern and multiplication fixes that had none.
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * fix: parse arrays of tuples in patterns
+      
+      `x is (int, int)[] p` was an error in every kind of pattern, and
+      `x is (int, int)[]` was read as an index into the result of `is`. After
+      `(int`, a fixed precedence chose a nested pattern and dropped the tuple
+      type before the parser reached the `[]`. Keep both readings until then.
+      
+      A tuple without a rank is still a positional pattern, as in Roslyn.
+      
+      Fixes #530
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * fix: highlight the name of a generic call as a function
+      
+      `GetService<T>()` was coloured as a type, on its own and after `.` or `?.`.
+      
+      Queries only: the grammar and parser are unchanged.
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * fix: highlight interpolated code, namespaces and constants (#531, #532)
+      
+      Only the text of an interpolated string is @string now, not the code in its
+      braces. Dotted names in namespace declarations and using directives are
+      @module, and constants and enum members are @constant where they are declared
+      and in patterns.
+      
+      Queries only: the grammar and parser are unchanged.
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * 0.25.2
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * fix: parse a positional pattern with one item and properties
+      
+      `x is (A.B) { P: 1 }` gave an error. With a single item, the brackets were
+      always read as a parenthesized pattern, which cannot be followed by
+      properties.
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * fix(go): require go-tree-sitter v0.25.0
+      
+      The generated parser uses ABI 15, but v0.24.0 only supports 13 and 14, so
+      it cannot load the grammar. v0.25.0 needs Go 1.23.
+      
+      The binding test now gives the language to a parser, which is where an
+      unsupported ABI is reported.
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * ci: parse Roslyn on Linux
+      
+      Linux parses a pinned commit of Roslyn in place of the smaller example
+      projects, which Windows and macOS still parse. The 68 Roslyn files that
+      are not valid C#, or that we are known not to parse, are listed as
+      expected failures.
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * fix: parse attributes on untyped lambda parameters with modifiers
+      
+      `(s, [A] out p) => ...` gave the last parameter an empty name, and
+      `([A] out p, s) => ...` was an error. The scanner now looks past attribute
+      lists when it checks for an untyped parameter list with modifiers.
+      
+      Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+      
+      * fix: preserve tuple casts and generic deconstruction in expressions
+      
+      Give the positional pattern clause a small precedence boost where it competes with a tuple type. This keeps tuple types at normal precedence in casts, generic declarations and nested type arguments.
+      
+      Cover tuple and parenthesized cast operands, deconstruction assignments, foreach targets and a generic subpattern containing a tuple.
+      
+      * fix: allow division in attributes on untyped lambda parameters
+      
+      * fix: highlight alias-qualified static imports as types
+      
+      * fix: tag generic nameof calls while excluding the nameof operator
+      
+      * fix: tag bare nameof calls with zero or multiple arguments
+      
+      * fix: handle interpolation and escaped names in lambda parameter attributes
+      
+      * fix: parse conditional expressions and named subpatterns in positional patterns
+      
+      ---------
+      
+      Co-authored-by: Claude Code <noreply@anthropic.com>
 ---
 File: semgrep-grammars/src/semgrep-c-sharp/grammar.js
 Git repo name: ocaml-tree-sitter-semgrep
